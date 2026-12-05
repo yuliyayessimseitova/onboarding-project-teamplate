@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Доступ запрещён" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Доступ запрещён" %}</h1>
+<p>{% translate "Этот раздел недоступен для вашей роли." %}</p>
+<p><a href="{% url 'accounts:home' %}">{% translate "На мою главную страницу" %}</a></p>
+{% endblock %}

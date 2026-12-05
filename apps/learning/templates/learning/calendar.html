@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Календарь" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Календарь" %}</h1>
+{% if today %}<p class="small">{% blocktranslate with d=today|date:"d.m.Y" %}Сегодня по календарю системы: {{ d }}. Ближайшие три недели: задачи плана и обучение.{% endblocktranslate %}</p>{% endif %}
+{% for d in days %}
+<section class="mb-3" aria-label="{{ d.date|date:'d.m.Y' }}">
+  <h2 class="h6">{{ d.date|date:"d.m.Y, l" }}{% if d.date < today %} <span class="text-danger">· {% translate "просрочено" %}</span>{% endif %}</h2>
+  <ul class="list-unstyled">{% for i in d.items %}<li class="aio-card p-2 mb-1">
+    {% if i.kind == "learning" %}<a href="{% url 'learning:module' i.obj.pk %}">{{ i.title }}</a> · {% translate "обучение" %}{% else %}<a href="{% url 'plans:my_plan' %}">{{ i.title }}</a> · {% translate "задача плана" %}{% endif %}
+    {% if i.mandatory %} <span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% empty %}<div class="aio-empty p-3">{% translate "На ближайшие три недели ничего не запланировано." %}</div>{% endfor %}
+{% endblock %}

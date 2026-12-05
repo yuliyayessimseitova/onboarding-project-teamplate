@@ -1,0 +1,29 @@
+{% load i18n %}<div class="aio-card p-3 mb-2"><fieldset class="m-0 p-0 border-0">
+  <legend class="h6 mb-2">{{ forloop.counter }}. {{ q.label }}</legend>
+  {% if q.type == "scale" %}
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <span class="small text-muted w-100">{% translate "1 — совсем нет, 5 — полностью" %}</span>
+      {% for n in "12345" %}<div class="form-check form-check-inline m-0"><input class="form-check-input" type="radio" name="{{ q.key }}" id="{{ q.key }}-{{ n }}" value="{{ n }}"{% if q.value|stringformat:"s" == n %} checked{% endif %}{% if readonly %} disabled{% endif %}><label class="form-check-label" for="{{ q.key }}-{{ n }}">{{ n }}</label></div>{% endfor %}
+    </div>
+  {% elif q.type == "yesno" %}
+    <div class="d-flex flex-wrap gap-3">
+      <div class="form-check m-0"><input class="form-check-input" type="radio" name="{{ q.key }}" id="{{ q.key }}-yes" value="yes"{% if q.value == "yes" %} checked{% endif %}{% if readonly %} disabled{% endif %}><label class="form-check-label" for="{{ q.key }}-yes">{% translate "Да" %}</label></div>
+      <div class="form-check m-0"><input class="form-check-input" type="radio" name="{{ q.key }}" id="{{ q.key }}-no" value="no"{% if q.value == "no" %} checked{% endif %}{% if readonly %} disabled{% endif %}><label class="form-check-label" for="{{ q.key }}-no">{% translate "Пока нет" %}</label></div>
+    </div>
+  {% elif q.type == "multi" %}
+    {% for c in q.choices %}<div class="form-check"><input class="form-check-input" type="checkbox" name="{{ q.key }}" id="{{ q.key }}-{{ c.key }}" value="{{ c.key }}"{% if c.key in q.value %} checked{% endif %}{% if readonly %} disabled{% endif %}><label class="form-check-label" for="{{ q.key }}-{{ c.key }}">{{ c.label }}</label></div>{% endfor %}
+  {% elif q.type == "single" %}
+    <label class="visually-hidden" for="{{ q.key }}">{{ q.label }}</label>
+    <select class="form-select" name="{{ q.key }}" id="{{ q.key }}"{% if readonly %} disabled{% endif %}><option value="">{% translate "— не выбрано —" %}</option>{% for c in q.choices %}<option value="{{ c.key }}"{% if q.value == c.key %} selected{% endif %}>{{ c.label }}</option>{% endfor %}<option value="prefer_not"{% if q.value == "prefer_not" %} selected{% endif %}>{% translate "Предпочитаю не отвечать" %}</option></select>
+  {% else %}
+    <label class="visually-hidden" for="{{ q.key }}">{{ q.label }}</label>
+    <textarea class="form-control" name="{{ q.key }}" id="{{ q.key }}" rows="2" maxlength="2000"{% if readonly %} disabled{% endif %}>{{ q.value|default_if_none:"" }}</textarea>
+  {% endif %}
+  {% if q.type == "scale" or q.type == "yesno" %}
+  <div class="d-flex flex-wrap gap-3 mt-2 small">
+    <div class="form-check m-0"><input class="form-check-input" type="radio" name="{{ q.key }}" id="{{ q.key }}-na" value="na"{% if q.value == "na" %} checked{% endif %}{% if readonly %} disabled{% endif %}><label class="form-check-label" for="{{ q.key }}-na">{% translate "Неприменимо" %}</label></div>
+    <div class="form-check m-0"><input class="form-check-input" type="radio" name="{{ q.key }}" id="{{ q.key }}-pn" value="prefer_not"{% if q.value == "prefer_not" %} checked{% endif %}{% if readonly %} disabled{% endif %}><label class="form-check-label" for="{{ q.key }}-pn">{% translate "Предпочитаю не отвечать" %}</label></div>
+  </div>
+  {% endif %}
+  {% if readonly and q.value is None %}<p class="small text-muted mb-0 mt-1">{% translate "Пропущено" %}</p>{% endif %}
+</fieldset></div>

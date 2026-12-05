@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Справочники" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Справочники" %}</h1>
+<p>{% translate "Источник истины — база приложения. Удаление заменено деактивацией, все изменения записываются в журнал." %}</p>
+<div class="row g-3 mt-1">
+  {% for row in rows %}
+  <div class="col-sm-6 col-xl-4">
+    <a class="aio-card p-3 h-100 d-block text-decoration-none" href="{% url 'directory:list' row.spec.slug %}">
+      <h2 class="h6 mb-1">{{ row.spec.title }}</h2>
+      <span class="small">{% blocktranslate with a=row.active t=row.total %}Активных: {{ a }} из {{ t }}{% endblocktranslate %}</span>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

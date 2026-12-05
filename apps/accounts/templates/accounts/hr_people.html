@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Сотрудники" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Сотрудники" %}</h1>
+{% if employees %}
+<div class="aio-card p-0 aio-table-wrap mt-3">
+  <table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "ФИО" %}</th><th scope="col">{% translate "Должность" %}</th><th scope="col">{% translate "Учётная запись" %}</th></tr></thead>
+    <tbody>
+    {% for person in employees %}
+      <tr>
+        <td><a href="{% url 'accounts:person_detail' person.pk %}">{{ person.full_name }}</a></td>
+        <td>{{ person.position_title|default:"—" }}</td>
+        <td>{% if person.user %}{% if person.user.is_active %}{% translate "активна" %}{% else %}{% translate "отключена" %}{% endif %}{% else %}{% translate "нет" %}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="aio-empty p-3 mt-3">{% translate "Карточек сотрудников пока нет. Создание карточек и импорт справочников появятся на этапах 02–03." %}</div>
+{% endif %}
+{% endblock %}

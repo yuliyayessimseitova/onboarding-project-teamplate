@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Планы адаптации" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Планы адаптации" %}</h1>
+<div class="d-flex flex-wrap gap-2 my-3">
+  <a class="btn btn-outline-primary" href="{% url 'plans:profiles' %}">{% translate "Профили успешности" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'plans:templates' %}">{% translate "Утверждённые шаблоны" %}</a>
+</div>
+{% include "plans/_ai_status.html" %}
+{% if plans %}
+<div class="aio-card p-0 aio-table-wrap mb-3">
+  <table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Статус" %}</th><th scope="col">{% translate "Версия" %}</th><th scope="col">{% translate "Срок согласования" %}</th></tr></thead>
+    <tbody>{% for p in plans %}
+      <tr><td><a href="{% url 'plans:detail' p.pk %}">{{ p.episode.employee.full_name }}</a><div class="small">{{ p.job_profile.title }}</div></td>
+        <td><span class="aio-status aio-plan-{{ p.status }}">{{ p.get_status_display }}</span>{% if p.generation != "none" and p.generation != "done" %}<div class="small">{% translate "Проект ИИ" %}: {{ p.get_generation_display }}</div>{% endif %}</td>
+        <td>{% if p.current_version %}v{{ p.current_version.number }} · {{ p.current_version.get_origin_display }}{% else %}—{% endif %}</td>
+        <td class="aio-nowrap">{{ p.approval_due|date:"d.m.Y"|default:"—" }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+{% else %}<div class="aio-empty p-3 mb-3">{% translate "Планов пока нет." %}</div>{% endif %}
+<section class="aio-card p-3" aria-labelledby="w-title">
+  <h2 id="w-title" class="h5">{% translate "Сотрудники без плана" %}</h2>
+  {% for e in without %}
+    <form method="post" action="{% url 'plans:create' e.pk %}" class="d-flex flex-wrap align-items-center gap-2 mb-2">{% csrf_token %}
+      <span>{{ e.employee.full_name }} · {{ e.get_status_display }} · {{ e.planned_start_date|date:"d.m.Y"|default:"—" }}</span>
+      <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Создать план" %}</button>
+    </form>
+  {% empty %}<p class="small mb-0">{% translate "У всех текущих сотрудников план есть." %}</p>{% endfor %}
+</section>
+{% endblock %}

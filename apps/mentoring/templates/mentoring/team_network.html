@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Карта знакомств" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Карта знакомств" %}: {{ episode.employee.full_name }}</h1>
+<p class="small">{% translate "Обязательные личные встречи — только с владельцами непосредственных рабочих зависимостей (матрица рабочих связей). С остальными — карточки «к кому по какому вопросу». Первую неделю не заполняем знакомствами со всеми руководителями." %}</p>
+{% if not map %}
+  <div class="aio-empty p-3">{% translate "Карта ещё не предложена." %}{% if is_manager %}<form method="post" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="propose"><button class="btn btn-primary btn-sm" type="submit">{% translate "Предложить карту по матрице рабочих связей" %}</button></form>{% endif %}</div>
+{% else %}
+  <p>{% translate "Статус" %}: <strong>{{ map.get_status_display }}</strong>{% if map.approved_by %} · {{ map.approved_by.get_full_name|default:map.approved_by.username }}, {{ map.approved_at|date:"d.m.Y" }}{% endif %}</p>
+  <div class="aio-card p-0 aio-table-wrap mb-3"><table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "К кому" %}</th><th scope="col">{% translate "По какому вопросу" %}</th><th scope="col">{% translate "Формат" %}</th>{% if is_manager %}<th scope="col">{% translate "Действия" %}</th>{% endif %}</tr></thead>
+    <tbody>{% for c in contacts %}<tr><td>{% if c.contact %}{{ c.contact.full_name }}{% else %}{{ c.department.name }}{% endif %}</td><td>{{ c.topic }}{% if c.added_by_manager %}<div class="small">{% translate "добавлено руководителем" %}</div>{% endif %}</td><td>{{ c.get_kind_display }}</td>
+      {% if is_manager %}<td>{% if map.status == "proposed" %}<form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="action" value="remove"><input type="hidden" name="contact" value="{{ c.pk }}"><button class="btn btn-link btn-sm p-0" type="submit">{% translate "убрать" %}</button></form>{% elif c.kind == "meeting" and c.contact %}<form method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="action" value="schedule"><input type="hidden" name="contact" value="{{ c.pk }}"><button class="btn btn-link btn-sm p-0" type="submit">{% translate "запланировать встречу" %}</button></form>{% endif %}</td>{% endif %}</tr>
+    {% empty %}<tr><td colspan="4">{% translate "В матрице рабочих связей для этой должности нет записей." %}</td></tr>{% endfor %}</tbody></table></div>
+  {% if is_manager and map.status == "proposed" %}
+  <form method="post" class="row g-2 align-items-end mb-3">{% csrf_token %}<input type="hidden" name="action" value="add">
+    <div class="col-md-4"><label class="form-label small" for="nc">{% translate "Сотрудник" %}</label><select class="form-select" id="nc" name="contact">{% for p in people %}<option value="{{ p.pk }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label small" for="nt">{% translate "По какому вопросу" %}</label><input class="form-control" id="nt" name="topic" maxlength="200" required></div>
+    <div class="col-md-2"><label class="form-label small" for="nk">{% translate "Формат" %}</label><select class="form-select" id="nk" name="kind"><option value="card">{% translate "карточка" %}</option><option value="meeting">{% translate "встреча" %}</option></select></div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100" type="submit">{% translate "Добавить" %}</button></div></form>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="approve"><button class="btn btn-primary" type="submit">{% translate "Утвердить карту" %}</button></form>
+  {% endif %}
+  <h2 class="h5 mt-4">{% translate "Встречи" %}</h2><ul class="list-unstyled small">{% include "mentoring/_meetings.html" %}</ul>
+{% endif %}
+{% endblock %}

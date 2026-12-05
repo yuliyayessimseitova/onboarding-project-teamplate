@@ -1,0 +1,22 @@
+{% load i18n %}
+<nav class="aio-nav" aria-label="{% translate 'Основное меню' %}">
+  {% for section in menu_sections %}
+    <p class="aio-nav-title">{{ section.title }}</p>
+    <ul class="nav flex-column">
+      {% for item in section.items %}
+        <li class="nav-item">
+          {% if item.url %}
+            {% with u=item.url %}<a class="nav-link{% if request.path == u %} active{% endif %}" href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endwith %}
+          {% else %}
+            <span class="aio-nav-disabled" aria-disabled="true">{{ item.label }}
+              <span class="badge aio-badge-dev">{% blocktranslate with stage=item.stage %}в разработке · этап {{ stage }}{% endblocktranslate %}</span></span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  <p class="aio-nav-title">{% translate "Профиль" %}</p>
+  <ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link{% if request.path == '/profile/' %} active{% endif %}" href="{% url 'accounts:profile' %}">{% translate "Настройки и язык" %}</a></li>
+  </ul>
+</nav>

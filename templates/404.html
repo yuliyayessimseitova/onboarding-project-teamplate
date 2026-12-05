@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Страница не найдена" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Страница не найдена" %}</h1>
+<p>{% translate "Страницы нет или у вас нет к ней доступа." %}</p>
+<p><a href="{% url 'accounts:home' %}">{% translate "На мою главную страницу" %}</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Мои запросы" %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'assistant:chat' %}">← {% translate "к помощнику" %}</a></p>
+<h1>{% translate "Мои запросы" %}</h1>
+{% for r in requests %}<div class="aio-card p-3 mb-2"><div class="small text-muted">{{ r.created_at|date:"d.m.Y H:i" }} · {{ r.get_status_display }}</div>
+  <p class="mb-1"><strong>{{ r.question }}</strong></p>{% if r.answer %}<p class="mb-0">{% translate "Ответ HR" %}: {{ r.answer|linebreaksbr }}</p>{% endif %}</div>
+{% empty %}<div class="aio-empty p-3">{% translate "Запросов нет." %}</div>{% endfor %}
+{% endblock %}

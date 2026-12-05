@@ -1,0 +1,111 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ case.episode.employee.full_name }}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'preboarding:list' %}">{% translate "Пребординг" %}</a> /</nav>
+<h1>{{ case.episode.employee.full_name }}</h1>
+<p>{{ case.job_profile.title }}{% if case.job_profile.status == "draft" %} ({% translate "черновик должности" %}){% endif %} · {{ case.location.name }} · {{ case.get_work_format_display }} · {% translate "выход" %} {{ case.start_at|date:"d.m.Y H:i" }} · <strong>{{ case.get_status_display }}</strong></p>
+{% if simulated %}<div class="alert alert-info" role="status">{% blocktranslate with t=sim_now|date:"d.m.Y H:i" %}Включено демо-время: {{ t }}. Сроки и задания считаются по нему.{% endblocktranslate %}</div>{% endif %}
+{% if case.status == "cancelled" %}<div class="alert alert-warning" role="status">{% translate "Отказ от выхода" %}: {{ case.cancel_reason }}</div>{% endif %}
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="aio-card aio-kpi p-3 h-100"><div class="aio-kpi-value">{% if ready.applicable %}{{ ready.percent }}%{% else %}—{% endif %}</div>{% blocktranslate with d=ready.done a=ready.applicable %}готовность ({{ d }} из {{ a }}){% endblocktranslate %}</div></div>
+  <div class="col-6 col-md-3"><div class="aio-card aio-kpi p-3 h-100"><div class="aio-kpi-value">{% if not ready.applicable %}—{% elif ready.gate_ready %}✓{% else %}{{ ready.critical_missing|length }}{% endif %}</div>{% if ready.gate_ready %}{% translate "критичные пункты готовы" %}{% else %}{% translate "критичных пунктов не готово" %}{% endif %}</div></div>
+  <div class="col-6 col-md-3"><div class="aio-card aio-kpi p-3 h-100"><div class="aio-kpi-value">{% if case.offer_accepted %}✓{% else %}✗{% endif %}</div>{% translate "оффер принят" %}</div></div>
+  <div class="col-6 col-md-3"><div class="aio-card aio-kpi p-3 h-100"><div class="aio-kpi-value">{% if case.date_confirmed %}✓{% else %}✗{% endif %}</div>{% translate "дата подтверждена" %}</div></div>
+</div>
+{% if ready.applicable and not ready.gate_ready %}<div class="aio-empty p-3 mb-3">{% translate "Процент не главное: пока критичные пункты не подтверждены, сотрудник не готов к выходу. Дату система не переносит — решение за HR." %}</div>{% endif %}
+
+<div class="row g-4">
+  <div class="col-xl-8">
+    <section class="aio-card p-3 mb-3" id="requests" aria-labelledby="req-title">
+      <h2 id="req-title" class="h5">{% translate "Заявки службам" %}</h2>
+      <p class="small">{% translate "Система не выдаёт доступы и оборудование сама: «подтверждено службой» ставит HR, когда служба подтвердила выполнение." %}</p>
+      {% if requests %}
+      <div class="aio-table-wrap"><table class="table table-sm mb-0">
+        <thead><tr><th scope="col">{% translate "Заявка" %}</th><th scope="col">{% translate "Ответственный" %}</th><th scope="col" class="aio-nowrap">{% translate "Срок" %}</th><th scope="col">{% translate "Статус" %}</th></tr></thead>
+        <tbody>
+        {% for r in requests %}
+          <tr>
+            <td>{{ r.title }}{% if r.critical %} <span class="aio-status aio-status-withdrawn">{% translate "критично" %}</span>{% endif %}{% if r.urgent %} <span class="aio-status aio-status-offer">{% translate "срочно" %}</span>{% endif %}{% if r.note %}<div class="small">{{ r.note }}</div>{% endif %}</td>
+            <td class="small">{{ r.service_contact.name|default:"" }}{% if r.service_contact and r.assignee %}; {% endif %}{{ r.assignee.short_name|default:"" }}{% if not r.service_contact and not r.assignee %}—{% endif %}</td>
+            <td class="aio-nowrap">{{ r.due_date|date:"d.m.Y" }}{% if r.due_date != r.original_due_date %}<div class="small">{% translate "было" %} {{ r.original_due_date|date:"d.m.Y" }}</div>{% endif %}</td>
+            <td>
+              <form method="post" action="{% url 'preboarding:request_status' case.pk r.pk %}" class="d-flex flex-wrap gap-1">{% csrf_token %}
+                <label class="visually-hidden" for="st{{ r.pk }}">{% translate "Статус" %}</label>
+                <select class="form-select form-select-sm w-auto" id="st{{ r.pk }}" name="status">{% for v, l in request_statuses %}<option value="{{ v }}"{% if v == r.status %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+                <label class="visually-hidden" for="nt{{ r.pk }}">{% translate "Комментарий" %}</label>
+                <input class="form-control form-control-sm w-auto" id="nt{{ r.pk }}" name="note" placeholder="{% translate 'Комментарий' %}">
+                <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Сохранить" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% else %}<div class="aio-empty p-3">{% translate "Заявок пока нет: они появятся, когда оффер принят и дата подтверждена." %}</div>{% endif %}
+    </section>
+    <section class="aio-card p-3 mb-3" aria-labelledby="mail-title">
+      <h2 id="mail-title" class="h5">{% translate "Письма" %}</h2>
+      {% for m in outbox %}
+        <div class="mb-2"><a href="{% url 'agent:outbox_detail' m.pk %}">{{ m.subject }}</a> · <span class="aio-status">{{ m.get_state_display }}</span>
+          <div class="small">{% translate "Кому (логически)" %}: {{ m.logical_to|join:", " }}{% if m.actual_to %} · {% translate "фактически" %}: {{ m.actual_to|join:", " }}{% endif %}{% if m.provider_message_id %} · Gmail id {{ m.provider_message_id }}{% endif %}</div></div>
+      {% empty %}<p class="small mb-0">{% translate "Писем пока нет." %}</p>{% endfor %}
+    </section>
+    <section class="aio-card p-3" aria-labelledby="log-title">
+      <h2 id="log-title" class="h5">{% translate "Журнал" %}</h2>
+      <ul class="list-unstyled small mb-0">{% for a in activity %}<li class="mb-1">{{ a.real_time|date:"d.m.Y H:i" }}{% if a.sim_time and simulated %} ({% translate "демо" %} {{ a.sim_time|date:"d.m H:i" }}){% endif %} · {{ a.message }} · {% if a.actor %}{{ a.actor }}{% else %}{% translate "система" %}{% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+    </section>
+  </div>
+  <div class="col-xl-4">
+    {% if case.status == "waiting" or case.status == "active" %}
+    <section class="aio-card p-3 mb-3" aria-labelledby="flags-title">
+      <h2 id="flags-title" class="h5">{% translate "Оффер и дата" %}</h2>
+      <form method="post" action="{% url 'preboarding:action' case.pk 'flags' %}">{% csrf_token %}
+        {% for f in flags_form %}<div class="form-check">{{ f }} <label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label></div>{% endfor %}
+        <button class="btn btn-primary btn-sm mt-2" type="submit">{% translate "Сохранить" %}</button>
+      </form>
+    </section>
+    <section class="aio-card p-3 mb-3" aria-labelledby="date-title">
+      <h2 id="date-title" class="h5">{% translate "Перенести выход" %}</h2>
+      <form method="post" action="{% url 'preboarding:action' case.pk 'date' %}">{% csrf_token %}
+        {% for f in date_form %}<label class="form-label small" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endfor %}
+        <button class="btn btn-outline-primary btn-sm mt-2" type="submit">{% translate "Перенести" %}</button>
+      </form>
+    </section>
+    {% endif %}
+    {% if case.status == "active" %}
+    <section class="aio-card p-3 mb-3" aria-labelledby="start-title">
+      <h2 id="start-title" class="h5">{% translate "Сотрудник вышел" %}</h2>
+      <form method="post" action="{% url 'preboarding:action' case.pk 'start' %}">{% csrf_token %}
+        {% for f in start_form %}<label class="form-label small" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endfor %}
+        <button class="btn btn-primary btn-sm mt-2" type="submit">{% translate "Подтвердить фактический выход" %}</button>
+      </form>
+    </section>
+    {% endif %}
+    {% if case.status == "waiting" or case.status == "active" %}
+    <section class="aio-card p-3 mb-3" aria-labelledby="wd-title">
+      <h2 id="wd-title" class="h5">{% translate "Отказ от выхода" %}</h2>
+      <form method="post" action="{% url 'preboarding:action' case.pk 'withdraw' %}">{% csrf_token %}
+        <label class="form-label small" for="{{ withdraw_form.reason.id_for_label }}">{{ withdraw_form.reason.label }}</label>{{ withdraw_form.reason }}
+        <div class="form-check mt-2">{{ withdraw_form.confirm }} <label class="form-check-label small" for="{{ withdraw_form.confirm.id_for_label }}">{{ withdraw_form.confirm.label }}</label></div>
+        <button class="btn btn-outline-primary btn-sm mt-2" type="submit">{% translate "Остановить подготовку" %}</button>
+      </form>
+    </section>
+    {% endif %}
+    <section class="aio-card p-3 mb-3" aria-labelledby="info-title">
+      <h2 id="info-title" class="h5">{% translate "Данные" %}</h2>
+      <dl class="small mb-0">
+        <dt>{% translate "Руководитель" %}</dt><dd>{{ case.episode.manager.full_name|default:"—" }}</dd>
+        <dt>{% translate "Наставник" %}</dt><dd>{{ case.episode.mentor.full_name|default:"—" }}{% if case.backup_mentor %} · {% translate "резерв" %}: {{ case.backup_mentor.full_name }}{% endif %}</dd>
+        <dt>{% translate "Встречающий" %}</dt><dd>{{ case.greeter.full_name|default:"—" }}</dd>
+        <dt>{% translate "Личная почта" %}</dt><dd>{{ case.personal_email }}</dd>
+        <dt>{% translate "План" %}</dt><dd>{{ case.get_plan_status_display }}{% if case.plan_document %} · <a href="{% url 'knowledge:document' case.plan_document.pk %}">{{ case.plan_document.title }}</a>{% endif %}</dd>
+      </dl>
+    </section>
+    <section class="aio-card p-3" aria-labelledby="jobs-title">
+      <h2 id="jobs-title" class="h5">{% translate "Запланированные проверки" %}</h2>
+      <ul class="list-unstyled small mb-0">{% for j in jobs %}<li>{{ j.run_at|date:"d.m.Y H:i" }} · {{ j.label }} · {{ j.get_status_display }}{% if j.status == "cancelled" %} ({{ j.last_error }}){% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

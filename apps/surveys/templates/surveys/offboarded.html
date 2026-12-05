@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Уход оформлен" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Уход оформлен" %}: {{ episode.employee.full_name }}</h1>
+<p>{{ t.date|date:"d.m.Y" }} · {{ t.get_reason_display }} · {{ t.get_voluntary_display }}</p>
+{% if link %}<div class="aio-card p-3 mb-3"><strong>{% translate "Одноразовая ссылка на анкету при уходе" %}</strong>
+  <p class="small mb-1">{% translate "Показывается один раз — если письмо не будет доставлено (почта выключена), передайте её сотруднику. Не открывайте её сами: ссылка одноразовая." %}</p>
+  <code class="d-block text-break">{{ link }}</code></div>{% endif %}
+{% if inv %}<p class="small">{% translate "Анкета при уходе" %}: {{ inv.get_status_display }} · {% translate "действует до" %} {{ inv.expires_on|date:"d.m.Y" }}</p>{% endif %}
+<a href="{% url 'accounts:person_detail' episode.employee_id %}">{% translate "К карточке сотрудника" %}</a>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Состояние системы" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Состояние системы" %}</h1>
+<p>{% translate "Технический раздел. HR-данные здесь не показываются." %}</p>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="aio-card p-3">
+    <h2>{% translate "Окружение" %}</h2>
+    <table class="table mb-0">
+      <tr><th scope="row">Python</th><td>{{ runtime.python }}</td></tr>
+      <tr><th scope="row">Django</th><td>{{ runtime.django }}</td></tr>
+      <tr><th scope="row">{% translate "База данных" %}</th><td>{{ db.vendor }} — {% if db.ok %}{% translate "доступна" %}{% else %}{% translate "ошибка" %} ({{ db.error }}){% endif %}</td></tr>
+      <tr><th scope="row">{% translate "Часовой пояс" %}</th><td>{{ runtime.time_zone }}</td></tr>
+      <tr><th scope="row">APP_MODE / MAIL_MODE / AGENT_MODE</th><td>{{ modes.app_mode }} / {{ modes.mail_mode }} / {{ modes.agent_mode }}</td></tr>
+      <tr><th scope="row">{% translate "Внешние отправки" %}</th><td>{% if modes.external_sends_enabled %}{% translate "включены" %}{% else %}{% translate "выключены" %}{% endif %}</td></tr>
+    </table>
+  </div></div>
+  <div class="col-lg-6"><div class="aio-card p-3">
+    <h2>{% translate "Интеграции" %}</h2>
+    <table class="table mb-0">
+      {% for item in integrations %}<tr><th scope="row">{{ item.name }}</th><td>{{ item.label }}</td></tr>{% endfor %}
+    </table>
+    <p class="small mt-2 mb-0">{% translate "Соединения с внешними сервисами на этом экране не проверяются." %}</p>
+  </div></div>
+</div>
+{% endblock %}

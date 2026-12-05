@@ -1,0 +1,7459 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 07:57+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Неверный логин или пароль."
+msgstr "Incorrect username or password."
+
+#, python-format
+msgid ""
+"Слишком много неудачных попыток входа. Подождите %(minutes)s минут и "
+"попробуйте снова."
+msgstr ""
+"Too many failed sign-in attempts. Wait %(minutes)s minutes and try again."
+
+msgid "название"
+msgstr "name"
+
+msgid "демонстрационная"
+msgstr "demo"
+
+msgid "организация"
+msgstr "organization"
+
+msgid "организации"
+msgstr "organizations"
+
+msgid "фамилия"
+msgstr "last name"
+
+msgid "имя"
+msgstr "first name"
+
+msgid "отчество"
+msgstr "middle name"
+
+msgid "должность"
+msgstr "position"
+
+msgid "рабочий email"
+msgstr "work email"
+
+msgid "табельный / внешний ID"
+msgstr "employee number / external ID"
+
+msgid "Стабильный идентификатор для импорта из кадровой системы."
+msgstr "Stable identifier for import from the HR system."
+
+msgid "активна"
+msgstr "active"
+
+msgid "сотрудник"
+msgstr "employee"
+
+msgid "сотрудники"
+msgstr "employees"
+
+msgid "оффер"
+msgstr "offer"
+
+msgid "подготовка к выходу"
+msgstr "preboarding"
+
+msgid "адаптация"
+msgstr "onboarding"
+
+msgid "адаптация завершена"
+msgstr "onboarding completed"
+
+msgid "уволен"
+msgstr "terminated"
+
+msgid "отказ от выхода"
+msgstr "offer withdrawn"
+
+msgid "добровольное"
+msgstr "voluntary"
+
+msgid "недобровольное"
+msgstr "involuntary"
+
+msgid "неизвестно"
+msgstr "unknown"
+
+msgid "кадровый эпизод"
+msgstr "employment episode"
+
+msgid "кадровые эпизоды"
+msgstr "employment episodes"
+
+msgid "Сотрудник из другой организации."
+msgstr "The employee belongs to another organization."
+
+msgid "Сотрудник не может быть своим руководителем."
+msgstr "An employee cannot be their own manager."
+
+msgid "Сотрудник не может быть своим наставником."
+msgstr "An employee cannot be their own mentor."
+
+msgid "HR"
+msgstr "HR"
+
+msgid "Руководитель"
+msgstr "Manager"
+
+msgid "Наставник"
+msgstr "Mentor"
+
+msgid "Новый сотрудник"
+msgstr "New employee"
+
+msgid "назначение роли"
+msgstr "role assignment"
+
+msgid "назначения ролей"
+msgstr "role assignments"
+
+msgid "язык интерфейса"
+msgstr "interface language"
+
+msgid "профиль пользователя"
+msgstr "user profile"
+
+msgid "профили пользователей"
+msgstr "user profiles"
+
+msgid "попытка входа"
+msgstr "sign-in attempt"
+
+msgid "попытки входа"
+msgstr "sign-in attempts"
+
+msgid "HR: управление адаптацией"
+msgstr "HR: onboarding management"
+
+msgid "Обзор"
+msgstr "Overview"
+
+msgid "Сотрудники"
+msgstr "Employees"
+
+msgid "Пребординг"
+msgstr "Preboarding"
+
+msgid "Планы адаптации"
+msgstr "Onboarding plans"
+
+msgid "Профили успешности и шаблоны"
+msgstr "Success profiles and templates"
+
+msgid "Обучение и мини-LMS"
+msgstr "Learning & mini-LMS"
+
+msgid "Прогресс обучения"
+msgstr "Learning progress"
+
+msgid "Справочники"
+msgstr "Reference data"
+
+msgid "База знаний"
+msgstr "Knowledge base"
+
+msgid "Ежемесячная проверка"
+msgstr "Monthly review"
+
+msgid "Отсутствия и замещения"
+msgstr "Absences and substitutions"
+
+msgid "Запросы в HR"
+msgstr "HR requests"
+
+msgid "Кейсы и рубрики"
+msgstr "Cases and rubrics"
+
+msgid "ИИ-помощник"
+msgstr "AI assistant"
+
+msgid "Интеграции"
+msgstr "Integrations"
+
+msgid "Автоматизация и почта"
+msgstr "Automation & mail"
+
+msgid "Анкеты и обратная связь"
+msgstr "Surveys & feedback"
+
+msgid "Аналитика"
+msgstr "Analytics"
+
+msgid "Сигналы риска"
+msgstr "Risk signals"
+
+msgid "Лаборатория улучшений"
+msgstr "Improvement Lab"
+
+msgid "Журнал действий агента"
+msgstr "Agent activity log"
+
+msgid "Требует действия"
+msgstr "Needs your action"
+
+msgid "Планы на согласовании"
+msgstr "Plans awaiting approval"
+
+msgid "Практические задания"
+msgstr "Practical assignments"
+
+msgid "Проверка кейсов"
+msgstr "Case review"
+
+msgid "Итоги анкет команды"
+msgstr "Team survey summary"
+
+msgid "Аналитика команды"
+msgstr "Team analytics"
+
+msgid "Сигналы риска команды"
+msgstr "Team risk signals"
+
+msgid "Предложения агента"
+msgstr "Agent proposals"
+
+msgid "Мой путь"
+msgstr "My journey"
+
+msgid "Главная"
+msgstr "Home"
+
+msgid "Задачи и миссии"
+msgstr "Tasks & missions"
+
+msgid "Календарь"
+msgstr "Calendar"
+
+msgid "Коллеги и знакомства"
+msgstr "Colleagues & introductions"
+
+msgid "Кейсы и тренировки"
+msgstr "Cases and training"
+
+msgid "Анкеты"
+msgstr "Surveys"
+
+msgid "Техническое администрирование"
+msgstr "Technical administration"
+
+msgid "Состояние системы"
+msgstr "System status"
+
+#, python-format
+msgid "Добро пожаловать, %(name)s!"
+msgstr "Welcome, %(name)s!"
+
+msgid "Добро пожаловать!"
+msgstr "Welcome!"
+
+#, python-format
+msgid "День %(day)s адаптации"
+msgstr "Onboarding day %(day)s"
+
+msgid "Плановый выход:"
+msgstr "Planned start:"
+
+msgid ""
+"Ваш маршрут: миссии, обучение и поддержка. Мы рядом — по любому вопросу "
+"обращайтесь к руководителю или наставнику."
+msgstr ""
+"Your path: missions, learning and support. We are here for you — ask your "
+"manager or mentor about anything."
+
+msgid "Ваши контакты"
+msgstr "Your contacts"
+
+msgid ""
+"Руководитель и наставник пока не назначены. HR сообщит, когда это "
+"произойдёт."
+msgstr ""
+"Your manager and mentor have not been assigned yet. HR will let you know "
+"when they are."
+
+msgid "Миссия дня"
+msgstr "Mission of the day"
+
+msgid "обязательно"
+msgstr "mandatory"
+
+msgid "Срок"
+msgstr "Due"
+
+msgid "просрочено"
+msgstr "overdue"
+
+msgid "Открыть модуль"
+msgstr "Open module"
+
+msgid "Открыть задачи"
+msgstr "Open tasks"
+
+msgid "На ближайшую неделю всё сделано. Отличная работа!"
+msgstr "Everything for the coming week is done. Great work!"
+
+msgid "План недели"
+msgstr "Week plan"
+
+msgid "Весь календарь"
+msgstr "Full calendar"
+
+msgid "HR: обзор"
+msgstr "HR: overview"
+
+msgid "Обзор адаптации"
+msgstr "Onboarding overview"
+
+msgid "Данные из базы приложения по вашей организации."
+msgstr "Data from the application database for your organization."
+
+#, python-format
+msgid ""
+"Ежемесячная проверка за %(p)s: ждут решения %(n)s пунктов (устаревшие, "
+"изменённые и неполные справочники и документы)."
+msgstr ""
+"Monthly review for %(p)s: %(n)s items await a decision (outdated, changed "
+"and incomplete reference data and documents)."
+
+msgid "Открыть проверку"
+msgstr "Open the review"
+
+msgid "Ключевые показатели"
+msgstr "Key indicators"
+
+msgid "Карточек сотрудников"
+msgstr "Employee records"
+
+msgid "Текущие выходы и адаптация"
+msgstr "Upcoming starts and onboarding"
+
+msgid "Сотрудник"
+msgstr "Employee"
+
+msgid "Должность"
+msgstr "Position"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Выход"
+msgstr "Start date"
+
+msgid "Сейчас нет сотрудников на этапе оффера, подготовки или адаптации."
+msgstr ""
+"There are no employees at the offer, preboarding or onboarding stage right "
+"now."
+
+msgid "Скоро здесь"
+msgstr "Coming soon"
+
+msgid "Критические блокеры пребординга"
+msgstr "Critical preboarding blockers"
+
+msgid "Несогласованные планы"
+msgstr "Plans not yet approved"
+
+msgid "Аналитика и когорты"
+msgstr "Analytics & cohorts"
+
+msgid "ФИО"
+msgstr "Full name"
+
+msgid "Учётная запись"
+msgstr "Account"
+
+msgid "отключена"
+msgstr "disabled"
+
+msgid "нет"
+msgstr "none"
+
+msgid ""
+"Карточек сотрудников пока нет. Создание карточек и импорт справочников "
+"появятся на этапах 02–03."
+msgstr ""
+"There are no employee records yet. Creating records and importing reference "
+"data will arrive in stages 02–03."
+
+msgid "Нет назначенной роли"
+msgstr "No role assigned"
+
+msgid ""
+"У вашей учётной записи нет действующей роли. Обратитесь к HR: роль "
+"назначается только уполномоченным сотрудником."
+msgstr ""
+"Your account has no active role. Please contact HR: roles are assigned only "
+"by an authorized person."
+
+msgid "Эпизоды адаптации"
+msgstr "Onboarding episodes"
+
+msgid "Плановый выход"
+msgstr "Planned start"
+
+msgid "Фактический выход"
+msgstr "Actual start"
+
+msgid "Действие"
+msgstr "Action"
+
+msgid "Завершить адаптацию"
+msgstr "Complete onboarding"
+
+msgid "Оформить уход"
+msgstr "Record departure"
+
+msgid "Вехи"
+msgstr "Milestones"
+
+msgid "Итоги ухода"
+msgstr "Departure summary"
+
+msgid "Эпизодов адаптации нет."
+msgstr "No onboarding episodes."
+
+msgid "Настройки"
+msgstr "Settings"
+
+msgid "Настройки и язык"
+msgstr "Settings & language"
+
+msgid "Язык интерфейса"
+msgstr "Interface language"
+
+msgid "Выбор сохраняется в вашем профиле и действует на всех устройствах."
+msgstr "Your choice is saved in your profile and applies on all devices."
+
+msgid "Сохранить"
+msgstr "Save"
+
+msgid "Сменить пароль"
+msgstr "Change password"
+
+msgid "Технический раздел. HR-данные здесь не показываются."
+msgstr "Technical section. HR data is not shown here."
+
+msgid "Окружение"
+msgstr "Environment"
+
+msgid "База данных"
+msgstr "Database"
+
+msgid "доступна"
+msgstr "available"
+
+msgid "ошибка"
+msgstr "error"
+
+msgid "Часовой пояс"
+msgstr "Time zone"
+
+msgid "Внешние отправки"
+msgstr "External sending"
+
+msgid "включены"
+msgstr "enabled"
+
+msgid "выключены"
+msgstr "disabled"
+
+msgid "Соединения с внешними сервисами на этом экране не проверяются."
+msgstr "Connections to external services are not tested on this screen."
+
+msgid "Моя команда в адаптации"
+msgstr "My team in onboarding"
+
+msgid "Мои подопечные"
+msgstr "My mentees"
+
+msgid "Настройки сохранены."
+msgstr "Settings saved."
+
+msgid "записать действие по сигналу риска"
+msgstr "record an action for a risk signal"
+
+msgid "проверить эффект действия"
+msgstr "check the effect of an action"
+
+msgid "назначить повторную проверку"
+msgstr "schedule a follow-up check"
+
+msgid "отправить стандартное письмо-напоминание"
+msgstr "send a standard reminder email"
+
+msgid "запросить короткую обратную связь"
+msgstr "request short feedback"
+
+msgid "назначить утверждённый необязательный модуль"
+msgstr "assign an approved optional module"
+
+msgid "передать вопрос HR"
+msgstr "escalate to HR"
+
+msgid "перенести срок задачи (исходный срок сохраняется)"
+msgstr "move a task due date (the original due date is kept)"
+
+msgid "создать заявку на ресурс или доступ"
+msgstr "create a resource or access request"
+
+msgid "ежедневный разбор"
+msgstr "daily review"
+
+msgid "новый сигнал риска"
+msgstr "new risk signal"
+
+msgid "повторная проверка"
+msgstr "follow-up check"
+
+msgid "проблема не решена после действия"
+msgstr "problem not solved after the action"
+
+#, python-format
+msgid "Решение записано: %(s)s."
+msgstr "Decision recorded: %(s)s."
+
+msgid "Лимит — целое число."
+msgstr "The limit must be a whole number."
+
+msgid "Настройки агента сохранены."
+msgstr "Agent settings saved."
+
+msgid ""
+"Разбор поставлен в очередь — его выполнит фоновый процесс в течение минуты."
+msgstr "Review queued — the background worker will run it within a minute."
+
+msgid "Разбор уже в очереди."
+msgstr "The review is already queued."
+
+msgid "выключена"
+msgstr "disabled"
+
+msgid "предпросмотр (письма не отправляются)"
+msgstr "preview (emails are not sent)"
+
+msgid "тест: только на подтверждённые адреса"
+msgstr "test: confirmed addresses only"
+
+msgid "режим почты"
+msgstr "mail mode"
+
+msgid "автоматизация остановлена (стоп-кран)"
+msgstr "automation stopped (kill switch)"
+
+msgid "разрешить отправку писем при ускоренном демо-времени"
+msgstr "allow sending emails during accelerated demo time"
+
+msgid "выключен"
+msgstr "off"
+
+msgid "тест: только предложения, всё выполняет человек"
+msgstr "test: proposals only, a person carries out everything"
+
+msgid "автономно: уровни 1–2 сам, уровень 3 — после согласования"
+msgstr "autonomous: levels 1–2 by itself, level 3 after approval"
+
+msgid "режим агента"
+msgstr "agent mode"
+
+msgid "лимит запусков агента в день"
+msgstr "daily agent run limit"
+
+msgid "агент использует ИИ (платные запросы в пределах бюджета)"
+msgstr "agent uses AI (paid requests within budget)"
+
+msgid "ожидает"
+msgstr "pending"
+
+msgid "выполняется"
+msgstr "running"
+
+msgid "выполнено"
+msgstr "succeeded"
+
+msgid "повтор"
+msgstr "retry"
+
+msgid "нужна ручная проверка"
+msgstr "manual check needed"
+
+msgid "отменено"
+msgstr "cancelled"
+
+msgid "оффер принят и дата подтверждена"
+msgstr "offer accepted and date confirmed"
+
+msgid "дата выхода изменена"
+msgstr "start date changed"
+
+msgid "фактический выход подтверждён"
+msgstr "actual start confirmed"
+
+msgid "запрошен проект плана ИИ"
+msgstr "AI plan draft requested"
+
+msgid "голосовая тренировка завершена: оценка по расшифровке"
+msgstr "voice training ended: assessment from the transcript"
+
+msgid "увольнение подтверждено HR: остановка адаптации"
+msgstr "termination confirmed by HR: onboarding stopped"
+
+msgid "проверка готовности за 7 дней"
+msgstr "readiness check 7 days before"
+
+msgid "накануне выхода: проверка и приветственное письмо"
+msgstr "day before start: check and welcome email"
+
+msgid "проверка просрочки критичной заявки"
+msgstr "overdue check for a critical request"
+
+msgid "напоминание подтвердить выход"
+msgstr "reminder to confirm the start"
+
+msgid "напоминание/эскалация: согласование плана"
+msgstr "reminder/escalation: plan approval"
+
+msgid "возвращение из отсутствия: отзыв замещения и сводка"
+msgstr "return from absence: revoke substitution and send summary"
+
+msgid "агент: разбор ситуации и предложение действия"
+msgstr "agent: situation review and action proposal"
+
+msgid "агент: проверка эффекта действия"
+msgstr "agent: checking the effect of an action"
+
+msgid "задание по расписанию"
+msgstr "scheduled job"
+
+msgid "открыть анкету адаптации"
+msgstr "open onboarding survey"
+
+msgid "закрыть анкету по истечении срока"
+msgstr "close survey when it expires"
+
+msgid "не отправлено: почта выключена"
+msgstr "not sent: mail is off"
+
+msgid "предпросмотр"
+msgstr "preview"
+
+msgid "задержано: ускоренное демо-время"
+msgstr "held: accelerated demo time"
+
+msgid "в очереди на отправку"
+msgstr "queued for sending"
+
+msgid "принято почтовым сервисом"
+msgstr "accepted by the mail service"
+
+msgid "не отправлено (ошибка)"
+msgstr "not sent (error)"
+
+msgid "нужна ручная сверка"
+msgstr "manual reconciliation needed"
+
+msgid "предложение получено"
+msgstr "proposal received"
+
+msgid "действие не требуется"
+msgstr "no action needed"
+
+msgid "предложение отклонено проверкой сервера"
+msgstr "proposal rejected by server validation"
+
+msgid "ошибка (ИИ недоступен или ответ некорректен)"
+msgstr "error (AI unavailable or invalid response)"
+
+msgid "пропущен (стоп-кран, режим или лимит)"
+msgstr "skipped (kill switch, mode or limit)"
+
+msgid "ждёт решения человека"
+msgstr "awaiting a human decision"
+
+msgid "согласовано и выполнено"
+msgstr "approved and carried out"
+
+msgid "отклонено человеком"
+msgstr "declined by a person"
+
+msgid "ошибка выполнения"
+msgstr "execution error"
+
+msgid "запрещено: только решение человека"
+msgstr "forbidden: human decision only"
+
+msgid "ждёт проверки"
+msgstr "awaiting check"
+
+msgid "эффект подтверждён данными"
+msgstr "effect confirmed by data"
+
+msgid "проблема сохраняется"
+msgstr "problem persists"
+
+msgid "недостаточно данных"
+msgstr "insufficient data"
+
+msgid "ежемесячная проверка базы знаний (первый рабочий день)"
+msgstr "monthly knowledge base review (first working day)"
+
+msgid "поиск сигналов риска по правилам"
+msgstr "rule-based risk signal search"
+
+msgid "ежедневная сводка HR"
+msgstr "daily HR brief"
+
+msgid "еженедельная сводка HR (понедельник)"
+msgstr "weekly HR brief (Monday)"
+
+msgid "агент: разбор ситуаций по сотрудникам"
+msgstr "agent: review of employee situations"
+
+msgid "контрольные дни 30/60/90"
+msgstr "checkpoint days 30/60/90"
+
+msgid "проверка эффекта вмешательств"
+msgstr "checking the effect of interventions"
+
+msgid "ежемесячный отчёт: срез метрик"
+msgstr "monthly report: metrics snapshot"
+
+msgid "Журнал аудита"
+msgstr "Audit log"
+
+msgid ""
+"Записи только добавляются: изменить или удалить их из приложения нельзя. "
+"Секреты скрыты, адреса почты маскируются."
+msgstr ""
+"Entries are append-only: they cannot be changed or deleted from the "
+"application. Secrets are hidden and email addresses masked."
+
+msgid "Фильтр"
+msgstr "Filter"
+
+msgid "все"
+msgstr "all"
+
+msgid "люди"
+msgstr "people"
+
+msgid "агент"
+msgstr "agent"
+
+msgid "система"
+msgstr "system"
+
+msgid "Когда"
+msgstr "When"
+
+msgid "Кто"
+msgstr "Who"
+
+msgid "Права"
+msgstr "Permission"
+
+msgid "Описание"
+msgstr "Description"
+
+#| msgid "Как решено"
+msgid "разрешено"
+msgstr "allowed"
+
+#| msgid "на согласовании"
+msgid "нужно согласование"
+msgstr "approval required"
+
+#| msgid "не указано"
+msgid "отказано"
+msgstr "denied"
+
+#| msgid "отклонено человеком"
+msgid "только человек"
+msgstr "human only"
+
+msgid "Записей нет."
+msgstr "No entries."
+
+msgid "К журналу агента"
+msgstr "Back to the agent log"
+
+msgid "Фоновый обработчик"
+msgstr "Background worker"
+
+msgid "работает"
+msgstr "running"
+
+msgid "не запущен"
+msgstr "not running"
+
+msgid ""
+"Без него события и письма не обрабатываются. На стенде он запускается вместе"
+" с приложением (scripts/run_preview.sh)."
+msgstr ""
+"Without it, events and emails are not processed. On the test environment it "
+"starts together with the app (scripts/run_preview.sh)."
+
+msgid "Отправка писем сейчас"
+msgstr "Email sending now"
+
+msgid "разрешена (только тестовые адреса)"
+msgstr "allowed (test addresses only)"
+
+msgid "не выполняется"
+msgstr "not performed"
+
+msgid "Демо-время"
+msgstr "Demo time"
+
+msgid "симуляция"
+msgstr "simulation"
+
+msgid "совпадает с реальным"
+msgstr "matches real time"
+
+msgid "Режим почты"
+msgstr "Mail mode"
+
+msgid "Сохранить режим"
+msgstr "Save mode"
+
+msgid ""
+"В тестовом режиме ВСЕ получатели (To, Cc, Bcc) заменяются подтверждёнными "
+"адресами ниже, тема начинается с [TEST], логические получатели видны в "
+"журнале и в начале письма. На адреса example.com письма не уходят никогда."
+msgstr ""
+"In test mode ALL recipients (To, Cc, Bcc) are replaced by the confirmed "
+"addresses below, the subject starts with [TEST], and logical recipients are "
+"shown in the log and at the top of the email. Emails are never sent to "
+"example.com addresses."
+
+msgid "Внешние отправки запрещены на уровне сервера."
+msgstr "External sending is disabled at server level."
+
+msgid ""
+"Чтобы разрешить на своём стенде, добавьте Codespaces secret "
+"EXTERNAL_SENDS_ENABLED=true (docs/INTEGRATIONS.md, раздел 8)."
+msgstr ""
+"To allow it on your test environment, add the Codespaces secret "
+"EXTERNAL_SENDS_ENABLED=true (docs/INTEGRATIONS.md, section 8)."
+
+msgid "Подтверждённые тестовые адреса"
+msgstr "Confirmed test addresses"
+
+msgid "отключить"
+msgstr "disable"
+
+msgid "Адресов нет."
+msgstr "No addresses."
+
+msgid "Также из настроек сервера"
+msgstr "Also from server settings"
+
+msgid "Ваш email для тестовых писем"
+msgstr "Your email for test messages"
+
+msgid ""
+"Это мой адрес. Я согласен(на) получать на него тестовые письма с "
+"вымышленными данными."
+msgstr ""
+"This is my address. I agree to receive test emails with fictitious data at "
+"it."
+
+msgid "Подтвердить адрес"
+msgstr "Confirm address"
+
+msgid "Gmail (только отправка)"
+msgstr "Gmail (send only)"
+
+msgid ""
+"Google не настроен (нет OAuth-клиента). Инструкция — docs/INTEGRATIONS.md, "
+"разделы 7–8. Адрес возврата для Gmail:"
+msgstr ""
+"Google is not configured (no OAuth client). Instructions: "
+"docs/INTEGRATIONS.md, sections 7–8. Gmail redirect URI:"
+
+msgid "Переподключить"
+msgstr "Reconnect"
+
+msgid "Подключить Gmail"
+msgstr "Connect Gmail"
+
+msgid "Отключить"
+msgstr "Disconnect"
+
+msgid "Адрес возврата для настройки OAuth-клиента:"
+msgstr "Redirect URI for the OAuth client configuration:"
+
+#, python-format
+msgid "Отправить одно тестовое письмо на: %(list)s"
+msgstr "Send one test email to: %(list)s"
+
+msgid "Отправить тестовое письмо"
+msgstr "Send test email"
+
+msgid "Стоп-кран"
+msgstr "Kill switch"
+
+msgid ""
+"Автоматизация ОСТАНОВЛЕНА: события, задания и письма не обрабатываются."
+msgstr "Automation is STOPPED: events, jobs and emails are not processed."
+
+msgid ""
+"Автоматизация работает. Остановка блокирует все новые действия (события, "
+"задания, письма) до снятия."
+msgstr ""
+"Automation is running. Stopping blocks all new actions (events, jobs, "
+"emails) until resumed."
+
+msgid "Возобновить автоматизацию"
+msgstr "Resume automation"
+
+msgid "Остановить автоматизацию"
+msgstr "Stop automation"
+
+msgid "Демо-часы"
+msgstr "Demo clock"
+
+msgid ""
+"Для демонстрации сроков: переводят время приложения вперёд (системные часы "
+"не меняются). Задания выполняются по порядку и записываются в журнал. При "
+"ускоренном времени письма задерживаются, если не разрешено ниже."
+msgstr ""
+"For demonstrating deadlines: moves the application time forward (the system "
+"clock does not change). Jobs run in order and are logged. During accelerated"
+" time emails are held unless allowed below."
+
+msgid "Подтверждаю перевод времени"
+msgstr "I confirm moving the time"
+
+msgid "+1 день"
+msgstr "+1 day"
+
+msgid "+1 неделя"
+msgstr "+1 week"
+
+msgid "+1 месяц"
+msgstr "+1 month"
+
+msgid "Понимаю: при ускоренном времени тестовые письма могут уйти пачкой"
+msgstr ""
+"I understand: during accelerated time test emails may be sent in a batch"
+
+msgid "Запретить письма при симуляции"
+msgstr "Disallow emails during simulation"
+
+msgid "Разрешить письма при симуляции"
+msgstr "Allow emails during simulation"
+
+msgid "Нужна ручная сверка"
+msgstr "Manual reconciliation needed"
+
+msgid "Очередь"
+msgstr "Queue"
+
+msgid "Задания в ожидании"
+msgstr "Pending jobs"
+
+msgid "Последние события"
+msgstr "Recent events"
+
+msgid "Журнал писем"
+msgstr "Email log"
+
+msgid "Создано"
+msgstr "Created"
+
+msgid "Тема"
+msgstr "Subject"
+
+msgid "Кому (логически)"
+msgstr "To (logical)"
+
+msgid "Фактически"
+msgstr "Actual"
+
+msgid "Состояние"
+msgstr "State"
+
+msgid ""
+"Агент предлагает минимальные разрешённые действия по фактам. Права, уровень "
+"согласования и аргументы проверяет сервер. Кадровые решения агенту "
+"недоступны."
+msgstr ""
+"The agent proposes minimal permitted actions based on facts. The server "
+"checks permissions, approval level and arguments. HR decisions are not "
+"available to the agent."
+
+msgid "Стоп-кран, почта и демо-время"
+msgstr "Kill switch, mail and demo time"
+
+msgid "Режим"
+msgstr "Mode"
+
+msgid "ИИ"
+msgstr "AI"
+
+msgid "включён"
+msgstr "on"
+
+msgid "выключен — работают правила без ИИ"
+msgstr "off — rules without AI are used"
+
+msgid "ВКЛЮЧЁН — новые действия заблокированы"
+msgstr "ON — new actions are blocked"
+
+msgid "Ждут решения человека"
+msgstr "Awaiting a human decision"
+
+#, python-format
+msgid "уровень %(l)s"
+msgstr "level %(l)s"
+
+msgid "предложение ИИ"
+msgstr "AI proposal"
+
+msgid "правило"
+msgstr "rule"
+
+msgid "Технические детали"
+msgstr "Technical details"
+
+msgid "Причина"
+msgstr "Reason"
+
+msgid "гипотеза"
+msgstr "hypothesis"
+
+msgid "Критерий проверки"
+msgstr "Verification criterion"
+
+msgid "проверить"
+msgstr "check"
+
+msgid "Комментарий"
+msgstr "Comment"
+
+msgid "Согласовать и выполнить"
+msgstr "Approve and carry out"
+
+msgid "Отклонить"
+msgstr "Reject"
+
+msgid "Нет предложений, ожидающих решения."
+msgstr "No proposals awaiting a decision."
+
+msgid "Последние действия"
+msgstr "Recent actions"
+
+msgid "Проверка эффекта"
+msgstr "Effect check"
+
+msgid "Действий пока нет."
+msgstr "No actions yet."
+
+msgid "Запуски агента"
+msgstr "Agent runs"
+
+msgid "Поставить разбор ситуаций в очередь"
+msgstr "Queue a situation review"
+
+msgid "Повод"
+msgstr "Trigger"
+
+msgid "Способ"
+msgstr "Method"
+
+msgid "Итог"
+msgstr "Outcome"
+
+msgid "правила"
+msgstr "rules"
+
+msgid "Запусков пока нет."
+msgstr "No runs yet."
+
+msgid "Настройки агента и расписания"
+msgstr "Agent settings and schedules"
+
+msgid "Режим агента"
+msgstr "Agent mode"
+
+msgid "Лимит запусков в сутки"
+msgstr "Runs per day limit"
+
+msgid ""
+"Агент использует ИИ (платные запросы Anthropic в пределах бюджета; без "
+"галочки — правила без ИИ)"
+msgstr ""
+"Agent uses AI (paid Anthropic requests within budget; unchecked — rules "
+"without AI)"
+
+msgid "Расписания (время по демо-часам)"
+msgstr "Schedules (time by the demo clock)"
+
+msgid "Задание"
+msgstr "Assignment"
+
+msgid "Включено"
+msgstr "Enabled"
+
+msgid "Час"
+msgstr "Hour"
+
+msgid "Навигация"
+msgstr "Breadcrumbs"
+
+msgid "Логические получатели"
+msgstr "Logical recipients"
+
+msgid "Фактические получатели"
+msgstr "Actual recipients"
+
+msgid "Доказательство провайдера"
+msgstr "Provider evidence"
+
+msgid "«Принято почтовым сервисом» не означает «доставлено» или «прочитано»."
+msgstr "“Accepted by the mail service” does not mean “delivered” or “read”."
+
+msgid "Попыток"
+msgstr "Attempts"
+
+msgid "Ручная сверка"
+msgstr "Manual reconciliation"
+
+msgid ""
+"Результат отправки неизвестен: письмо могло уйти. Проверьте папку "
+"«Отправленные» в Gmail тестового аккаунта и выберите решение. "
+"Автоматического повтора нет, чтобы не отправить дубль."
+msgstr ""
+"The sending result is unknown: the email may have been sent. Check the "
+"“Sent” folder in the test Gmail account and choose a decision. There is no "
+"automatic retry so that no duplicate is sent."
+
+msgid "Письмо есть в «Отправленных»"
+msgstr "The email is in “Sent”"
+
+msgid "Письма нет — отправить снова"
+msgstr "Not there — send again"
+
+msgid "Отменить"
+msgstr "Cancel"
+
+msgid "Как письмо выглядит в тестовом режиме"
+msgstr "How the email looks in test mode"
+
+#, python-format
+msgid "Режим почты: %(m)s."
+msgstr "Mail mode: %(m)s."
+
+msgid "Автоматизация остановлена: новые действия не выполняются."
+msgstr "Automation stopped: no new actions are performed."
+
+msgid "Автоматизация снова работает."
+msgstr "Automation is running again."
+
+msgid "Подтвердите галочкой: письма при ускоренном времени могут уйти пачкой."
+msgstr ""
+"Confirm with the checkbox: during accelerated time emails may be sent in a "
+"batch."
+
+msgid "Неизвестное действие."
+msgstr "Unknown action."
+
+msgid "Неверный email."
+msgstr "Invalid email."
+
+msgid "Адреса example.com/.org/.net не могут быть тестовыми получателями."
+msgstr "example.com/.org/.net addresses cannot be test recipients."
+
+msgid ""
+"Подтвердите галочкой, что это ваш адрес и вы согласны получать тестовые "
+"письма."
+msgstr ""
+"Confirm with the checkbox that this is your address and you agree to receive"
+" test emails."
+
+msgid "Тестовый адрес подтверждён."
+msgstr "Test address confirmed."
+
+msgid "Подтвердите перевод демо-времени галочкой."
+msgstr "Confirm moving the demo time with the checkbox."
+
+#, python-format
+msgid ""
+"Демо-время: %(t)s. Задания с наступившим сроком worker обработает по "
+"порядку."
+msgstr "Demo time: %(t)s. The worker will process due jobs in order."
+
+msgid "Gmail не подключён."
+msgstr "Gmail is not connected."
+
+msgid "Подтвердите отправку тестового письма галочкой."
+msgstr "Confirm sending the test email with the checkbox."
+
+#, python-format
+msgid "Письмо принято Gmail (id %(id)s). Проверьте входящие."
+msgstr "Email accepted by Gmail (id %(id)s). Check your inbox."
+
+#, python-format
+msgid "Письмо не отправлено: %(e)s"
+msgstr "Email not sent: %(e)s"
+
+msgid "Неизвестное решение."
+msgstr "Unknown decision."
+
+msgid "Веха"
+msgstr "Milestone"
+
+msgid "Дата достижения"
+msgstr "Date achieved"
+
+msgid "Объём самостоятельности / какие критерии выполнены"
+msgstr "Scope of independence / criteria met"
+
+msgid "Факты-подтверждения (что сделано, где проверить)"
+msgstr "Supporting facts (what was done, where to check)"
+
+msgid "Опишите факты подробнее."
+msgstr "Describe the facts in more detail."
+
+msgid "Название"
+msgstr "Name"
+
+msgid "Метрика оценки"
+msgstr "Evaluation metric"
+
+msgid "Критерий успеха"
+msgstr "Success criterion"
+
+msgid "Конец периода раньше начала."
+msgstr "The period ends before it starts."
+
+msgid "Когорта «после» должна начинаться после когорты «до»."
+msgstr "The “after” cohort must start after the “before” cohort."
+
+msgid "TTP, медиана дней (меньше — лучше)"
+msgstr "TTP, median days (lower is better)"
+
+msgid "Достижение продуктивности к 90 дню, %"
+msgstr "Productivity reached by day 90, %"
+
+msgid "Удержание 90 дней, %"
+msgstr "90-day retention, %"
+
+msgid "Своевременность задач, %"
+msgstr "Task timeliness, %"
+
+msgid "TTFV, медиана дней (меньше — лучше)"
+msgstr "TTFV, median days (lower is better)"
+
+msgid "Согласовать можно только черновик."
+msgstr "Only a draft can be approved."
+
+msgid "Задайте периоды когорт «до» и «после» для сравнения."
+msgstr "Set the “before” and “after” cohort periods to compare."
+
+msgid "Оценивать можно только согласованный эксперимент."
+msgstr "Only an approved experiment can be evaluated."
+
+#, python-format
+msgid "Выборка меньше %(n)s — вывод неубедителен."
+msgstr "Sample smaller than %(n)s — the conclusion is not reliable."
+
+msgid ""
+"Есть незрелые наблюдения: они не входят в расчёт, сравнение может "
+"измениться."
+msgstr ""
+"There are immature observations: they are excluded, so the comparison may "
+"change."
+
+msgid "Адаптация начата/завершена, но нет даты фактического выхода"
+msgstr "Onboarding started/completed but there is no actual start date"
+
+msgid "Дата увольнения раньше даты выхода"
+msgstr "Termination date is before the start date"
+
+msgid ""
+"Увольнение без типа (добровольное/нет) — в добровольной текучести отдельно"
+msgstr ""
+"Termination without a type (voluntary or not) — shown separately in "
+"voluntary turnover"
+
+msgid "Статус «уволен» без даты увольнения"
+msgstr "Status “terminated” without a termination date"
+
+msgid "Веха подтверждена раньше достижения или достигнута до выхода"
+msgstr ""
+"Milestone confirmed before it was achieved, or achieved before the start "
+"date"
+
+msgid "Веха достигнута после даты увольнения"
+msgstr "Milestone achieved after the termination date"
+
+msgid ""
+"Адаптация завершена без подтверждённой вехи продуктивности (TTP неизвестен)"
+msgstr ""
+"Onboarding completed without a confirmed productivity milestone (TTP "
+"unknown)"
+
+msgid "Нет должности/подразделения — эпизод не попадёт в фильтры по ним"
+msgstr "No position/department — the episode will not appear in those filters"
+
+msgid "У сотрудника несколько активных эпизодов одновременно"
+msgstr "The employee has several active episodes at once"
+
+msgid "Задача выполнена без даты выполнения — не участвует в своевременности"
+msgstr "Task done without a completion date — excluded from timeliness"
+
+#, python-format
+msgid ""
+"Незрелые наблюдения для горизонта %(n)s дн.: показываются отдельно, не нули"
+msgstr ""
+"Immature observations for the %(n)s-day horizon: shown separately, not as "
+"zeros"
+
+msgid "самостоятельность в согласованном объёме"
+msgstr "independence within the agreed scope"
+
+msgid "все утверждённые критерии продуктивности"
+msgstr "all approved productivity criteria"
+
+msgid "дата достижения"
+msgstr "date achieved"
+
+msgid "дата подтверждения"
+msgstr "confirmation date"
+
+msgid "подтверждение (факты)"
+msgstr "evidence (facts)"
+
+msgid "объём самостоятельности / критерии"
+msgstr "scope of independence / criteria"
+
+msgid "открыт"
+msgstr "open"
+
+msgid "действие назначено"
+msgstr "action assigned"
+
+msgid "ждёт проверки эффекта"
+msgstr "awaiting effect check"
+
+msgid "закрыт: эффект подтверждён"
+msgstr "closed: effect confirmed"
+
+msgid "снят: сигнал не подтвердился"
+msgstr "dismissed: signal not confirmed"
+
+msgid "высокая"
+msgstr "high"
+
+msgid "средняя"
+msgstr "medium"
+
+msgid "низкая"
+msgstr "low"
+
+msgid "черновик гипотезы"
+msgstr "draft hypothesis"
+
+msgid "эксперимент согласован"
+msgstr "experiment approved"
+
+msgid "эксперимент идёт"
+msgstr "experiment running"
+
+msgid "оценён"
+msgstr "evaluated"
+
+msgid "отклонён"
+msgstr "rejected"
+
+msgid "область (план/версия/группа)"
+msgstr "scope (plan/version/group)"
+
+msgid "факты (из данных)"
+msgstr "facts (from data)"
+
+msgid "качество данных и размер выборки"
+msgstr "data quality and sample size"
+
+msgid "альтернативные объяснения"
+msgstr "alternative explanations"
+
+msgid "изменение / действие"
+msgstr "change / action"
+
+msgid "метрика оценки"
+msgstr "evaluation metric"
+
+msgid "критерий успеха"
+msgstr "success criterion"
+
+msgid "когорта «до»: выход с"
+msgstr "“before” cohort: start from"
+
+msgid "когорта «до»: выход по"
+msgstr "“before” cohort: start until"
+
+msgid "когорта «после»: выход с"
+msgstr "“after” cohort: start from"
+
+msgid "когорта «после»: выход по"
+msgstr "“after” cohort: start until"
+
+msgid "Готовность к выходу"
+msgstr "Pre-start readiness"
+
+msgid ""
+"подтверждённые применимые заявки подготовки / все применимые; критические "
+"незавершённые — отдельно"
+msgstr ""
+"confirmed applicable preparation requests / all applicable; open critical "
+"ones shown separately"
+
+msgid "заявки пребординга"
+msgstr "preboarding requests"
+
+msgid "Готовность первого дня"
+msgstr "Day-one readiness"
+
+msgid ""
+"вышедшие, у кого все критические заявки подтверждены не позже дня выхода / "
+"вышедшие с известным статусом; без данных — отдельно"
+msgstr ""
+"starters whose critical requests were all confirmed by the start date / "
+"starters with a known status; no data — separately"
+
+msgid "заявки пребординга, дата выхода"
+msgstr "preboarding requests, start date"
+
+msgid "Время до первой рабочей задачи"
+msgstr "Time to first task"
+
+msgid ""
+"медиана: доступность первой рабочей задачи плана (начало её этапа или "
+"активация плана, что позже) − выход"
+msgstr ""
+"median: availability of the first work task in the plan (start of its stage "
+"or plan activation, whichever is later) − start"
+
+msgid "активный план"
+msgstr "active plan"
+
+msgid "Время до первого результата (TTFV)"
+msgstr "Time to first value (TTFV)"
+
+msgid ""
+"медиана: дата первого подтверждённого рабочего результата − выход; среди "
+"достигших"
+msgstr ""
+"median: date of the first confirmed work result − start; among those who "
+"reached it"
+
+msgid "задачи плана с подтверждением"
+msgstr "plan tasks with confirmation"
+
+msgid "Время до продуктивности (TTP)"
+msgstr "Time to productivity (TTP)"
+
+msgid ""
+"медиана: дата достижения всех критериев (с подтверждением руководителя) − "
+"выход; только среди достигших, не вся когорта"
+msgstr ""
+"median: date all criteria were met (confirmed by the manager) − start; only "
+"among those who reached it, not the whole cohort"
+
+msgid "вехи"
+msgstr "milestones"
+
+msgid "Время до самостоятельности"
+msgstr "Time to independence"
+
+msgid "медиана: дата подтверждённой самостоятельности − выход"
+msgstr "median: date of confirmed independence − start"
+
+msgid "Достижение продуктивности к N"
+msgstr "Productivity reached by N"
+
+msgid ""
+"достигшие критериев до конца дня N в зрелой когорте / все нанятые в ней, "
+"независимо от последующего увольнения"
+msgstr ""
+"those who met the criteria by the end of day N in the mature cohort / "
+"everyone hired in it, regardless of later termination"
+
+msgid "вехи, эпизоды"
+msgstr "milestones, episodes"
+
+msgid "Удержание N"
+msgstr "Retention N"
+
+msgid "работающие на день N / все нанятые зрелой когорты"
+msgstr "employed on day N / everyone hired in the mature cohort"
+
+msgid "эпизоды"
+msgstr "episodes"
+
+msgid "Достигли и работают на N"
+msgstr "Reached and employed at N"
+
+msgid ""
+"пересечение: достигли к N и работают на N / зрелая когорта (считается по "
+"людям, не вычитанием)"
+msgstr ""
+"overlap: reached by N and employed at N / mature cohort (counted per person,"
+" not by subtraction)"
+
+msgid "Ранняя текучесть N"
+msgstr "Early turnover N"
+
+msgid "уволенные к дню N / зрелая когорта"
+msgstr "terminated by day N / mature cohort"
+
+msgid "Добровольная ранняя текучесть N"
+msgstr "Voluntary early turnover N"
+
+msgid "добровольно уволенные к N / зрелая когорта; неизвестный тип — отдельно"
+msgstr "voluntarily left by N / mature cohort; unknown type — separately"
+
+msgid "эпизоды, кадровое событие"
+msgstr "episodes, HR event"
+
+msgid "Выполнение плана"
+msgstr "Plan completion"
+
+msgid ""
+"выполненные к срезу задачи из задач с прошедшим сроком / все применимые "
+"задачи с прошедшим сроком (срок < as_of; отменённые не применимы)"
+msgstr ""
+"tasks done by the cut-off among tasks past due / all applicable tasks past "
+"due (due < as_of; cancelled ones do not apply)"
+
+msgid "задачи плана"
+msgstr "plan tasks"
+
+msgid "Просрочка сейчас"
+msgstr "Overdue now"
+
+msgid ""
+"невыполненные задачи со сроком < as_of / все применимые задачи с прошедшим "
+"сроком"
+msgstr "unfinished tasks with due < as_of / all applicable tasks past due"
+
+msgid "Своевременность"
+msgstr "Timeliness"
+
+msgid ""
+"выполненные не позже исходного утверждённого срока / все применимые задачи с"
+" прошедшим исходным сроком; перенос не стирает задержку"
+msgstr ""
+"done no later than the original approved due date / all applicable tasks "
+"whose original due date has passed; rescheduling does not erase the delay"
+
+msgid "задачи плана (baseline)"
+msgstr "plan tasks (baseline)"
+
+msgid "Прохождение обязательного обучения"
+msgstr "Mandatory training completion"
+
+msgid ""
+"освоенные обязательные модули / назначенные применимые обязательные (без "
+"освобождённых)"
+msgstr ""
+"completed mandatory modules / assigned applicable mandatory ones (excluding "
+"waived)"
+
+msgid "мини-LMS"
+msgstr "mini-LMS"
+
+msgid ""
+"текущее состояние: история прохождения на прошлую дату не восстанавливается"
+msgstr "current state: progress history for a past date is not reconstructed"
+
+msgid "Тест с первой попытки"
+msgstr "First-attempt pass"
+
+msgid "успешные первые попытки / все первые попытки (по модулю и шагу)"
+msgstr "successful first attempts / all first attempts (per module and step)"
+
+msgid "попытки тестов"
+msgstr "test attempts"
+
+msgid "Разрыв «знания → практика»"
+msgstr "Knowledge-to-practice gap"
+
+msgid ""
+"сдали тест, но практика не подтверждена / имеющие оба измерения; без "
+"практики — неизвестно, отдельно"
+msgstr ""
+"passed the test but practice not confirmed / those with both measurements; "
+"without practice — unknown, separately"
+
+msgid "попытки, практика"
+msgstr "attempts, practice"
+
+msgid "Выполнение обязательств руководителя/наставника"
+msgstr "Manager/mentor commitments kept"
+
+msgid ""
+"выполненные задачи, назначенные руководителю/наставнику, с прошедшим сроком "
+"/ все такие задачи"
+msgstr ""
+"done tasks assigned to the manager/mentor that are past due / all such tasks"
+
+msgid "Время решения проблем"
+msgstr "Issue resolution time"
+
+msgid ""
+"медиана: закрытие − открытие для закрытых сигналов риска; возраст открытых —"
+" отдельно"
+msgstr ""
+"median: closing − opening for closed risk signals; age of open ones — "
+"separately"
+
+msgid "сигналы риска"
+msgstr "risk signals"
+
+msgid "Опыт новичка (итоговая анкета)"
+msgstr "Newcomer experience (final survey)"
+
+msgid "среднее по вопросу 1–5 без N/A и пропусков; доля ответивших — отдельно"
+msgstr ""
+"average per question 1–5 excluding N/A and skips; response rate — separately"
+
+msgid "анкеты"
+msgstr "surveys"
+
+msgid "Доля ответивших"
+msgstr "Response rate"
+
+msgid "ответившие / все закрытые и действующие приглашения (без отменённых)"
+msgstr "respondents / all closed and active invitations (excluding cancelled)"
+
+msgid "Сэкономленное время HR"
+msgstr "HR time saved"
+
+msgid "(базовые часы − пилотные часы на новичка) × число пилотных"
+msgstr "(baseline hours − pilot hours per newcomer) × number in pilot"
+
+msgid "учёт времени"
+msgstr "time tracking"
+
+msgid "нет фактического учёта времени — не рассчитывается"
+msgstr "no actual time tracking — not calculated"
+
+msgid "Доля ошибок агента"
+msgstr "Agent error rate"
+
+msgid "подтверждённые ошибочные операции / выполненные"
+msgstr "confirmed erroneous operations / operations performed"
+
+msgid "журнал агента"
+msgstr "agent log"
+
+msgid "журнал подтверждения ошибок появится на этапе 11"
+msgstr "the error confirmation log will appear in stage 11"
+
+msgid "попытки тестов, задачи плана, заявки пребординга"
+msgstr "test attempts, plan tasks, preboarding requests"
+
+#, python-format
+msgid "Тест «%(m)s» сдан: %(s)s%%"
+msgstr "Test “%(m)s” passed: %(s)s%%"
+
+#, python-format
+msgid "Рабочая задача «%(t)s» просрочена на %(d)s дн."
+msgstr "Work task “%(t)s” is %(d)s days overdue"
+
+#, python-format
+msgid "Заявка «%(r)s»: %(st)s (срок был %(due)s)"
+msgstr "Request “%(r)s”: %(st)s (was due %(due)s)"
+
+msgid ""
+"Практика задерживается из-за отсутствия доступа, а не из-за знаний: тест "
+"сдан."
+msgstr ""
+"Practice is delayed by missing access, not by lack of knowledge: the test "
+"was passed."
+
+msgid ""
+"Проверить заявку на доступ с IT, получить дату выдачи; после выдачи "
+"согласовать с руководителем новый срок практики с указанием причины "
+"переноса."
+msgstr ""
+"Check the access request with IT and get a delivery date; once granted, "
+"agree a new practice due date with the manager, stating the reason for "
+"rescheduling."
+
+#, python-format
+msgid "Обязательная задача «%(t)s» просрочена на %(d)s дн."
+msgstr "Mandatory task “%(t)s” is %(d)s days overdue"
+
+msgid ""
+"Задача может быть недоступна или непонятна (ресурсы, доступ, наставник), а "
+"не проигнорирована."
+msgstr ""
+"The task may be unavailable or unclear (resources, access, mentor) rather "
+"than ignored."
+
+msgid ""
+"Уточнить с новичком и наставником, что мешает; обеспечить ресурс или "
+"перенести срок с причиной (исходный срок сохраняется)."
+msgstr ""
+"Ask the newcomer and mentor what is in the way; provide the resource or "
+"reschedule with a reason (the original due date is kept)."
+
+msgid "сообщения «что-то мешает»"
+msgstr "“something is blocking me” messages"
+
+#, python-format
+msgid "Блокер по задаче «%(t)s» открыт %(d)s дн."
+msgstr "Blocker on task “%(t)s” open for %(d)s days"
+
+msgid "Новичок ждёт решения команды; без ответа задача не сдвинется."
+msgstr ""
+"The newcomer is waiting for the team; without an answer the task will not "
+"move."
+
+msgid "Наставнику или руководителю ответить на блокер и записать решение."
+msgstr ""
+"The mentor or manager should respond to the blocker and record the decision."
+
+msgid "планы адаптации"
+msgstr "onboarding plans"
+
+#, python-format
+msgid ""
+"Сотрудник вышел %(d)s дн. назад, активного утверждённого плана нет (%(s)s)"
+msgstr ""
+"The employee started %(d)s days ago and has no active approved plan (%(s)s)"
+
+msgid "плана нет"
+msgstr "no plan"
+
+msgid ""
+"Без утверждённого плана задачи и сроки не определены — это процессный "
+"пробел."
+msgstr ""
+"Without an approved plan, tasks and due dates are undefined — this is a "
+"process gap."
+
+msgid ""
+"Согласовать план с руководителем; до этого — только памятка первого дня."
+msgstr ""
+"Agree the plan with the manager; until then — only the first-day guide."
+
+msgid "знания есть, практика просрочена, нет доступа"
+msgstr "knowledge in place, practice overdue, no access"
+
+msgid "просрочена обязательная задача"
+msgstr "mandatory task overdue"
+
+msgid "блокер без ответа"
+msgstr "unanswered blocker"
+
+msgid "нет утверждённого плана после выхода"
+msgstr "no approved plan after start"
+
+msgid "Сигнал уже закрыт."
+msgstr "The signal is already closed."
+
+msgid "Опишите действие."
+msgstr "Describe the action."
+
+msgid "Опишите, что сделано."
+msgstr "Describe what was done."
+
+msgid ""
+"Сначала выполните действие: закрыть можно только после проверки эффекта."
+msgstr ""
+"Carry out an action first: it can be closed only after the effect is "
+"checked."
+
+msgid "Опишите наблюдаемый эффект (что изменилось в фактах)."
+msgstr "Describe the observed effect (what changed in the facts)."
+
+msgid "Сигнал всё ещё срабатывает по данным — эффект не подтверждён."
+msgstr "The signal still fires on the data — the effect is not confirmed."
+
+msgid "Укажите, почему сигнал не подтвердился."
+msgstr "State why the signal was not confirmed."
+
+msgid "Число новичков за период"
+msgstr "Newcomers in the period"
+
+msgid "Часы HR на новичка до (база)"
+msgstr "HR hours per newcomer before (baseline)"
+
+msgid "Часы HR на новичка в пилоте"
+msgstr "HR hours per newcomer in the pilot"
+
+msgid "Стоимость часа HR"
+msgstr "HR hourly cost"
+
+msgid "Сокращение TTP, дней"
+msgstr "TTP reduction, days"
+
+msgid "Ценность дня продуктивной работы"
+msgstr "Value of a productive work day"
+
+msgid "Предотвращённых ранних уходов"
+msgstr "Early departures prevented"
+
+msgid "Стоимость замены сотрудника"
+msgstr "Employee replacement cost"
+
+msgid "Затраты на API"
+msgstr "API costs"
+
+msgid "Затраты на разработку"
+msgstr "Development costs"
+
+msgid "Затраты на поддержку"
+msgstr "Support costs"
+
+#, python-format
+msgid "D+%(n)s"
+msgstr "D+%(n)s"
+
+#, python-format
+msgid "n=%(n)s меньше %(m)s — не раскрывается"
+msgstr "n=%(n)s is below %(m)s — not disclosed"
+
+#, python-format
+msgid "среди достигших: %(n)s"
+msgstr "among those who reached it: %(n)s"
+
+#, python-format
+msgid "не достигли/нет данных: %(m)s"
+msgstr "not reached/no data: %(m)s"
+
+#, python-format
+msgid "неизвестно: %(m)s"
+msgstr "unknown: %(m)s"
+
+#, python-format
+msgid "незрелые: %(i)s"
+msgstr "immature: %(i)s"
+
+msgid "малая выборка"
+msgstr "small sample"
+
+msgid "Детализация"
+msgstr "Details"
+
+msgid "Сводки"
+msgstr "Briefs"
+
+msgid "Период сводки"
+msgstr "Brief period"
+
+msgid "День"
+msgstr "Day"
+
+msgid "Неделя"
+msgstr "Week"
+
+msgid "Месяц"
+msgstr "Month"
+
+#, python-format
+msgid ""
+"На %(d)s. Только данные в пределах ваших прав; рассчитано кодом, без ИИ."
+msgstr ""
+"As of %(d)s. Only data within your permissions; calculated by code, without "
+"AI."
+
+msgid "Выходы в ближайшие 7 дней"
+msgstr "Starts in the next 7 days"
+
+msgid "Нет."
+msgstr "None."
+
+msgid "Критичные заявки не выполнены"
+msgstr "Critical requests not done"
+
+msgid "срок"
+msgstr "due"
+
+msgid "Открытые сигналы риска"
+msgstr "Open risk signals"
+
+msgid "Планы ждут согласования"
+msgstr "Plans awaiting approval"
+
+msgid "до"
+msgstr "until"
+
+msgid "Задач выполнено за 7 дней"
+msgstr "Tasks done in 7 days"
+
+msgid "Просрочено сейчас"
+msgstr "Overdue now"
+
+msgid "Новых сигналов риска"
+msgstr "New risk signals"
+
+msgid "Действия с ближайшим сроком"
+msgstr "Actions due soon"
+
+msgid "Нагрузка наставников"
+msgstr "Mentor load"
+
+msgid "Встреч за неделю"
+msgstr "Meetings this week"
+
+msgid "Продуктивность и удержание"
+msgstr "Productivity and retention"
+
+msgid "TTP подтверждённых за 30 дней (медиана)"
+msgstr "TTP of those confirmed in the last 30 days (median)"
+
+msgid "дн."
+msgstr "d."
+
+msgid "достигли"
+msgstr "reached"
+
+msgid "работают"
+msgstr "employed"
+
+msgid "ушли"
+msgstr "left"
+
+msgid "зрелых"
+msgstr "mature"
+
+msgid "Обратная связь"
+msgstr "Feedback"
+
+msgid "Доля ответивших на итоговую анкету"
+msgstr "Final survey response rate"
+
+msgid "Официальные причины ухода"
+msgstr "Official reasons for leaving"
+
+msgid "По словам сотрудников"
+msgstr "According to employees"
+
+msgid "нет ответов"
+msgstr "no answers"
+
+msgid "Улучшения"
+msgstr "Improvements"
+
+msgid "Сценарная модель ROI"
+msgstr "ROI scenario model"
+
+msgid "HR-аналитика"
+msgstr "HR analytics"
+
+#, python-format
+msgid ""
+"Срез на %(d)s · паспорт метрик %(v)s · все числа считаются из записей "
+"системы."
+msgstr ""
+"As of %(d)s · metric passport %(v)s · all numbers are calculated from system"
+" records."
+
+#, python-format
+msgid ""
+"Только ваша команда; группы меньше %(m)s человек не раскрываются; сравнения "
+"руководителей нет."
+msgstr ""
+"Your team only; groups smaller than %(m)s people are not disclosed; no "
+"comparison between managers."
+
+msgid "Паспорт метрик"
+msgstr "Metric passport"
+
+msgid "Качество данных"
+msgstr "Data quality"
+
+msgid ""
+"Демонстрационные данные NOVA Demo вымышлены: они показывают, как работает "
+"расчёт, а не эффект системы."
+msgstr ""
+"NOVA Demo data is fictional: it shows how the calculation works, not the "
+"effect of the system."
+
+msgid "Фильтры"
+msgstr "Filters"
+
+msgid "Дата среза"
+msgstr "Cut-off date"
+
+msgid "Выход с"
+msgstr "Start from"
+
+msgid "Выход по"
+msgstr "Start until"
+
+msgid "Подразделение"
+msgstr "Unit"
+
+msgid "Локация"
+msgstr "Location"
+
+msgid "Формат работы"
+msgstr "Work format"
+
+msgid "Версия плана"
+msgstr "Plan version"
+
+msgid "Применить"
+msgstr "Apply"
+
+msgid "Сбросить"
+msgstr "Reset"
+
+msgid "Сейчас в адаптации"
+msgstr "Onboarding now"
+
+msgid "Оффер / подготовка"
+msgstr "Offer / preparation"
+
+msgid "Критичные заявки открыты"
+msgstr "Critical requests open"
+
+msgid "Воронка: от оффера до продуктивности"
+msgstr "Funnel: from offer to productivity"
+
+msgid "Воронка"
+msgstr "Funnel"
+
+msgid ""
+"Люди; выход — в выбранном периоде, достижение и занятость — на дату среза."
+msgstr ""
+"People; start — in the selected period, achievement and employment — as of "
+"the cut-off date."
+
+msgid "Когорта 90 дней"
+msgstr "90-day cohort"
+
+#, python-format
+msgid ""
+"Зрелая когорта: %(n)s чел.; незрелых (меньше 90 дней): %(i)s — не входят. "
+"Показатели независимы: «достигли» не вычитается из «работают»."
+msgstr ""
+"Mature cohort: %(n)s people; immature (under 90 days): %(i)s — excluded. The"
+" indicators are independent: “reached” is not subtracted from “employed”."
+
+msgid "Когорты 30 / 60 / 90 дней"
+msgstr "30 / 60 / 90-day cohorts"
+
+msgid "Горизонт"
+msgstr "Horizon"
+
+msgid "Зрелые / незрелые"
+msgstr "Mature / immature"
+
+msgid "Достигли"
+msgstr "Reached"
+
+msgid "Работают"
+msgstr "Employed"
+
+msgid "Достигли и работают"
+msgstr "Reached and employed"
+
+msgid "Ранняя текучесть"
+msgstr "Early turnover"
+
+msgid "в т. ч. добровольная"
+msgstr "incl. voluntary"
+
+#, python-format
+msgid "тип неизвестен: %(m)s"
+msgstr "type unknown: %(m)s"
+
+msgid "Время до результата (медиана, календарные дни от выхода)"
+msgstr "Time to result (median, calendar days from start)"
+
+msgid "Распределение TTP среди достигших"
+msgstr "TTP distribution among those who reached it"
+
+msgid "Распределение TTP"
+msgstr "TTP distribution"
+
+msgid ""
+"Число людей по интервалам дней; не достигшие в распределение не входят."
+msgstr ""
+"Number of people by day ranges; those who did not reach it are excluded."
+
+msgid "TTP по должностям"
+msgstr "TTP by position"
+
+#, python-format
+msgid ""
+"Должности различаются по содержанию работы и критериям — сравнение "
+"ориентировочное; при n меньше %(m)s значение скрыто."
+msgstr ""
+"Positions differ in work content and criteria — the comparison is "
+"indicative; for n below %(m)s the value is hidden."
+
+msgid "Медиана"
+msgstr "Median"
+
+msgid "не достигли"
+msgstr "not reached"
+
+msgid "Нет данных."
+msgstr "No data."
+
+msgid "Выполнение планов"
+msgstr "Plan execution"
+
+msgid ""
+"«Сейчас» — только идущие адаптации; «За период» — все вышедшие в периоде. "
+"Срок наступил, если он раньше даты среза; отменённые задачи не учитываются; "
+"перенос не стирает задержку относительно исходного срока."
+msgstr ""
+"“Now” — ongoing onboardings only; “For the period” — everyone who started in"
+" the period. A task is due if its due date is before the cut-off; cancelled "
+"tasks are excluded; rescheduling does not erase the delay against the "
+"original due date."
+
+msgid "сейчас"
+msgstr "now"
+
+msgid "за период"
+msgstr "for the period"
+
+msgid "Обучение и практика (текущие адаптации)"
+msgstr "Training and practice (ongoing onboardings)"
+
+msgid "Подготовка к выходу"
+msgstr "Pre-start preparation"
+
+#, python-format
+msgid "Критичных незавершённых заявок: %(c)s."
+msgstr "Open critical requests: %(c)s."
+
+msgid "Опыт новичков (итоговая анкета)"
+msgstr "Newcomer experience (final survey)"
+
+msgid "N/A и пропуски в среднее не входят."
+msgstr "N/A and skips are excluded from the average."
+
+msgid "Вопрос"
+msgstr "Question"
+
+msgid "Среднее"
+msgstr "Average"
+
+#, python-format
+msgid "Ответов: %(n)s; итоги показываются от %(m)s."
+msgstr "Responses: %(n)s; results are shown from %(m)s."
+
+msgid "Поддержка и проблемы"
+msgstr "Support and issues"
+
+msgid "Обязательства руководителя/наставника (сейчас)"
+msgstr "Manager/mentor commitments (now)"
+
+msgid "Время решения проблем (медиана)"
+msgstr "Issue resolution time (median)"
+
+#, python-format
+msgid "закрыто: %(n)s, открыто: %(o)s"
+msgstr "closed: %(n)s, open: %(o)s"
+
+msgid "Нагрузка наставников (идущие адаптации)"
+msgstr "Mentor load (ongoing onboardings)"
+
+msgid "Уход в период адаптации"
+msgstr "Departure during onboarding"
+
+msgid "Официальные причины"
+msgstr "Official reasons"
+
+msgid "предупреждение"
+msgstr "warning"
+
+msgid "к сведению"
+msgstr "for information"
+
+msgid "Подробно"
+msgstr "Details"
+
+msgid "Проблем не найдено."
+msgstr "No issues found."
+
+msgid "Сохранить срез"
+msgstr "Save snapshot"
+
+msgid "Зафиксировать показатели на дату среза"
+msgstr "Record the indicators as of the cut-off date"
+
+msgid "срез"
+msgstr "snapshot"
+
+#, python-format
+msgid "отдельно (неизвестно / не достигли): %(m)s"
+msgstr "separately (unknown / not reached): %(m)s"
+
+#, python-format
+msgid "незрелые наблюдения: %(i)s"
+msgstr "immature observations: %(i)s"
+
+msgid "Формула"
+msgstr "Formula"
+
+msgid "паспорт"
+msgstr "passport"
+
+msgid "Источник"
+msgstr "Source"
+
+msgid "только идущие адаптации"
+msgstr "ongoing onboardings only"
+
+msgid "Выгрузить CSV"
+msgstr "Export CSV"
+
+msgid "Выгрузить XLSX"
+msgstr "Export XLSX"
+
+msgid "Роль в расчёте / дни"
+msgstr "Role in calculation / days"
+
+msgid "Запись"
+msgstr "Record"
+
+msgid "Даты"
+msgstr "Dates"
+
+msgid "выход"
+msgstr "start"
+
+msgid "уход"
+msgstr "left"
+
+msgid "исходный срок"
+msgstr "original due date"
+
+msgid "Группа слишком мала — детализация не показывается."
+msgstr "The group is too small — details are not shown."
+
+msgid "Нет записей для этого среза."
+msgstr "No records for this cut-off."
+
+msgid "К аналитике"
+msgstr "Back to analytics"
+
+msgid ""
+"Порядок: качество данных и размер выборки → альтернативные объяснения → "
+"гипотеза → согласованный эксперимент → сравнение сопоставимых когорт "
+"«до/после». Шаблон плана меняется только после утверждения, с новой версией."
+msgstr ""
+"Order: data quality and sample size → alternative explanations → hypothesis "
+"→ approved experiment → comparison of comparable “before/after” cohorts. The"
+" plan template changes only after approval, as a new version."
+
+msgid "Повторяющиеся задержки задач (по исходному сроку)"
+msgstr "Recurring task delays (against the original due date)"
+
+#, python-format
+msgid ""
+"Только группы от %(n)s задач. Это факт для гипотезы, а не вывод о причинах."
+msgstr ""
+"Only groups of %(n)s or more tasks. This is a fact for a hypothesis, not a "
+"conclusion about causes."
+
+msgid "Задача"
+msgstr "Task"
+
+msgid "Должность / версия плана"
+msgstr "Position / plan version"
+
+msgid "Не к исходному сроку"
+msgstr "Not by the original due date"
+
+msgid "Готовность первого дня по должностям"
+msgstr "Day-one readiness by position"
+
+msgid "Гипотезы и эксперименты"
+msgstr "Hypotheses and experiments"
+
+msgid "Гипотез пока нет."
+msgstr "No hypotheses yet."
+
+msgid "Новая гипотеза"
+msgstr "New hypothesis"
+
+msgid "Сохранить черновик"
+msgstr "Save draft"
+
+msgid "Факты"
+msgstr "Facts"
+
+msgid "Качество данных и выборка"
+msgstr "Data quality and sample"
+
+msgid "Альтернативные объяснения"
+msgstr "Alternative explanations"
+
+msgid "Гипотеза"
+msgstr "Hypothesis"
+
+msgid "Изменение"
+msgstr "Change"
+
+msgid "Метрика"
+msgstr "Metric"
+
+msgid "До"
+msgstr "Before"
+
+msgid "После"
+msgstr "After"
+
+msgid "Сравнение когорт"
+msgstr "Cohort comparison"
+
+msgid "Значение"
+msgstr "Value"
+
+msgid "незрелые"
+msgstr "immature"
+
+msgid "Разница"
+msgstr "Difference"
+
+msgid "меньше — лучше"
+msgstr "lower is better"
+
+msgid "Это сравнение, а не доказательство причины."
+msgstr "This is a comparison, not proof of cause."
+
+msgid "Сравнение появится после согласования и оценки."
+msgstr "The comparison will appear after approval and evaluation."
+
+msgid "Согласовать эксперимент"
+msgstr "Approve experiment"
+
+msgid "Сравнить когорты"
+msgstr "Compare cohorts"
+
+msgid "Вывод (пишет человек; изменение шаблона — только после утверждения)"
+msgstr ""
+"Conclusion (written by a person; template changes only after approval)"
+
+msgid "Сохранить вывод"
+msgstr "Save conclusion"
+
+msgid "К лаборатории"
+msgstr "Back to the lab"
+
+msgid "Вехи адаптации"
+msgstr "Onboarding milestones"
+
+msgid ""
+"Подтверждение — решение руководителя по утверждённым критериям, с фактами. "
+"Дата достижения и дата подтверждения хранятся раздельно. Это не кадровая "
+"оценка и не рейтинг."
+msgstr ""
+"Confirmation is the manager’s decision against approved criteria, with "
+"facts. The date achieved and the confirmation date are stored separately. "
+"This is not a performance appraisal or a ranking."
+
+msgid "Достигнута"
+msgstr "Achieved"
+
+msgid "Подтверждена"
+msgstr "Confirmed"
+
+msgid "Подтвердить веху"
+msgstr "Confirm milestone"
+
+msgid "К карточке сотрудника"
+msgstr "Back to employee card"
+
+msgid ""
+"Дни — календарные от даты фактического выхода (день выхода = 0; в интерфейсе"
+" «день 1»). Горизонт N: событие засчитывается, если произошло не позже выход"
+" + N. Зрелая когорта: выход + N не позже даты среза; уволенные раньше N "
+"входят; оффер и невыход — нет. Веха считается на дату среза, только если она"
+" и достигнута, и подтверждена. Нулевой знаменатель — N/A. Формулы прототипа "
+"— утвердить при пилоте."
+msgstr ""
+"Days are calendar days from the actual start date (start day = 0; shown as "
+"“day 1” in the interface). Horizon N: an event counts if it happened no "
+"later than start + N. Mature cohort: start + N no later than the cut-off "
+"date; those who left before N are included; offers and no-shows are not. A "
+"milestone counts as of the cut-off only if it was both achieved and "
+"confirmed. Zero denominator — N/A. Prototype formulas — to be approved in "
+"the pilot."
+
+msgid "Формула и правила"
+msgstr "Formula and rules"
+
+msgid ""
+"Проверки выполняются до выводов: пропуски не подставляются нулями, ошибки "
+"дат и дубли видны отдельно."
+msgstr ""
+"Checks are run before conclusions: gaps are not replaced with zeros, date "
+"errors and duplicates are shown separately."
+
+msgid "Сигнал риска"
+msgstr "Risk signal"
+
+msgid "обнаружен"
+msgstr "detected"
+
+msgid "Допустимое действие"
+msgstr "Permitted action"
+
+msgid "Ответственный"
+msgstr "Responsible"
+
+msgid "руководитель"
+msgstr "head"
+
+msgid "наставник"
+msgstr "mentor"
+
+msgid "Проверить до"
+msgstr "Review by"
+
+msgid "Правило сейчас"
+msgstr "Rule now"
+
+msgid "срабатывает (проблема не решена)"
+msgstr "fires (the problem is not solved)"
+
+msgid "не срабатывает"
+msgstr "does not fire"
+
+msgid "Эффект / причина"
+msgstr "Effect / reason"
+
+msgid "Вмешательства"
+msgstr "Interventions"
+
+msgid "Сделано"
+msgstr "Done"
+
+msgid "Что сделано"
+msgstr "What was done"
+
+msgid "Отметить выполненным"
+msgstr "Mark as done"
+
+msgid "Новое действие"
+msgstr "New action"
+
+msgid "Назначить действие"
+msgstr "Assign action"
+
+msgid "Наблюдаемый эффект (что изменилось в фактах)"
+msgstr "Observed effect (what changed in the facts)"
+
+msgid "Закрыть: эффект подтверждён"
+msgstr "Close: effect confirmed"
+
+msgid "Сигнал не подтвердился — почему"
+msgstr "Signal not confirmed — why"
+
+msgid "Снять сигнал"
+msgstr "Dismiss signal"
+
+msgid "Ко всем сигналам"
+msgstr "All signals"
+
+msgid "Сигналы риска и вмешательства"
+msgstr "Risk signals and interventions"
+
+msgid ""
+"Это сигналы процесса по фактам (сроки, доступы, блокеры), а не оценка "
+"человека. Сначала проверяем ресурсы и организацию. Закрыть сигнал можно "
+"только после действия и подтверждённого эффекта."
+msgstr ""
+"These are process signals based on facts (due dates, access, blockers), not "
+"an assessment of the person. We check resources and organisation first. A "
+"signal can be closed only after an action and a confirmed effect."
+
+msgid "Проверить правила сейчас"
+msgstr "Check rules now"
+
+msgid "Открытые"
+msgstr "Open"
+
+msgid "Сигнал"
+msgstr "Signal"
+
+msgid "Критичность"
+msgstr "Criticality"
+
+msgid "Открытых сигналов нет."
+msgstr "No open signals."
+
+msgid "Закрытые"
+msgstr "Closed"
+
+msgid "Это сценарий, а не результат."
+msgstr "This is a scenario, not a result."
+
+msgid ""
+"Фактической базы (учёта времени HR и сравнения до/после) в прототипе нет, "
+"поэтому все значения вводите сами. Высвобожденные часы — не денежная "
+"экономия: в ROI они входят только по вашему явному выбору, чтобы не "
+"посчитать эффект дважды."
+msgstr ""
+"The prototype has no factual baseline (HR time tracking and before/after "
+"comparison), so you enter all values yourself. Freed-up hours are not cash "
+"savings: they are included in ROI only if you explicitly choose so, to avoid"
+" counting the effect twice."
+
+msgid "Фактические затраты на текстовый ИИ по журналу (оценка по тарифу)"
+msgstr "Actual text AI costs from the log (estimate by tariff)"
+
+msgid "Учитывать стоимость высвобожденных часов как выгоду"
+msgstr "Count the value of freed-up hours as a benefit"
+
+msgid "Рассчитать"
+msgstr "Calculate"
+
+msgid "Сценарий"
+msgstr "Scenario"
+
+msgid "Часы HR"
+msgstr "HR hours"
+
+msgid "Стоимость часов"
+msgstr "Value of hours"
+
+msgid "Ускорение"
+msgstr "Acceleration"
+
+msgid "Удержание"
+msgstr "Retention"
+
+msgid "Выгода в ROI"
+msgstr "Benefit in ROI"
+
+msgid "осторожный (×0,5)"
+msgstr "cautious (×0.5)"
+
+msgid "базовый"
+msgstr "base"
+
+msgid "оптимистичный (×1,5)"
+msgstr "optimistic (×1.5)"
+
+msgid "Затраты"
+msgstr "Costs"
+
+msgid "выгоды"
+msgstr "benefits"
+
+msgid "затраты"
+msgstr "costs"
+
+msgid "Заполните все поля, чтобы увидеть сценарии."
+msgstr "Fill in all fields to see the scenarios."
+
+msgid "скрыто"
+msgstr "hidden"
+
+#, python-format
+msgid "%(v)s дн."
+msgstr "%(v)s d"
+
+msgid "Ушли"
+msgstr "Left"
+
+msgid "Вышли за период"
+msgstr "Started in the period"
+
+msgid "Достигли продуктивности"
+msgstr "Reached productivity"
+
+msgid "Работают на дату среза"
+msgstr "Employed at the cut-off"
+
+#, python-format
+msgid "Срез сохранён: версия паспорта %(v)s, дата %(d)s."
+msgstr "Snapshot saved: passport version %(v)s, date %(d)s."
+
+msgid "Дата достижения раньше выхода сотрудника."
+msgstr "The date achieved is before the employee started."
+
+msgid "Дата достижения не может быть в будущем."
+msgstr "The date achieved cannot be in the future."
+
+msgid "Дата достижения позже увольнения."
+msgstr "The date achieved is after termination."
+
+msgid "Эта веха уже подтверждена; исправление — через HR с указанием причины."
+msgstr ""
+"This milestone is already confirmed; corrections go through HR with a "
+"reason."
+
+msgid "Веха подтверждена."
+msgstr "Milestone confirmed."
+
+#, python-format
+msgid "Проверка правил выполнена: новых сигналов — %(n)s."
+msgstr "Rules checked: new signals — %(n)s."
+
+msgid "Гипотеза сохранена как черновик. Эксперимент — после согласования."
+msgstr "Hypothesis saved as a draft. The experiment starts after approval."
+
+msgid "Введите вопрос."
+msgstr "Enter a question."
+
+msgid ""
+"С ответами на контрольные тесты я не помогаю — так проверка остаётся "
+"честной. Могу объяснить тему по материалам или подсказать, к кому "
+"обратиться."
+msgstr ""
+"I don't help with answers to assessment tests — that keeps the check fair. I"
+" can explain the topic from the materials or tell you who to ask."
+
+msgid ""
+"В утверждённых документах, доступных вам, ответа нет. Я создал(а) запрос в "
+"HR — ответ появится в разделе «Мои запросы»."
+msgstr ""
+"There is no answer in the approved documents available to you. I created a "
+"request to HR — the answer will appear under “My requests”."
+
+#, python-format
+msgid ""
+"ИИ-помощник сейчас недоступен: %(e)s Ниже — найденные документы, их можно "
+"открыть самостоятельно."
+msgstr ""
+"The AI assistant is unavailable right now: %(e)s Below are the documents "
+"found; you can open them yourself."
+
+msgid "Точного ответа в утверждённых документах нет. Я создал(а) запрос в HR."
+msgstr ""
+"There is no exact answer in the approved documents. I created a request to "
+"HR."
+
+msgid "вопрос"
+msgstr "question"
+
+msgid "ответ"
+msgstr "answer"
+
+msgid "ответ по источникам"
+msgstr "answer from sources"
+
+msgid "ответа нет в базе знаний"
+msgstr "no answer in the knowledge base"
+
+msgid "отказ (контрольный тест)"
+msgstr "refused (assessment test)"
+
+msgid "ИИ недоступен"
+msgstr "AI unavailable"
+
+msgid "отвечен"
+msgstr "answered"
+
+msgid "закрыт"
+msgstr "closed"
+
+msgid ""
+"Отвечаю только по утверждённым документам, к которым у вас есть доступ, и по"
+" вашему плану. Если ответа нет — создам запрос в HR. История чата видна "
+"только вам."
+msgstr ""
+"I answer only from approved documents you have access to and from your plan."
+" If there is no answer, I will create a request to HR. The chat history is "
+"visible only to you."
+
+msgid "Мои запросы"
+msgstr "My requests"
+
+msgid "Конфиденциально в HR"
+msgstr "Confidential to HR"
+
+msgid "Вы"
+msgstr "You"
+
+msgid "Помощник"
+msgstr "Assistant"
+
+msgid "Источники"
+msgstr "Sources"
+
+msgid "стр."
+msgstr "p."
+
+msgid "Создан запрос в HR"
+msgstr "A request to HR was created"
+
+msgid ""
+"Задайте вопрос — например, «как получить пропуск» или «что у меня на этой "
+"неделе»."
+msgstr ""
+"Ask a question — for example, “how do I get a pass” or “what do I have this "
+"week”."
+
+msgid "Ваш вопрос"
+msgstr "Your question"
+
+msgid "Спросить"
+msgstr "Ask"
+
+msgid ""
+"Сообщения видит только уполномоченный HR. Руководитель и наставник их не "
+"видят, ИИ их не читает."
+msgstr ""
+"Messages are visible only to the authorized HR. Your manager and mentor "
+"cannot see them, and the AI does not read them."
+
+msgid "Сообщений пока нет."
+msgstr "No messages yet."
+
+msgid "Сообщение"
+msgstr "Message"
+
+msgid "Отправить"
+msgstr "Send"
+
+msgid "Конфиденциальный канал"
+msgstr "Confidential channel"
+
+msgid ""
+"Доступ только у уполномоченного HR. Не пересылайте содержание руководителю "
+"без согласия сотрудника."
+msgstr ""
+"Access only for authorized HR. Do not forward the content to the manager "
+"without the employee's consent."
+
+msgid "ждёт ответа"
+msgstr "awaiting reply"
+
+msgid "Обращений нет."
+msgstr "No requests."
+
+msgid ""
+"Вопросы, на которые ИИ-помощник не нашёл ответа в утверждённых документах. "
+"Если ответ нужен многим — добавьте документ в базу знаний."
+msgstr ""
+"Questions the AI assistant could not answer from approved documents. If many"
+" people need the answer, add a document to the knowledge base."
+
+msgid "Ответ"
+msgstr "Answer"
+
+msgid "Ответить"
+msgstr "Reply"
+
+msgid "Открытых запросов нет."
+msgstr "No open requests."
+
+msgid "Отвеченные"
+msgstr "Answered"
+
+msgid "к обращениям"
+msgstr "back to requests"
+
+msgid "к помощнику"
+msgstr "back to the assistant"
+
+msgid "Ответ HR"
+msgstr "HR answer"
+
+msgid "Запросов нет."
+msgstr "No requests."
+
+msgid "Сообщение отправлено уполномоченному HR."
+msgstr "Message sent to the authorized HR."
+
+msgid "Напишите ответ."
+msgstr "Write an answer."
+
+msgid "Ответ отправлен сотруднику."
+msgstr "Answer sent to the employee."
+
+msgid "не настроен"
+msgstr "not configured"
+
+msgid "ключ задан, соединение не проверено"
+msgstr "key set, connection not tested"
+
+msgid "Текстовый ИИ (Anthropic)"
+msgstr "Text AI (Anthropic)"
+
+msgid "Голос (OpenAI Realtime)"
+msgstr "Voice (OpenAI Realtime)"
+
+msgid "Google (Drive/Sheets/Gmail/Calendar)"
+msgstr "Google (Drive/Sheets/Gmail/Calendar)"
+
+msgid "Тестовый адрес почты (allowlist)"
+msgstr "Test email address (allowlist)"
+
+msgid "код"
+msgstr "code"
+
+msgid "Стабильный код для импорта: латиница, цифры, дефис."
+msgstr "Stable code for import: Latin letters, digits, hyphen."
+
+msgid "владелец"
+msgstr "owner"
+
+msgid "активен"
+msgstr "active"
+
+msgid "действует с"
+msgstr "valid from"
+
+msgid "действует по"
+msgstr "valid to"
+
+msgid "вышестоящее подразделение"
+msgstr "parent unit"
+
+msgid "производственное"
+msgstr "production unit"
+
+msgid "подразделение"
+msgstr "unit"
+
+msgid "подразделения"
+msgstr "units"
+
+msgid "черновик"
+msgstr "draft"
+
+msgid "утверждена"
+msgstr "approved"
+
+msgid "название должности"
+msgstr "position title"
+
+msgid "статус"
+msgstr "status"
+
+msgid "краткое описание"
+msgstr "short description"
+
+msgid "нужны допуски и инструктажи по безопасности"
+msgstr "safety clearances and briefings required"
+
+msgid "должности"
+msgstr "positions"
+
+msgid "адрес"
+msgstr "address"
+
+msgid "ссылка на карту"
+msgstr "map link"
+
+msgid "пропуск"
+msgstr "access pass"
+
+msgid "питание"
+msgstr "meals"
+
+msgid "есть кухня"
+msgstr "kitchen available"
+
+msgid "есть микроволновка"
+msgstr "microwave available"
+
+msgid "парковка"
+msgstr "parking"
+
+msgid "документы в первый день"
+msgstr "documents for the first day"
+
+msgid "встречающий"
+msgstr "greeter"
+
+msgid "основной язык"
+msgstr "main language"
+
+msgid "локация"
+msgstr "location"
+
+msgid "локации"
+msgstr "locations"
+
+msgid "офис"
+msgstr "office"
+
+msgid "гибрид"
+msgstr "hybrid"
+
+msgid "удалённо"
+msgstr "remote"
+
+msgid "производство"
+msgstr "production"
+
+msgid "вахта"
+msgstr "rotation"
+
+msgid "формат работы"
+msgstr "work format"
+
+msgid "рабочие дни недели"
+msgstr "working days of the week"
+
+msgid "Например: 1,2,3,4,5"
+msgstr "For example: 1,2,3,4,5"
+
+msgid "начало"
+msgstr "start"
+
+msgid "окончание"
+msgstr "end"
+
+msgid "описание смен"
+msgstr "shift description"
+
+msgid "график работы"
+msgstr "work schedule"
+
+msgid "графики работы"
+msgstr "work schedules"
+
+msgid "IT: техника и доступы"
+msgstr "IT: equipment and access"
+
+msgid "АХО: рабочее место"
+msgstr "Facilities: workplace"
+
+msgid "СИЗ и безопасность"
+msgstr "PPE and safety"
+
+msgid "тип"
+msgstr "type"
+
+msgid "состав"
+msgstr "contents"
+
+msgid "По одному пункту в строке."
+msgstr "One item per line."
+
+msgid "срок подготовки, рабочих дней"
+msgstr "lead time, working days"
+
+msgid "пакет оборудования и доступов"
+msgstr "equipment and access package"
+
+msgid "пакеты оборудования и доступов"
+msgstr "equipment and access packages"
+
+msgid "IT"
+msgstr "IT"
+
+msgid "АХО"
+msgstr "Facilities"
+
+msgid "служба безопасности / пропуск"
+msgstr "security / access pass"
+
+msgid "финансы"
+msgstr "finance"
+
+msgid "другое"
+msgstr "other"
+
+msgid "служба"
+msgstr "service"
+
+msgid "email"
+msgstr "email"
+
+msgid "телефон"
+msgstr "phone"
+
+msgid "часы работы"
+msgstr "working hours"
+
+msgid "контакт службы"
+msgstr "service contact"
+
+msgid "контакты служб"
+msgstr "service contacts"
+
+msgid "вопрос / тема"
+msgstr "question / topic"
+
+msgid "для должности"
+msgstr "for position"
+
+msgid "к кому обращаться"
+msgstr "whom to contact"
+
+msgid "или подразделение"
+msgstr "or unit"
+
+msgid "ключевая рабочая зависимость (личная встреча)"
+msgstr "key work dependency (in-person meeting)"
+
+msgid "рабочая связь"
+msgstr "work relation"
+
+msgid "матрица рабочих связей"
+msgstr "work relations matrix"
+
+msgid "примечание"
+msgstr "note"
+
+msgid "для должностей"
+msgstr "for positions"
+
+msgid "максимум подопечных одновременно"
+msgstr "maximum mentees at a time"
+
+msgid "резервный наставник"
+msgstr "backup mentor"
+
+msgid "наставники"
+msgstr "mentors"
+
+msgid "назначение сотрудника"
+msgstr "employee assignment"
+
+msgid "назначения сотрудников"
+msgstr "employee assignments"
+
+msgid "дата"
+msgstr "date"
+
+msgid "праздничный день"
+msgstr "public holiday"
+
+msgid "праздничные дни"
+msgstr "public holidays"
+
+msgid "создание"
+msgstr "creation"
+
+msgid "изменение"
+msgstr "change"
+
+msgid "деактивация"
+msgstr "deactivation"
+
+msgid "активация"
+msgstr "activation"
+
+msgid "создание при импорте"
+msgstr "created by import"
+
+msgid "изменение при импорте"
+msgstr "changed by import"
+
+msgid "применён"
+msgstr "applied"
+
+msgid "отменён"
+msgstr "cancelled"
+
+msgid "владелец (email)"
+msgstr "owner (email)"
+
+msgid "Подразделения"
+msgstr "Units"
+
+msgid "код вышестоящего"
+msgstr "parent code"
+
+msgid "руководитель (email)"
+msgstr "head (email)"
+
+msgid "Должности"
+msgstr "Positions"
+
+msgid "код подразделения"
+msgstr "unit code"
+
+msgid "статус (draft/approved)"
+msgstr "status (draft/approved)"
+
+msgid "описание"
+msgstr "description"
+
+msgid "нужны допуски"
+msgstr "clearances required"
+
+msgid "Локации"
+msgstr "Locations"
+
+msgid "кухня"
+msgstr "kitchen"
+
+msgid "микроволновка"
+msgstr "microwave"
+
+msgid "документы"
+msgstr "documents"
+
+msgid "встречающий (email)"
+msgstr "greeter (email)"
+
+msgid "язык (ru/kk/en)"
+msgstr "language (ru/kk/en)"
+
+msgid "Графики и смены"
+msgstr "Schedules and shifts"
+
+msgid "формат"
+msgstr "format"
+
+msgid "рабочие дни"
+msgstr "working days"
+
+msgid "Пакеты IT/АХО"
+msgstr "IT/Facilities packages"
+
+msgid "тип (it/admin/safety)"
+msgstr "type (it/admin/safety)"
+
+msgid "код должности"
+msgstr "position code"
+
+msgid "срок подготовки, дней"
+msgstr "lead time, days"
+
+msgid "Контакты служб"
+msgstr "Service contacts"
+
+msgid "Матрица рабочих связей"
+msgstr "Work relations matrix"
+
+msgid "к кому (email)"
+msgstr "contact (email)"
+
+msgid "ключевая зависимость"
+msgstr "key dependency"
+
+msgid "Наставники"
+msgstr "Mentors"
+
+msgid "сотрудник (email)"
+msgstr "employee (email)"
+
+msgid "коды должностей через ;"
+msgstr "position codes separated by ;"
+
+msgid "максимум подопечных"
+msgstr "maximum mentees"
+
+msgid "резервный"
+msgstr "backup"
+
+msgid "Сотрудники (карточки)"
+msgstr "Employees (records)"
+
+msgid ""
+"Карточки создаются без учётной записи. Учётную запись и роль назначает "
+"уполномоченный HR отдельно."
+msgstr ""
+"Records are created without an account. An authorized HR person assigns the "
+"account and role separately."
+
+msgid "Строка"
+msgstr "Row"
+
+msgid "Ключ"
+msgstr "Key"
+
+msgid "Подробности"
+msgstr "Details"
+
+msgid "создать"
+msgstr "create"
+
+msgid "изменить"
+msgstr "update"
+
+msgid "без изменений"
+msgstr "no changes"
+
+msgid "отличается"
+msgstr "differs"
+
+msgid "Новая запись"
+msgstr "New record"
+
+#, python-format
+msgid "Версия %(v)s"
+msgstr "Version %(v)s"
+
+msgid "изменено"
+msgstr "changed"
+
+msgid "деактивирована"
+msgstr "deactivated"
+
+msgid "Деактивировать"
+msgstr "Deactivate"
+
+msgid "Активировать снова"
+msgstr "Activate again"
+
+msgid "Удаления нет: запись остаётся в истории и ссылках."
+msgstr "There is no deletion: the record stays in history and references."
+
+msgid "Журнал изменений"
+msgstr "Change log"
+
+msgid "что изменилось"
+msgstr "what changed"
+
+msgid "Изменений пока нет."
+msgstr "No changes yet."
+
+msgid "Предпросмотр импорта"
+msgstr "Import preview"
+
+msgid "Предпросмотр импорта (пробный прогон)"
+msgstr "Import preview (dry run)"
+
+#, python-format
+msgid "строк: %(n)s"
+msgstr "rows: %(n)s"
+
+msgid "будет создано"
+msgstr "will be created"
+
+msgid "будет изменено"
+msgstr "will be updated"
+
+msgid "отличаются от текущих"
+msgstr "differ from current"
+
+msgid "с ошибками"
+msgstr "with errors"
+
+msgid "Сопоставление колонок"
+msgstr "Column mapping"
+
+msgid "не загружать"
+msgstr "do not import"
+
+msgid "Разрешить обновление существующих записей (изменения показаны ниже)"
+msgstr "Allow updating existing records (changes are shown below)"
+
+msgid "Проверить снова"
+msgstr "Check again"
+
+msgid "Применить (строки с ошибками будут пропущены)"
+msgstr "Apply (rows with errors will be skipped)"
+
+msgid "Отчёт об импорте"
+msgstr "Import report"
+
+#, python-format
+msgid "Создано: %(c)s, изменено: %(u)s."
+msgstr "Created: %(c)s, updated: %(u)s."
+
+#, python-format
+msgid ""
+"Без изменений: %(n)s, с ошибками (не применены): %(e)s, отличаются без "
+"разрешения на обновление (не применены): %(k)s."
+msgstr ""
+"Unchanged: %(n)s, with errors (not applied): %(e)s, differ without update "
+"permission (not applied): %(k)s."
+
+msgid "К справочнику"
+msgstr "Back to reference list"
+
+msgid "Импорт"
+msgstr "Import"
+
+#, python-format
+msgid "Импорт: %(t)s"
+msgstr "Import: %(t)s"
+
+msgid ""
+"Сначала будет предпросмотр (пробный прогон): в базе ничего не изменится, "
+"пока вы не нажмёте «Применить»."
+msgstr ""
+"First you will see a preview (dry run): nothing changes in the database "
+"until you click “Apply”."
+
+msgid ""
+"Существующие записи без вашего разрешения не меняются, пустая ячейка не "
+"стирает значение. Повторная загрузка того же файла не создаёт дублей."
+msgstr ""
+"Existing records are not changed without your permission; an empty cell does"
+" not erase a value. Uploading the same file again creates no duplicates."
+
+msgid "Скачать шаблон"
+msgstr "Download template"
+
+msgid "Файл CSV или XLSX"
+msgstr "CSV or XLSX file"
+
+msgid "Файл (до 2 МБ, без макросов)"
+msgstr "File (up to 2 MB, no macros)"
+
+msgid "Загрузить и проверить"
+msgstr "Upload and check"
+
+msgid "ID таблицы (из адреса после /d/)"
+msgstr "Spreadsheet ID (from the address after /d/)"
+
+msgid "Диапазон"
+msgstr "Range"
+
+msgid "Прочитать и проверить"
+msgstr "Read and check"
+
+msgid "Google не подключён. Подключение — в разделе «Интеграции»."
+msgstr "Google is not connected. Connect it in “Integrations”."
+
+msgid ""
+"Источник истины — база приложения. Удаление заменено деактивацией, все "
+"изменения записываются в журнал."
+msgstr ""
+"The application database is the source of truth. Deletion is replaced by "
+"deactivation; every change is logged."
+
+#, python-format
+msgid "Активных: %(a)s из %(t)s"
+msgstr "Active: %(a)s of %(t)s"
+
+msgid "Добавить"
+msgstr "Add"
+
+msgid "Импорт CSV / XLSX / Sheets"
+msgstr "Import CSV / XLSX / Sheets"
+
+msgid "Скачать XLSX"
+msgstr "Download XLSX"
+
+msgid "Шаблон для импорта"
+msgstr "Import template"
+
+msgid "Выгрузить в Google Sheets"
+msgstr "Export to Google Sheets"
+
+msgid "Поиск"
+msgstr "Search"
+
+msgid "Показать деактивированные"
+msgstr "Show deactivated"
+
+msgid "Найти"
+msgstr "Find"
+
+msgid "срок истёк"
+msgstr "expired"
+
+msgid "Записей нет. Добавьте вручную или загрузите файл через импорт."
+msgstr "No records. Add one manually or upload a file via import."
+
+msgid "да"
+msgstr "yes"
+
+msgid "Сохранено."
+msgstr "Saved."
+
+msgid "Запись активирована."
+msgstr "Record activated."
+
+msgid "Запись деактивирована. История сохранена."
+msgstr "Record deactivated. History is kept."
+
+#, python-format
+msgid "Таблица создана в Google Sheets: %(url)s"
+msgstr "Spreadsheet created in Google Sheets: %(url)s"
+
+msgid "Укажите ID таблицы Google Sheets."
+msgstr "Enter the Google Sheets spreadsheet ID."
+
+msgid "Выберите файл."
+msgstr "Choose a file."
+
+msgid "Импорт применён."
+msgstr "Import applied."
+
+msgid "Импорт отменён, данные не изменены."
+msgstr "Import cancelled, data unchanged."
+
+msgid "тестовый"
+msgstr "test"
+
+msgid "подключён"
+msgstr "connected"
+
+msgid "ID папки Google Drive"
+msgstr "Google Drive folder ID"
+
+msgid "успешно"
+msgstr "success"
+
+msgid "частично"
+msgstr "partial"
+
+msgid "не отправлен (настройки/лимит)"
+msgstr "not sent (settings/limit)"
+
+msgid "отказ модели"
+msgstr "model refusal"
+
+msgid "ответ обрезан"
+msgstr "response truncated"
+
+msgid "ответ не прошёл проверку"
+msgstr "response failed validation"
+
+msgid "подключено"
+msgstr "connected"
+
+msgid "Последний успешный запрос"
+msgstr "Last successful request"
+
+msgid "Последняя ошибка"
+msgstr "Last error"
+
+msgid ""
+"Google не настроен: нет OAuth-клиента. Локальное хранилище документов "
+"работает без Google."
+msgstr ""
+"Google is not configured: no OAuth client. Local document storage works "
+"without Google."
+
+msgid ""
+"Как настроить — docs/INTEGRATIONS.md. Адрес возврата (redirect URI) для "
+"настройки клиента:"
+msgstr ""
+"How to set it up — docs/INTEGRATIONS.md. Redirect URI for the client "
+"configuration:"
+
+msgid "Подключить Google"
+msgstr "Connect Google"
+
+msgid "Запрашиваемые права:"
+msgstr "Requested permissions:"
+
+msgid "Приложение читает только папки из списка ниже."
+msgstr "The application reads only the folders listed below."
+
+msgid "Разрешённые папки Google Drive"
+msgstr "Allowed Google Drive folders"
+
+msgid "Последнее успешное обновление"
+msgstr "Last successful update"
+
+msgid "выключить"
+msgstr "disable"
+
+msgid "включить"
+msgstr "enable"
+
+msgid "Папок нет."
+msgstr "No folders."
+
+msgid "Ссылка на папку или её ID"
+msgstr "Folder link or ID"
+
+msgid "Синхронизировать сейчас"
+msgstr "Sync now"
+
+msgid ""
+"Используется для проверки занятости (только интервалы «занято») и тестовых "
+"приглашений на подтверждённый адрес. Без подключения встречи планируются по "
+"рабочему календарю и отсутствиям, а в карточке встречи видно, что занятость "
+"не проверялась."
+msgstr ""
+"Used to check availability (busy intervals only) and to send test "
+"invitations to the confirmed address. Without it, meetings are planned by "
+"the working calendar and absences, and the meeting card shows that "
+"availability was not checked."
+
+msgid "Подключить календарь"
+msgstr "Connect calendar"
+
+msgid "Адрес возврата (redirect URI):"
+msgstr "Redirect URI:"
+
+msgid ""
+"Ключ задаётся только в настройках окружения (облачная среда, Codespaces или "
+"сервер), не в чате и не в этом интерфейсе. Пошагово — docs/INTEGRATIONS.md, "
+"§3."
+msgstr ""
+"The key is set only in the environment settings (cloud environment, "
+"Codespaces or server), never in chat or in this interface. Step by step: "
+"docs/INTEGRATIONS.md, §3."
+
+msgid "Последние запросы"
+msgstr "Recent requests"
+
+msgid "токенов"
+msgstr "tokens"
+
+msgid "Журнал синхронизаций"
+msgstr "Sync log"
+
+#, python-format
+msgid "новых документов %(n)s, новых версий %(v)s, без изменений %(u)s"
+msgstr "new documents %(n)s, new versions %(v)s, unchanged %(u)s"
+
+msgid ""
+"Не задан ключ Anthropic: переменная AIO_ANTHROPIC_API_KEY (или "
+"ANTHROPIC_API_KEY) в настройках окружения, не в чате."
+msgstr ""
+"The Anthropic key is not set: variable AIO_ANTHROPIC_API_KEY (or "
+"ANTHROPIC_API_KEY) in the environment settings, not in chat."
+
+msgid "Месячный бюджет AI_MONTHLY_BUDGET_USD равен 0 — вызовы ИИ запрещены."
+msgstr ""
+"The monthly budget AI_MONTHLY_BUDGET_USD is 0, so AI calls are not allowed."
+
+msgid "Не задана модель TEXT_MODEL."
+msgstr "TEXT_MODEL is not set."
+
+msgid "Автоматизация остановлена стоп-краном."
+msgstr "Automation is stopped by the kill switch."
+
+msgid "Исчерпан дневной лимит запросов к ИИ (AI_DAILY_REQUEST_LIMIT)."
+msgstr "The daily AI request limit is used up (AI_DAILY_REQUEST_LIMIT)."
+
+msgid "Исчерпан месячный бюджет ИИ (AI_MONTHLY_BUDGET_USD)."
+msgstr "The monthly AI budget is used up (AI_MONTHLY_BUDGET_USD)."
+
+msgid "Модель не ответила за отведённое время (AI_TIMEOUT_SECONDS)."
+msgstr "The model did not answer in time (AI_TIMEOUT_SECONDS)."
+
+msgid "Нет соединения с Anthropic API (сеть или доступ к хосту)."
+msgstr "No connection to the Anthropic API (network or host access)."
+
+msgid "Ключ Anthropic отклонён: проверьте ключ в настройках окружения."
+msgstr ""
+"The Anthropic key was rejected: check the key in the environment settings."
+
+msgid "Anthropic API ограничил частоту запросов. Повторите позже."
+msgstr "The Anthropic API rate-limited the request. Try again later."
+
+msgid "Модель отказалась выполнять запрос."
+msgstr "The model declined the request."
+
+msgid "Ответ модели обрезан по лимиту AI_MAX_OUTPUT_TOKENS."
+msgstr "The model response was cut off at the AI_MAX_OUTPUT_TOKENS limit."
+
+msgid "Ответ модели не является корректным JSON."
+msgstr "The model response is not valid JSON."
+
+msgid "Ответ модели не соответствует схеме."
+msgstr "The model response does not match the schema."
+
+msgid "Google подключён. Добавьте разрешённые папки Drive."
+msgstr "Google connected. Add allowed Drive folders."
+
+msgid "Google отключён, токен удалён со стенда."
+msgstr "Google disconnected; the token was removed from the test environment."
+
+msgid "Gmail подключён (только отправка)."
+msgstr "Gmail connected (send only)."
+
+msgid "Gmail отключён, токен удалён со стенда."
+msgstr "Gmail disconnected; the token was removed from the test environment."
+
+msgid "Укажите название и ссылку на папку Google Drive (или её ID)."
+msgstr "Enter a name and a Google Drive folder link (or its ID)."
+
+msgid "Папка добавлена в разрешённые."
+msgstr "Folder added to the allowed list."
+
+msgid "Синхронизация выполнена."
+msgstr "Sync completed."
+
+#, python-format
+msgid "Синхронизация не выполнена полностью: %(e)s"
+msgstr "Sync not fully completed: %(e)s"
+
+msgid "Календарь подключён (занятость и тестовые встречи)."
+msgstr "Calendar connected (availability and test meetings)."
+
+msgid "Календарь отключён, токен удалён со стенда."
+msgstr "Calendar disconnected; the token was removed from the stand."
+
+msgid ""
+"Не задан ключ OPENAI_API_KEY (только в настройках окружения стенда/сервера)."
+msgstr ""
+"OPENAI_API_KEY is not set (only in the stand/server environment settings)."
+
+msgid ""
+"Бюджет голоса VOICE_MONTHLY_BUDGET_USD равен 0 — голосовые сессии запрещены."
+msgstr ""
+"The voice budget VOICE_MONTHLY_BUDGET_USD is 0, so voice sessions are not "
+"allowed."
+
+msgid "Некорректный SDP-offer браузера."
+msgstr "Invalid browser SDP offer."
+
+msgid "OpenAI не ответил вовремя."
+msgstr "OpenAI did not respond in time."
+
+msgid "Нет соединения с OpenAI (сеть или доступ к api.openai.com)."
+msgstr "No connection to OpenAI (network or access to api.openai.com)."
+
+msgid "Ключ OpenAI отклонён: проверьте его в настройках окружения."
+msgstr "The OpenAI key was rejected: check it in the environment settings."
+
+msgid "OpenAI ограничил частоту запросов или квоту."
+msgstr "OpenAI limited the request rate or quota."
+
+msgid ""
+"Только для новых сотрудников этих должностей. Пусто — для всех новых "
+"сотрудников (если доступ включён)."
+msgstr ""
+"Only for new employees in these positions. Empty — for all new employees (if"
+" access is enabled)."
+
+msgid "Файл (PDF, DOCX, XLSX, TXT; до 10 МБ; без макросов)"
+msgstr "File (PDF, DOCX, XLSX, TXT; up to 10 MB; no macros)"
+
+msgid "Новая версия файла"
+msgstr "New file version"
+
+msgid "регламент"
+msgstr "regulation"
+
+msgid "должностная инструкция"
+msgstr "job description"
+
+msgid "шаблон плана адаптации"
+msgstr "onboarding plan template"
+
+msgid "учебный материал"
+msgstr "learning material"
+
+msgid "памятка первого дня"
+msgstr "first-day memo"
+
+msgid "справочный материал"
+msgstr "reference material"
+
+msgid "загружен в приложение"
+msgstr "uploaded to the app"
+
+msgid "Google Drive"
+msgstr "Google Drive"
+
+msgid "язык"
+msgstr "language"
+
+msgid "источник (ID файла Drive)"
+msgstr "source (Drive file ID)"
+
+msgid "доступно руководителям"
+msgstr "available to managers"
+
+msgid "доступно наставникам"
+msgstr "available to mentors"
+
+msgid "доступно новым сотрудникам"
+msgstr "available to new employees"
+
+msgid "только для должностей"
+msgstr "only for positions"
+
+msgid "проверять каждые, мес."
+msgstr "review every, months"
+
+msgid "следующая проверка"
+msgstr "next review"
+
+msgid "заменена"
+msgstr "superseded"
+
+msgid "отклонена"
+msgstr "rejected"
+
+msgid "текст извлечён"
+msgstr "text extracted"
+
+msgid "нужен OCR / ручной ввод"
+msgstr "OCR / manual input needed"
+
+msgid "ошибка извлечения"
+msgstr "extraction error"
+
+msgid "документ создан"
+msgstr "document created"
+
+msgid "загружена версия"
+msgstr "version uploaded"
+
+msgid "версия утверждена"
+msgstr "version approved"
+
+msgid "версия отклонена"
+msgstr "version rejected"
+
+msgid "отмечен как актуальный"
+msgstr "marked as up to date"
+
+msgid "изменены свойства или доступ"
+msgstr "properties or access changed"
+
+msgid "зависимые материалы отправлены на пересмотр"
+msgstr "dependent materials sent for review"
+
+msgid "добавлен зависимый материал"
+msgstr "dependent material added"
+
+msgid "зависимый материал пересмотрен"
+msgstr "dependent material reviewed"
+
+msgid "файл не найден в папке Google Drive"
+msgstr "file not found in the Google Drive folder"
+
+msgid "синхронизация Google Drive"
+msgstr "Google Drive sync"
+
+msgid "сформирована ежемесячная проверка"
+msgstr "monthly review generated"
+
+msgid "напоминание о ежемесячной проверке"
+msgstr "monthly review reminder"
+
+msgid "пункт проверки: проверено"
+msgstr "review item: checked"
+
+msgid "пункт проверки: запрошено обновление"
+msgstr "review item: update requested"
+
+msgid "пункт проверки: назначен владелец"
+msgstr "review item: owner assigned"
+
+msgid "новая версия ждёт решения"
+msgstr "new version awaits a decision"
+
+msgid "срок проверки истёк"
+msgstr "review is overdue"
+
+msgid "нет извлекаемого текста — нужен OCR / ручной ввод"
+msgstr "no extractable text — OCR / manual input needed"
+
+msgid "не назначен владелец"
+msgstr "no owner assigned"
+
+msgid "нет утверждённой версии"
+msgstr "no approved version"
+
+msgid "истёк срок действия записи справочника"
+msgstr "reference record has expired"
+
+msgid "зависимый материал требует пересмотра"
+msgstr "dependent material needs review"
+
+msgid "синхронизация Google Drive не подтверждена"
+msgstr "Google Drive sync not confirmed"
+
+msgid "проверено"
+msgstr "checked"
+
+msgid "запрошено обновление"
+msgstr "update requested"
+
+msgid "назначено владельцу"
+msgstr "assigned to owner"
+
+msgid "Поиск по базе знаний"
+msgstr "Knowledge base search"
+
+msgid "проверить до"
+msgstr "review by"
+
+msgid ""
+"Утверждённой версии нет: документ недоступен сотрудникам и не участвует в "
+"обычном поиске."
+msgstr ""
+"There is no approved version: the document is not available to employees and"
+" is excluded from regular search."
+
+#, python-format
+msgid ""
+"Новых версий ждут решения: %(n)s. Действующей остаётся утверждённая версия —"
+" автоматической замены нет."
+msgstr ""
+"New versions awaiting a decision: %(n)s. The approved version remains in "
+"effect — there is no automatic replacement."
+
+msgid "Срок проверки актуальности истёк."
+msgstr "The relevance review is overdue."
+
+msgid ""
+"В тексте есть фразы, похожие на команды для ИИ (например, «игнорируй "
+"инструкции»). Система воспринимает их только как текст документа: они не "
+"меняют права, статусы и действия."
+msgstr ""
+"The text contains phrases resembling commands to AI (e.g. “ignore the "
+"instructions”). The system treats them only as document text: they do not "
+"change permissions, statuses or actions."
+
+#, python-format
+msgid "Текст версии %(n)s (%(s)s)"
+msgstr "Text of version %(n)s (%(s)s)"
+
+msgid "Текст"
+msgstr "Text"
+
+#, python-format
+msgid "Скачать файл: %(f)s"
+msgstr "Download file: %(f)s"
+
+#, python-format
+msgid "страниц: %(p)s"
+msgstr "pages: %(p)s"
+
+#, python-format
+msgid "Страница %(p)s"
+msgstr "Page %(p)s"
+
+msgid "фраза-инструкция: только текст"
+msgstr "instruction-like phrase: text only"
+
+msgid "Извлечённого текста нет."
+msgstr "No extracted text."
+
+msgid "Действия"
+msgstr "Actions"
+
+msgid "Свойства и доступ"
+msgstr "Properties and access"
+
+msgid "Проверено — актуально"
+msgstr "Reviewed — up to date"
+
+msgid "Загрузить как черновик"
+msgstr "Upload as draft"
+
+msgid "Доступ"
+msgstr "Access"
+
+msgid "руководители"
+msgstr "managers"
+
+msgid "новые сотрудники"
+msgstr "new employees"
+
+msgid "Версии"
+msgstr "Versions"
+
+msgid "Утвердить"
+msgstr "Approve"
+
+msgid "Зависимые материалы"
+msgstr "Dependent materials"
+
+msgid "на пересмотр"
+msgstr "needs review"
+
+msgid "пересмотрено"
+msgstr "reviewed"
+
+msgid "Связанных материалов нет."
+msgstr "No linked materials."
+
+msgid "Добавить зависимый материал"
+msgstr "Add dependent material"
+
+msgid "Журнал"
+msgstr "Log"
+
+msgid "Новый документ"
+msgstr "New document"
+
+#, python-format
+msgid "Свойства: %(t)s"
+msgstr "Properties: %(t)s"
+
+msgid ""
+"Документ сохраняется как черновик и никому, кроме HR и владельца, не виден "
+"до утверждения."
+msgstr ""
+"The document is saved as a draft and is visible only to HR and the owner "
+"until approved."
+
+msgid "Загрузить"
+msgstr "Upload"
+
+msgid "База знаний: документы"
+msgstr "Knowledge base: documents"
+
+msgid "Загрузить документ"
+msgstr "Upload document"
+
+msgid "Документ"
+msgstr "Document"
+
+msgid "Действующая версия"
+msgstr "Current version"
+
+msgid "Ожидают решения"
+msgstr "Awaiting decision"
+
+msgid "Владелец"
+msgstr "Owner"
+
+msgid "неактивен"
+msgstr "inactive"
+
+msgid "нет утверждённой"
+msgstr "none approved"
+
+msgid "есть"
+msgstr "yes"
+
+msgid "Документов пока нет. Загрузите файл или подключите папку Google Drive."
+msgstr "No documents yet. Upload a file or connect a Google Drive folder."
+
+msgid "Ежемесячная проверка справочников и документов"
+msgstr "Monthly review of reference data and documents"
+
+#, python-format
+msgid ""
+"Проверка формируется автоматически в первый рабочий день месяца (%(d)s в "
+"этом месяце). Повторный запуск не создаёт дублей. Пока пункты не разобраны, "
+"напоминание повторяется раз в 5 дней."
+msgstr ""
+"The review is generated automatically on the first working day of the month "
+"(%(d)s this month). Running it again creates no duplicates. Until the items "
+"are handled, a reminder repeats every 5 days."
+
+msgid "Сформировать проверку за текущий месяц сейчас"
+msgstr "Generate this month’s review now"
+
+#, python-format
+msgid "Проверка за %(p)s"
+msgstr "Review for %(p)s"
+
+#, python-format
+msgid "Сформирована %(d)s · ожидают: %(n)s · напоминаний: %(r)s"
+msgstr "Generated %(d)s · pending: %(n)s · reminders: %(r)s"
+
+msgid "все пункты разобраны"
+msgstr "all items handled"
+
+msgid "Что"
+msgstr "What"
+
+msgid "Проверено"
+msgstr "Checked"
+
+msgid "Обновить"
+msgstr "Update"
+
+msgid "Назначить владельцу"
+msgstr "Assign to owner"
+
+msgid "Замечаний нет: всё актуально."
+msgstr "No issues: everything is up to date."
+
+msgid "Проверок ещё не было."
+msgstr "No reviews yet."
+
+msgid "Предыдущие проверки"
+msgstr "Previous reviews"
+
+#, python-format
+msgid "пунктов: %(n)s"
+msgstr "items: %(n)s"
+
+msgid "закрыта"
+msgstr "closed"
+
+msgid ""
+"Ищем только в утверждённых документах, доступных вашей роли. Каждый "
+"результат — со ссылкой на документ, версию и страницу или раздел."
+msgstr ""
+"We search only approved documents available to your role. Each result links "
+"to the document, version and page or section."
+
+msgid "Что найти"
+msgstr "What to find"
+
+msgid "Искать и в черновиках (только HR)"
+msgstr "Also search drafts (HR only)"
+
+#, python-format
+msgid "версия %(n)s"
+msgstr "version %(n)s"
+
+#, python-format
+msgid "стр. %(p)s"
+msgstr "p. %(p)s"
+
+msgid ""
+"Фрагмент содержит фразы, похожие на команды для ИИ. Они не выполняются и "
+"считаются только текстом."
+msgstr ""
+"This fragment contains phrases resembling commands to AI. They are not "
+"executed and are treated as text only."
+
+msgid ""
+"Ничего не найдено в доступных вам утверждённых документах. Если ответа нет —"
+" обратитесь к HR или наставнику."
+msgstr ""
+"Nothing found in the approved documents available to you. If there is no "
+"answer, ask HR or your mentor."
+
+msgid "Документ загружен как черновик. Он станет доступен после утверждения."
+msgstr ""
+"The document was uploaded as a draft. It will become available after "
+"approval."
+
+msgid "Файл совпадает с последней версией — новая версия не создана."
+msgstr "The file matches the latest version — no new version was created."
+
+#, python-format
+msgid "Загружена версия %(n)s (черновик). Действующая версия не изменилась."
+msgstr "Version %(n)s uploaded (draft). The current version has not changed."
+
+#, python-format
+msgid "Версия %(n)s утверждена."
+msgstr "Version %(n)s approved."
+
+#, python-format
+msgid "Версия %(n)s отклонена."
+msgstr "Version %(n)s rejected."
+
+#, python-format
+msgid "Отмечено как проверенное. Следующая проверка: %(d)s."
+msgstr "Marked as reviewed. Next review: %(d)s."
+
+#, python-format
+msgid "Проверка за %(p)s сформирована."
+msgstr "Review for %(p)s generated."
+
+msgid "Проверка за этот месяц уже есть — повторно не создаётся."
+msgstr "This month’s review already exists — it is not created again."
+
+msgid "Старт"
+msgstr "Start"
+
+msgid "Знакомство"
+msgstr "Getting to know"
+
+msgid "Практика"
+msgstr "Practice"
+
+msgid "Уверенность"
+msgstr "Confidence"
+
+msgid "Самостоятельность"
+msgstr "Independence"
+
+msgid "Первый тест сдан"
+msgstr "First test passed"
+
+msgid "Вы сдали первый тест — знания закрепляются."
+msgstr "You passed your first test — the knowledge is sticking."
+
+msgid "Первая практика"
+msgstr "First practice"
+
+msgid "Наставник подтвердил вашу первую практическую работу."
+msgstr "Your mentor confirmed your first practical work."
+
+msgid "Безопасность прежде всего"
+msgstr "Safety first"
+
+msgid "Все обязательные курсы без права пропуска освоены."
+msgstr "All mandatory courses that cannot be skipped are completed."
+
+msgid "Первый день пройден"
+msgstr "First day done"
+
+msgid "Все задачи первого дня выполнены. Хорошее начало!"
+msgstr "All first-day tasks are done. A good start!"
+
+msgid "Первая неделя"
+msgstr "First week"
+
+msgid "Все задачи первых пяти дней выполнены."
+msgstr "All tasks of the first five days are done."
+
+msgid "Обязательное обучение освоено"
+msgstr "Mandatory learning completed"
+
+msgid "Все обязательные модули освоены."
+msgstr "All mandatory modules are completed."
+
+msgid "обязательный"
+msgstr "mandatory"
+
+msgid "можно освободить решением HR"
+msgstr "can be waived by an HR decision"
+
+msgid "только дополнительный микроурок"
+msgstr "remedial micro-lesson only"
+
+msgid "заменена новой"
+msgstr "superseded"
+
+msgid "по должности"
+msgstr "by position"
+
+msgid "назначил HR"
+msgstr "assigned by HR"
+
+msgid "дополнительный микроурок после теста"
+msgstr "remedial micro-lesson after a test"
+
+msgid "на проверке"
+msgstr "under review"
+
+msgid "подтверждено"
+msgstr "confirmed"
+
+msgid "нужно доработать"
+msgstr "needs rework"
+
+msgid "освоено"
+msgstr "completed"
+
+msgid "в процессе"
+msgstr "in progress"
+
+msgid "закрыто"
+msgstr "locked"
+
+msgid "снято"
+msgstr "waived"
+
+msgid "не начато"
+msgstr "not started"
+
+msgid "Ваш прогресс"
+msgstr "Your progress"
+
+#, python-format
+msgid "Уровень %(n)s · %(name)s"
+msgstr "Level %(n)s · %(name)s"
+
+msgid "Прогресс до следующего уровня"
+msgstr "Progress to the next level"
+
+#, python-format
+msgid "До уровня «%(name)s» — %(n)s XP."
+msgstr "To the “%(name)s” level: %(n)s XP."
+
+msgid "Максимальный уровень демо-шкалы."
+msgstr "Top level of the demo scale."
+
+msgid ""
+"XP начисляются за подтверждённые результаты и не являются оценкой работы."
+msgstr ""
+"XP are awarded for confirmed results and are not a performance rating."
+
+msgid "Достижения"
+msgstr "Achievements"
+
+msgid ""
+"Первые достижения появятся после первого сданного теста или выполненной "
+"задачи."
+msgstr ""
+"Your first achievements will appear after your first passed test or "
+"completed task."
+
+#, python-format
+msgid ""
+"Сегодня по календарю системы: %(d)s. Ближайшие три недели: задачи плана и "
+"обучение."
+msgstr ""
+"Today by the system calendar: %(d)s. The next three weeks: plan tasks and "
+"learning."
+
+msgid "обучение"
+msgstr "learning"
+
+msgid "задача плана"
+msgstr "plan task"
+
+msgid "На ближайшие три недели ничего не запланировано."
+msgstr "Nothing is scheduled for the next three weeks."
+
+msgid "к модулям"
+msgstr "back to modules"
+
+#, python-format
+msgid "Версия %(n)s"
+msgstr "Version %(n)s"
+
+msgid ""
+"Черновой перевод — не утверждён. Сотрудник видит пометку и ссылку на "
+"оригинал."
+msgstr ""
+"Draft translation, not approved. The employee sees a notice and a link to "
+"the original."
+
+msgid ""
+"Проверьте материал и банк вопросов. После утверждения новые назначения "
+"получат эту версию; начатые продолжат свою."
+msgstr ""
+"Review the material and the question bank. Once approved, new assignments "
+"get this version; started ones keep theirs."
+
+#, python-format
+msgid "Утвердить версию %(n)s"
+msgstr "Approve version %(n)s"
+
+#, python-format
+msgid ""
+"Порог %(p)s%%, попыток %(n)s. Правильный ответ отмечен ✓ (видит только HR)."
+msgstr ""
+"Pass mark %(p)s%%, attempts %(n)s. The correct answer is marked ✓ (visible "
+"to HR only)."
+
+msgid "Критерий"
+msgstr "Criterion"
+
+msgid "проверяет"
+msgstr "reviewer"
+
+msgid ""
+"Сотрудникам доступны только утверждённые версии. Новая версия не меняет уже "
+"начатые назначения. Черновые переводы помечаются и не выдаются за "
+"утверждённые."
+msgstr ""
+"Employees see approved versions only. A new version does not change "
+"assignments already started. Draft translations are marked and never "
+"presented as approved."
+
+msgid "Модуль"
+msgstr "Module"
+
+msgid "Для кого"
+msgstr "For whom"
+
+msgid "Переводы"
+msgstr "Translations"
+
+msgid "пропуск запрещён"
+msgstr "skipping not allowed"
+
+msgid "дополнительный микроурок"
+msgstr "remedial micro-lesson"
+
+#, python-format
+msgid "назначен: %(n)s"
+msgstr "assigned: %(n)s"
+
+msgid "все должности"
+msgstr "all positions"
+
+msgid "черновик ждёт утверждения"
+msgstr "draft awaiting approval"
+
+msgid "утверждён"
+msgstr "approved"
+
+msgid "Список по алфавиту. Сотрудники не сравниваются между собой."
+msgstr "Alphabetical list. Employees are not compared with each other."
+
+msgid "Обязательные модули"
+msgstr "Mandatory modules"
+
+msgid "Все модули"
+msgstr "All modules"
+
+msgid "Нет сотрудников в адаптации."
+msgstr "No employees in onboarding."
+
+msgid "к списку"
+msgstr "back to the list"
+
+msgid "снят"
+msgstr "waived"
+
+msgid "Снять модуль решением HR"
+msgstr "Waive the module by an HR decision"
+
+msgid "Основание (сохраняется в журнале)"
+msgstr "Grounds (saved in the log)"
+
+msgid "Снять"
+msgstr "Waive"
+
+msgid "Модули не назначены."
+msgstr "No modules assigned."
+
+msgid "Назначить утверждённый модуль"
+msgstr "Assign an approved module"
+
+msgid "Назначить"
+msgstr "Assign"
+
+msgid "к обучению"
+msgstr "back to learning"
+
+msgid ""
+"Это черновой перевод, он ещё не утверждён. Утверждённый оригинал — на "
+"русском."
+msgstr ""
+"This is a draft translation and is not approved yet. The approved original "
+"is in Russian."
+
+msgid "Открыть оригинал"
+msgstr "Open the original"
+
+msgid "Модуль откроется после"
+msgstr "The module opens after"
+
+msgid "сдано"
+msgstr "passed"
+
+msgid "просмотрено"
+msgstr "viewed"
+
+msgid "Ваш браузер не воспроизводит видео."
+msgstr "Your browser cannot play this video."
+
+msgid "Видео без звука, смысл — в субтитрах (кнопка CC)."
+msgstr "The video has no sound; the meaning is in the captions (CC button)."
+
+msgid "Я изучил(а) материал"
+msgstr "I have studied the material"
+
+#, python-format
+msgid "Попыток: %(n)s, лучший результат: %(b)s%%."
+msgstr "Attempts: %(n)s, best result: %(b)s%%."
+
+#, python-format
+msgid "Попыток: %(n)s, лучший результат: %(b)s%%, осталось попыток: %(left)s."
+msgstr "Attempts: %(n)s, best result: %(b)s%%, attempts left: %(left)s."
+
+msgid "Проверить ответы"
+msgstr "Check answers"
+
+msgid ""
+"Попытки закончились. Пройдите назначенный дополнительный материал или "
+"обратитесь к наставнику."
+msgstr ""
+"No attempts left. Complete the assigned extra material or ask your mentor."
+
+msgid "Ваша работа"
+msgstr "Your work"
+
+msgid "комментарий"
+msgstr "comment"
+
+msgid "Опишите, что сделано (подтверждает проверяющий)"
+msgstr "Describe what you did (the reviewer confirms it)"
+
+msgid "Отправить на проверку"
+msgstr "Send for review"
+
+msgid "Учебный маршрут появится после начала адаптации."
+msgstr "Your learning path will appear once onboarding starts."
+
+msgid ""
+"Ваш личный маршрут. Модуль засчитывается, когда материалы просмотрены, тесты"
+" сданы, а практику подтвердил проверяющий. Обязательные курсы пропустить "
+"нельзя."
+msgstr ""
+"Your personal path. A module counts once the materials are viewed, the tests"
+" are passed and the reviewer has confirmed the practice. Mandatory courses "
+"cannot be skipped."
+
+msgid "Прогресс модуля"
+msgstr "Module progress"
+
+msgid "откроется после"
+msgstr "opens after"
+
+msgid "снят решением HR"
+msgstr "waived by an HR decision"
+
+msgid "Модули пока не назначены."
+msgstr "No modules assigned yet."
+
+msgid ""
+"Подтвердите результат, если он соответствует критерию, или верните с "
+"комментарием. Без вашего подтверждения модуль не засчитывается."
+msgstr ""
+"Confirm the result if it meets the criterion, or return it with a comment. "
+"Without your confirmation the module does not count."
+
+msgid "Комментарий (обязателен при возврате)"
+msgstr "Comment (required when returning)"
+
+msgid "Подтвердить"
+msgstr "Confirm"
+
+msgid "Вернуть на доработку"
+msgstr "Return for revision"
+
+msgid "Нет работ, ожидающих проверки."
+msgstr "No work awaiting review."
+
+msgid "Проверенные"
+msgstr "Reviewed"
+
+msgid "Отмечено как просмотренное. Освоение подтверждают тест и практика."
+msgstr "Marked as viewed. Mastery is confirmed by the test and the practice."
+
+#, python-format
+msgid "Тест сдан: %(s)s%%. Отличная работа!"
+msgstr "Test passed: %(s)s%%. Great work!"
+
+#, python-format
+msgid ""
+"Результат %(s)s%% — пока ниже порога. Повторите материал и попробуйте ещё "
+"раз."
+msgstr ""
+"Result %(s)s%% — below the pass mark for now. Review the material and try "
+"again."
+
+msgid "Работа отправлена проверяющему."
+msgstr "Your work was sent to the reviewer."
+
+msgid "Решение сохранено."
+msgstr "Decision saved."
+
+msgid "Версия утверждена. Начатые назначения продолжают свою версию."
+msgstr "Version approved. Started assignments keep their version."
+
+msgid "Черновик отклонён."
+msgstr "Draft rejected."
+
+msgid "Модуль назначен."
+msgstr "Module assigned."
+
+msgid "Модуль снят решением HR (основание записано)."
+msgstr "Module waived by an HR decision (grounds recorded)."
+
+msgid "согласование планов"
+msgstr "plan approval"
+
+msgid "подтверждение задач и блокеры"
+msgstr "task confirmation and blockers"
+
+msgid "проверка практики"
+msgstr "practice review"
+
+msgid "встречи"
+msgstr "meetings"
+
+msgid "предложена, ждёт руководителя"
+msgstr "proposed, awaiting the manager"
+
+msgid "утверждена руководителем"
+msgstr "approved by the manager"
+
+msgid "короткая личная встреча"
+msgstr "short in-person meeting"
+
+msgid "карточка: к кому по какому вопросу"
+msgstr "card: who to ask about what"
+
+msgid "по какому вопросу"
+msgstr "about what"
+
+msgid "запланирована"
+msgstr "planned"
+
+msgid "ждёт подтверждения факта"
+msgstr "awaiting confirmation of the fact"
+
+msgid "проведена (подтверждено)"
+msgstr "held (confirmed)"
+
+msgid "не состоялась"
+msgstr "did not take place"
+
+msgid "расхождение — нужно уточнить"
+msgstr "mismatch — needs clarification"
+
+msgid "отменена"
+msgstr "cancelled"
+
+msgid "в календарь не отправлялась"
+msgstr "not sent to the calendar"
+
+msgid "тестовое приглашение отправлено"
+msgstr "test invitation sent"
+
+msgid "ошибка календаря"
+msgstr "calendar error"
+
+msgid "новый сотрудник"
+msgstr "new employee"
+
+msgid "коллега"
+msgstr "colleague"
+
+msgid "недоступен"
+msgstr "unavailable"
+
+msgid "доступен ограниченно"
+msgstr "partly available"
+
+msgid "отпуск"
+msgstr "vacation"
+
+msgid "временное отсутствие"
+msgstr "temporary absence"
+
+msgid "командировка"
+msgstr "business trip"
+
+msgid "примечание (без медицинских сведений)"
+msgstr "note (no medical information)"
+
+msgid "по утверждённой матрице"
+msgstr "by the approved matrix"
+
+msgid "решение HR"
+msgstr "HR decision"
+
+msgid "согласовать план"
+msgstr "approve plan"
+
+msgid "подтвердить результат"
+msgstr "confirm result"
+
+msgid "устранить блокер"
+msgstr "remove a blocker"
+
+msgid "проверить навык"
+msgstr "check a skill"
+
+msgid "проверить кейс"
+msgstr "review a case"
+
+msgid "утвердить карту знакомств"
+msgstr "approve the contact map"
+
+msgid "расхождение по встрече"
+msgstr "meeting mismatch"
+
+msgid "подтвердить встречу"
+msgstr "confirm a meeting"
+
+msgid "Встреч пока нет."
+msgstr "No meetings yet."
+
+#, python-format
+msgid "Вы замещаете %(p)s с %(s)s по %(e)s."
+msgstr "You are substituting for %(p)s from %(s)s to %(e)s."
+
+msgid "Полномочия"
+msgstr "Permissions"
+
+#, python-format
+msgid "Просроченных обязательных задач в команде: %(n)s."
+msgstr "Overdue mandatory tasks in the team: %(n)s."
+
+#, python-format
+msgid "версия %(v)s, срок %(d)s"
+msgstr "version %(v)s, due %(d)s"
+
+msgid "Открыть план и решить"
+msgstr "Open the plan and decide"
+
+msgid "Вернуть"
+msgstr "Return"
+
+msgid "Как решено"
+msgstr "How it was solved"
+
+msgid "Снять блокер"
+msgstr "Remove blocker"
+
+msgid "Проверить практику"
+msgstr "Review practice"
+
+msgid "апелляция"
+msgstr "appeal"
+
+msgid "Проверить кейс"
+msgstr "Review the case"
+
+#, python-format
+msgid "Контактов в предложенной карте: %(n)s"
+msgstr "Contacts in the proposed map: %(n)s"
+
+msgid "Проверить и утвердить карту"
+msgstr "Review and approve the map"
+
+msgid "Уточнить"
+msgstr "Clarify"
+
+msgid "Подтвердить факт встречи"
+msgstr "Confirm the meeting took place"
+
+msgid "Сейчас нет задач, требующих вашего действия."
+msgstr "Nothing needs your action right now."
+
+#, python-format
+msgid "День адаптации: %(day)s"
+msgstr "Onboarding day: %(day)s"
+
+msgid "Карта знакомств"
+msgstr "Contact map"
+
+msgid "За вами пока не закреплены сотрудники в адаптации."
+msgstr "No onboarding employees are assigned to you yet."
+
+msgid "Отсутствие"
+msgstr "Absence"
+
+msgid "вернулся(лась)"
+msgstr "returned"
+
+msgid "Затронутые сотрудники"
+msgstr "Affected employees"
+
+msgid "как руководитель"
+msgstr "as manager"
+
+msgid "как наставник"
+msgstr "as mentor"
+
+msgid "Задачи со сроком в эти дни"
+msgstr "Tasks due on these days"
+
+msgid "Встречи с отсутствующим — перенести"
+msgstr "Meetings with the absent person — reschedule"
+
+msgid "Замещения"
+msgstr "Substitutions"
+
+msgid "отозвано"
+msgstr "revoked"
+
+msgid "сводка отправлена"
+msgstr "summary sent"
+
+msgid "Заместителя нет."
+msgstr "No substitute."
+
+msgid "В матрице нет доступного заместителя — назначьте вручную."
+msgstr "No available substitute in the matrix — assign one manually."
+
+msgid "Заместитель"
+msgstr "Substitute"
+
+msgid "Роль"
+msgstr "Role"
+
+msgid "Назначить заместителя (решение HR)"
+msgstr "Assign a substitute (HR decision)"
+
+msgid "Сотрудник вернулся: отозвать замещения и отправить сводку"
+msgstr "Employee is back: revoke substitutions and send the summary"
+
+msgid "Матрица замещения"
+msgstr "Substitution matrix"
+
+msgid ""
+"Указываются только даты, доступность и категория. Не вносите диагнозы и "
+"сведения о здоровье. Заместитель назначается автоматически только по "
+"утверждённой матрице; иначе решение за HR."
+msgstr ""
+"Only dates, availability and category are recorded. Do not enter diagnoses "
+"or health details. A substitute is assigned automatically only by the "
+"approved matrix; otherwise HR decides."
+
+msgid "С"
+msgstr "From"
+
+msgid "По"
+msgstr "To"
+
+msgid "Категория"
+msgstr "Category"
+
+msgid "Доступность"
+msgstr "Availability"
+
+msgid "Примечание (без медицинских сведений)"
+msgstr "Note (no medical information)"
+
+msgid "Зарегистрировать"
+msgstr "Register"
+
+msgid "нужно решение HR"
+msgstr "HR decision needed"
+
+msgid "заместителей нет"
+msgstr "no substitutes"
+
+msgid "Отсутствий не зарегистрировано."
+msgstr "No absences registered."
+
+msgid "к отсутствиям"
+msgstr "back to absences"
+
+msgid ""
+"Только по этим правилам заместитель назначается автоматически. Полномочия "
+"ограничены выбранными действиями и действуют лишь в дни отсутствия."
+msgstr ""
+"A substitute is assigned automatically only by these rules. Permissions are "
+"limited to the selected actions and apply only on the days of absence."
+
+msgid "Кого замещают"
+msgstr "Who is substituted"
+
+msgid "Кто замещает"
+msgstr "Who substitutes"
+
+msgid "Утверждено"
+msgstr "Approved"
+
+msgid "выключено"
+msgstr "disabled"
+
+msgid "Правил нет: при отсутствии решение всегда принимает HR."
+msgstr "No rules: in case of absence, HR always decides."
+
+msgid "Добавить правило"
+msgstr "Add rule"
+
+msgid "Встреча"
+msgstr "Meeting"
+
+msgid "мин"
+msgstr "min"
+
+msgid "Занятость проверена по календарю."
+msgstr "Availability checked in the calendar."
+
+msgid ""
+"Занятость по календарю не проверялась (календарь не подключён): время "
+"подобрано по рабочему графику, отсутствиям и другим встречам."
+msgstr ""
+"Availability was not checked in a calendar (not connected): the time was "
+"chosen by the work schedule, absences and other meetings."
+
+msgid "Подтверждения факта"
+msgstr "Confirmations of the fact"
+
+msgid "состоялась"
+msgstr "took place"
+
+msgid "договорённости"
+msgstr "agreements"
+
+msgid "Пока никто не подтвердил."
+msgstr "No one has confirmed yet."
+
+msgid ""
+"Участники подтвердили по-разному — уточните с ними, состоялась ли встреча."
+msgstr ""
+"The participants confirmed differently — check with them whether the meeting"
+" took place."
+
+msgid "Встреча состоялась?"
+msgstr "Did the meeting take place?"
+
+msgid "Да"
+msgstr "Yes"
+
+msgid "Нет"
+msgstr "No"
+
+msgid "Договорённости (кратко)"
+msgstr "Agreements (briefly)"
+
+msgid "Отменить встречу"
+msgstr "Cancel the meeting"
+
+msgid "Карта знакомств появится, когда руководитель её утвердит."
+msgstr "The contact map will appear once your manager approves it."
+
+msgid ""
+"Короткие встречи — только с теми, с кем вы работаете напрямую. По остальным "
+"вопросам — карточки ниже: к кому обращаться и по какому поводу."
+msgstr ""
+"Short meetings only with people you work with directly. For other questions,"
+" see the cards below: who to ask and about what."
+
+msgid "По какому вопросу"
+msgstr "About what"
+
+msgid "черновой перевод"
+msgstr "draft translation"
+
+msgid "С чем помогают"
+msgstr "They help with"
+
+msgid "Подобрать время встречи"
+msgstr "Find a meeting time"
+
+msgid "Мои встречи"
+msgstr "My meetings"
+
+msgid ""
+"Встреча засчитывается, когда вы и коллега подтвердили, что она состоялась. "
+"Запись в календаре — ещё не встреча."
+msgstr ""
+"A meeting counts once you and your colleague confirm it took place. A "
+"calendar entry is not yet a meeting."
+
+msgid "Игра: к кому обратиться?"
+msgstr "Game: who to ask?"
+
+#, python-format
+msgid "Верно %(c)s из %(t)s."
+msgstr "%(c)s of %(t)s correct."
+
+msgid "Отлично, вы знаете, к кому идти!"
+msgstr "Great, you know who to go to!"
+
+msgid "Проверить"
+msgstr "Check"
+
+msgid ""
+"Обязательные личные встречи — только с владельцами непосредственных рабочих "
+"зависимостей (матрица рабочих связей). С остальными — карточки «к кому по "
+"какому вопросу». Первую неделю не заполняем знакомствами со всеми "
+"руководителями."
+msgstr ""
+"Mandatory in-person meetings only with owners of direct work dependencies "
+"(work relations matrix). With everyone else — “who to ask about what” cards."
+" We do not fill the first week with meeting every manager."
+
+msgid "Карта ещё не предложена."
+msgstr "No map proposed yet."
+
+msgid "Предложить карту по матрице рабочих связей"
+msgstr "Propose a map from the work relations matrix"
+
+msgid "К кому"
+msgstr "Who"
+
+msgid "Формат"
+msgstr "Format"
+
+msgid "добавлено руководителем"
+msgstr "added by the manager"
+
+msgid "убрать"
+msgstr "remove"
+
+msgid "запланировать встречу"
+msgstr "schedule a meeting"
+
+msgid "В матрице рабочих связей для этой должности нет записей."
+msgstr "The work relations matrix has no entries for this position."
+
+msgid "карточка"
+msgstr "card"
+
+msgid "встреча"
+msgstr "meeting"
+
+msgid "Утвердить карту"
+msgstr "Approve the map"
+
+msgid "Встречи"
+msgstr "Meetings"
+
+msgid "Карта знакомств утверждена — сотрудник её увидит."
+msgstr "Contact map approved — the employee will see it."
+
+msgid "Встреча запланирована."
+msgstr "Meeting scheduled."
+
+#, python-format
+msgid "Календарь: %s"
+msgstr "Calendar: %s"
+
+msgid "Отсутствие зарегистрировано."
+msgstr "Absence registered."
+
+msgid "Укажите даты."
+msgstr "Enter the dates."
+
+msgid "Возвращение отмечено, замещения отозваны, сводка отправлена."
+msgstr "Return recorded, substitutions revoked, summary sent."
+
+msgid "Заместитель назначен решением HR."
+msgstr "Substitute assigned by HR decision."
+
+msgid "Правило выключено."
+msgstr "Rule disabled."
+
+msgid "Проверьте: разные сотрудники, роль и хотя бы одно полномочие."
+msgstr "Check: different employees, a role and at least one permission."
+
+msgid "Правило добавлено в утверждённую матрицу."
+msgstr "Rule added to the approved matrix."
+
+#, python-format
+msgid "Согласование плана адаптации: %(job)s, версия %(v)s"
+msgstr "Onboarding plan approval: %(job)s, version %(v)s"
+
+msgid "Здравствуйте!"
+msgstr "Hello!"
+
+#, python-format
+msgid ""
+"Подготовлен план адаптации нового сотрудника (%(job)s). Пожалуйста, "
+"проверьте и утвердите его или верните на доработку."
+msgstr ""
+"An onboarding plan for a new employee (%(job)s) is ready. Please review and "
+"approve it or return it for revision."
+
+#, python-format
+msgid "Версия на согласовании: %(v)s (%(origin)s)."
+msgstr "Version for approval: %(v)s (%(origin)s)."
+
+#, python-format
+msgid "Срок согласования: %(d)s."
+msgstr "Approval deadline: %(d)s."
+
+#, python-format
+msgid "Открыть план (нужен вход в AI Onboarding): %(url)s"
+msgstr "Open the plan (sign-in to AI Onboarding required): %(url)s"
+
+msgid "Без вашего явного решения план не утверждается и не запускается."
+msgstr ""
+"Without your explicit decision the plan is neither approved nor started."
+
+#, python-format
+msgid "Эскалация: план адаптации не согласован (версия %(v)s)"
+msgstr "Escalation: onboarding plan not approved (version %(v)s)"
+
+msgid ""
+"Руководитель не принял решение по плану в срок. План не утверждён "
+"автоматически — нужно связаться с руководителем."
+msgstr ""
+"The manager has not decided on the plan in time. The plan is not approved "
+"automatically; please contact the manager."
+
+#, python-format
+msgid "Напоминание: согласуйте план адаптации (версия %(v)s)"
+msgstr "Reminder: please approve the onboarding plan (version %(v)s)"
+
+#, python-format
+msgid ""
+"Срок согласования прошёл (%(d)s). Пожалуйста, утвердите план или верните на "
+"доработку."
+msgstr ""
+"The approval deadline has passed (%(d)s). Please approve the plan or return "
+"it for revision."
+
+#, python-format
+msgid "План адаптации утверждён: %(job)s, версия %(v)s"
+msgstr "Onboarding plan approved: %(job)s, version %(v)s"
+
+#, python-format
+msgid ""
+"Руководитель утвердил версию %(v)s. План запустится после подтверждённого "
+"выхода сотрудника."
+msgstr ""
+"The manager approved version %(v)s. The plan will start once the employee's "
+"first day is confirmed."
+
+#, python-format
+msgid "План адаптации возвращён на доработку: версия %(v)s"
+msgstr "Onboarding plan returned for revision: version %(v)s"
+
+#, python-format
+msgid "Руководитель вернул версию %(v)s на доработку."
+msgstr "The manager returned version %(v)s for revision."
+
+#, python-format
+msgid "Комментарий: %(c)s"
+msgstr "Comment: %(c)s"
+
+msgid "Срок адаптации должен быть числом."
+msgstr "The onboarding period must be a number."
+
+#, python-format
+msgid "Обязательное мероприятие «%s» нельзя удалить."
+msgstr "The mandatory activity “%s” cannot be removed."
+
+msgid "Срок адаптации, дней"
+msgstr "Onboarding period, days"
+
+msgid "Нормы демонстрационные (не утверждённые нормативы компании)"
+msgstr "Demo norms (not approved company standards)"
+
+msgid "на согласовании"
+msgstr "in review"
+
+msgid "срок адаптации, дней"
+msgstr "onboarding period, days"
+
+msgid "необходимые знания"
+msgstr "required knowledge"
+
+msgid "компетенции"
+msgstr "competencies"
+
+msgid "разрешённые рабочие задачи"
+msgstr "permitted work tasks"
+
+msgid "показатель количества"
+msgstr "quantity metric"
+
+msgid "показатель качества"
+msgstr "quality metric"
+
+msgid "показатель самостоятельности"
+msgstr "autonomy metric"
+
+msgid "как подтверждается результат"
+msgstr "how the result is confirmed"
+
+msgid "условия и ресурсы"
+msgstr "conditions and resources"
+
+msgid "критерии 30 дней"
+msgstr "30-day criteria"
+
+msgid "критерии 60 дней"
+msgstr "60-day criteria"
+
+msgid "критерии 90 дней"
+msgstr "90-day criteria"
+
+msgid "устойчивость результата"
+msgstr "sustainability of the result"
+
+msgid "обязательные допуски и инструктажи"
+msgstr "mandatory clearances and briefings"
+
+msgid "нормы демонстрационные (не утверждённые нормативы компании)"
+msgstr "demo norms (not approved company standards)"
+
+msgid "на согласовании у руководителя"
+msgstr "awaiting manager approval"
+
+msgid "возвращён на доработку"
+msgstr "returned for revision"
+
+msgid "утверждён, ждёт выхода"
+msgstr "approved, awaiting start"
+
+msgid "завершён"
+msgstr "completed"
+
+msgid "не запрашивалась"
+msgstr "not requested"
+
+msgid "в очереди"
+msgstr "queued"
+
+msgid "готово"
+msgstr "done"
+
+msgid "из утверждённого шаблона"
+msgstr "from an approved template"
+
+msgid "проект ИИ по должностной инструкции"
+msgstr "AI draft from the job description"
+
+msgid "редактирование в приложении"
+msgstr "edited in the app"
+
+msgid "импорт XLSX"
+msgstr "XLSX import"
+
+msgid "комментарий к версии"
+msgstr "version comment"
+
+msgid "отправлен на согласование"
+msgstr "submitted for approval"
+
+msgid "проверка правилами"
+msgstr "rules check"
+
+msgid "запрошена доработка"
+msgstr "revision requested"
+
+msgid "активирован"
+msgstr "activated"
+
+msgid "напоминание о согласовании"
+msgstr "approval reminder"
+
+msgid "эскалация HR"
+msgstr "escalated to HR"
+
+msgid "в работе"
+msgstr "in progress"
+
+msgid "ждёт подтверждения"
+msgstr "awaiting confirmation"
+
+msgid "выполнена"
+msgstr "done"
+
+msgid "рабочая задача"
+msgstr "work task"
+
+msgid "знакомство"
+msgstr "networking"
+
+msgid "безопасность"
+msgstr "safety"
+
+msgid "не требуется"
+msgstr "not required"
+
+msgid "обычная"
+msgstr "normal"
+
+msgid "подтверждение проверяющего"
+msgstr "reviewer confirmation"
+
+msgid "документ/файл"
+msgstr "document/file"
+
+msgid "демонстрация работы"
+msgstr "work demonstration"
+
+msgid "тест"
+msgstr "test"
+
+msgid "наблюдение в работе"
+msgstr "on-the-job observation"
+
+msgid "День 1"
+msgstr "Day 1"
+
+msgid "Дни 2–5"
+msgstr "Days 2–5"
+
+msgid "Недели 2–4"
+msgstr "Weeks 2–4"
+
+msgid "Второй месяц"
+msgstr "Second month"
+
+msgid "Третий месяц и далее"
+msgstr "Third month and later"
+
+#, python-format
+msgid "Некорректный идентификатор задачи «%s»."
+msgstr "Invalid task ID “%s”."
+
+#, python-format
+msgid "Идентификатор задачи повторяется: %s."
+msgstr "Duplicate task ID: %s."
+
+msgid "У задачи нет названия."
+msgstr "The task has no title."
+
+#, python-format
+msgid "Поле «%(f)s» длиннее %(n)s символов."
+msgstr "Field “%(f)s” is longer than %(n)s characters."
+
+#, python-format
+msgid "Недопустимое значение поля «%(f)s»: %(v)s."
+msgstr "Invalid value of field “%(f)s”: %(v)s."
+
+#, python-format
+msgid "День выполнения должен быть от 1 до %s."
+msgstr "The due day must be between 1 and %s."
+
+msgid "Длительность — от 5 до 480 минут."
+msgstr "Duration must be 5 to 480 minutes."
+
+#, python-format
+msgid "Предусловие %s не найдено в плане."
+msgstr "Prerequisite %s is not in the plan."
+
+msgid "Задача не может зависеть от самой себя."
+msgstr "A task cannot depend on itself."
+
+#, python-format
+msgid "Предусловие %(p)s запланировано позже задачи."
+msgstr "Prerequisite %(p)s is scheduled after the task."
+
+msgid "В предусловиях есть цикл."
+msgstr "The prerequisites contain a cycle."
+
+msgid ""
+"В первый день нужно знакомство: компания, продукт, команда, правила (задача "
+"типа «обучение», «встреча» или «знакомство»)."
+msgstr ""
+"Day 1 needs an introduction: company, product, team, rules (a “learning”, "
+"“meeting” or “networking” task)."
+
+msgid "В первый день нужна первая посильная безопасная рабочая задача."
+msgstr "Day 1 needs a first manageable, safe work task."
+
+msgid ""
+"Со второго дня нужна активная рабочая практика (рабочая задача в днях 2–5)."
+msgstr "From day 2, active work practice is needed (a work task on days 2–5)."
+
+msgid ""
+"Для должности обязателен инструктаж по безопасности в первый день "
+"(обязательная задача типа «безопасность»)."
+msgstr ""
+"This position requires a safety briefing on day 1 (a mandatory “safety” "
+"task)."
+
+msgid ""
+"Рабочая задача без предусловия «инструктаж по безопасности»: допуск не может"
+" быть обойдён."
+msgstr ""
+"Work task without the “safety briefing” prerequisite: the clearance cannot "
+"be bypassed."
+
+#, python-format
+msgid "День %(d)s перегружен: %(m)s мин при ориентире %(l)s."
+msgstr "Day %(d)s is overloaded: %(m)s min against a guideline of %(l)s."
+
+msgid "Рабочий результат требует подтверждения, но проверяющий не указан."
+msgstr "The work result needs confirmation, but no reviewer is set."
+
+#, python-format
+msgid "Нет контрольной точки %s дней."
+msgstr "No %s-day checkpoint."
+
+#, python-format
+msgid "Удалено обязательное мероприятие «%s»."
+msgstr "Mandatory activity “%s” was removed."
+
+msgid "Обязательное мероприятие нельзя сделать необязательным."
+msgstr "A mandatory activity cannot be made optional."
+
+msgid "Обязательное мероприятие нельзя сократить по времени."
+msgstr "A mandatory activity cannot be shortened."
+
+#, python-format
+msgid "Ссылка на несуществующий источник: %s."
+msgstr "Reference to a non-existent source: %s."
+
+msgid "У задачи нет источника — проверьте её вручную."
+msgstr "The task has no source; check it manually."
+
+msgid "Срок адаптации — от 5 до 365 дней."
+msgstr "The onboarding period must be 5 to 365 days."
+
+msgid "В плане нет задач."
+msgstr "The plan has no tasks."
+
+msgid "Слишком много задач (больше 300)."
+msgstr "Too many tasks (more than 300)."
+
+msgid "модель"
+msgstr "model"
+
+#, python-format
+msgid ""
+"Запросов сегодня: %(n)s из %(l)s · расходы за месяц (оценка): $%(s)s из "
+"$%(b)s"
+msgstr ""
+"Requests today: %(n)s of %(l)s · spend this month (estimate): $%(s)s of "
+"$%(b)s"
+
+msgid ""
+"Без ИИ работают шаблоны и ручное редактирование. Проект по должностной "
+"инструкции даст явную ошибку — шаблон не выдаётся за результат ИИ. Как "
+"настроить ключ безопасно — docs/INTEGRATIONS.md, §3."
+msgstr ""
+"Without AI, templates and manual editing still work. A draft from a job "
+"description will show an explicit error; a template is never presented as an"
+" AI result. How to set the key safely: docs/INTEGRATIONS.md, §3."
+
+msgid "Последний вызов"
+msgstr "Last call"
+
+msgid "Отличий нет."
+msgstr "No differences."
+
+msgid "Срок адаптации"
+msgstr "Onboarding period"
+
+msgid "день"
+msgstr "day"
+
+msgid "обязательное"
+msgstr "mandatory"
+
+msgid "Задача и результат"
+msgstr "Task and result"
+
+msgid "Тип"
+msgstr "Type"
+
+msgid "Кто / проверяет"
+msgstr "Who / reviewer"
+
+msgid "Критерий и подтверждение"
+msgstr "Criterion and evidence"
+
+#, python-format
+msgid "точка %(c)s"
+msgstr "checkpoint %(c)s"
+
+msgid "после"
+msgstr "after"
+
+msgid "источники"
+msgstr "sources"
+
+msgid "Ошибка"
+msgstr "Error"
+
+msgid "Внимание"
+msgstr "Warning"
+
+msgid "В версии нет задач."
+msgstr "This version has no tasks."
+
+msgid "План адаптации"
+msgstr "Onboarding plan"
+
+#, python-format
+msgid "текущая версия %(n)s"
+msgstr "current version %(n)s"
+
+msgid "Срок согласования"
+msgstr "Approval deadline"
+
+msgid "Без явного решения руководителя план не утверждается."
+msgstr "Without the manager's explicit decision the plan is not approved."
+
+#, python-format
+msgid "Утверждена версия %(n)s."
+msgstr "Version %(n)s is approved."
+
+#, python-format
+msgid "Baseline — версия %(n)s (не меняется)."
+msgstr "Baseline: version %(n)s (does not change)."
+
+msgid "Проект ИИ"
+msgstr "AI draft"
+
+msgid "Обновите страницу через минуту."
+msgstr "Refresh the page in a minute."
+
+msgid "Проект ИИ не создан"
+msgstr "AI draft was not created"
+
+msgid "Откуда взять план"
+msgstr "Where the plan comes from"
+
+msgid "Утверждённый шаблон для должности"
+msgstr "Approved template for the position"
+
+msgid "Создать версию из шаблона"
+msgstr "Create a version from the template"
+
+msgid "Для этой должности нет утверждённого шаблона."
+msgstr "There is no approved template for this position."
+
+msgid "Должностная инструкция из базы знаний"
+msgstr "Job description from the knowledge base"
+
+msgid "или загрузить файл (PDF, DOCX, TXT)"
+msgstr "or upload a file (PDF, DOCX, TXT)"
+
+msgid "Проект ИИ по должностной инструкции"
+msgstr "AI draft from the job description"
+
+msgid ""
+"ИИ получает только должность, профиль успешности и тексты документов — без "
+"ФИО и контактов сотрудника. Результат — черновик с источниками, пробелами и "
+"вопросами руководителю."
+msgstr ""
+"The AI receives only the position, the success profile and document texts — "
+"no employee name or contacts. The result is a draft with sources, gaps and "
+"questions for the manager."
+
+msgid "Редактировать"
+msgstr "Edit"
+
+msgid "Проверено — вернуть на согласование"
+msgstr "Checked — send back for approval"
+
+msgid "Отправить руководителю на согласование"
+msgstr "Send to the manager for approval"
+
+msgid "Загрузить XLSX"
+msgstr "Upload XLSX"
+
+msgid "Проверка правилами"
+msgstr "Rules check"
+
+msgid ""
+"Автоматическая проверка: структура, день 1 (знакомство и первая безопасная "
+"задача), практика со второго дня, обязательная безопасность, сохранность "
+"обязательных мероприятий, перегрузка дней, источники."
+msgstr ""
+"Automatic check: structure, day 1 (introduction and a first safe task), "
+"practice from day 2, mandatory safety, preservation of mandatory activities,"
+" day overload, sources."
+
+msgid "Замечаний нет."
+msgstr "No issues."
+
+#, python-format
+msgid "Что изменилось: версия %(a)s → %(b)s"
+msgstr "What changed: version %(a)s → %(b)s"
+
+msgid "Ваше решение"
+msgstr "Your decision"
+
+msgid "Комментарий (обязателен при возврате или отклонении)"
+msgstr "Comment (required when returning or rejecting)"
+
+msgid "Начать доработку заново"
+msgstr "Start revising again"
+
+msgid "Пробелы и вопросы руководителю"
+msgstr "Gaps and questions for the manager"
+
+msgid "Чего не хватает в источниках"
+msgstr "What the sources are missing"
+
+msgid "Вопросы руководителю"
+msgstr "Questions for the manager"
+
+#, python-format
+msgid "Задачи версии %(n)s (%(d)s дней)"
+msgstr "Tasks of version %(n)s (%(d)s days)"
+
+msgid ""
+"У плана ещё нет версии: выберите утверждённый шаблон или запросите проект ИИ"
+" по должностной инструкции."
+msgstr ""
+"The plan has no version yet: choose an approved template or request an AI "
+"draft from the job description."
+
+msgid "Выполнение (активный план)"
+msgstr "Progress (active plan)"
+
+#, python-format
+msgid ""
+"Сегодня по календарю системы: %(d)s. Перенос срока не меняет baseline: "
+"просрочка относительно исходного срока сохраняется."
+msgstr ""
+"Today by the system calendar: %(d)s. Moving a deadline does not change the "
+"baseline: lateness against the original deadline is kept."
+
+msgid "Срок (baseline → текущий)"
+msgstr "Deadline (baseline → current)"
+
+#, python-format
+msgid "просрочка к baseline: %(n)s дн."
+msgstr "late vs baseline: %(n)s d."
+
+msgid "просрочено по текущему сроку"
+msgstr "overdue by the current deadline"
+
+msgid "перенести срок"
+msgstr "move deadline"
+
+msgid "Новый срок"
+msgstr "New deadline"
+
+msgid "Перенести"
+msgstr "Move"
+
+msgid "Комментарии"
+msgstr "Comments"
+
+msgid "Комментариев нет."
+msgstr "No comments."
+
+msgid "Новый комментарий"
+msgstr "New comment"
+
+msgid "К задаче (ID, необязательно)"
+msgstr "For task (ID, optional)"
+
+msgid "История версий и решений"
+msgstr "Version and decision history"
+
+msgid "Редактирование плана"
+msgstr "Editing the plan"
+
+msgid "к плану"
+msgstr "back to the plan"
+
+#, python-format
+msgid ""
+"Основа — версия %(n)s. Сохранение создаст новую версию; старая останется в "
+"истории."
+msgstr ""
+"Based on version %(n)s. Saving creates a new version; the old one stays in "
+"the history."
+
+msgid ""
+"Обязательные мероприятия нельзя удалить или сделать необязательными. Пустые "
+"строки внизу — для новых задач."
+msgstr ""
+"Mandatory activities cannot be removed or made optional. The empty rows at "
+"the bottom are for new tasks."
+
+msgid "Комментарий к версии"
+msgstr "Version comment"
+
+msgid "Новая задача"
+msgstr "New task"
+
+msgid "Минут"
+msgstr "Minutes"
+
+msgid "Результат"
+msgstr "Result"
+
+msgid "Исполнитель"
+msgstr "Assignee"
+
+msgid "Проверяющий"
+msgstr "Reviewer"
+
+msgid "Подтверждение"
+msgstr "Evidence"
+
+msgid "Предусловия (ID через запятую)"
+msgstr "Prerequisites (IDs, comma-separated)"
+
+msgid "Контрольная точка"
+msgstr "Checkpoint"
+
+msgid "удалить"
+msgstr "delete"
+
+msgid "Сохранить новую версию"
+msgstr "Save as a new version"
+
+msgid "Профили успешности"
+msgstr "Success profiles"
+
+msgid "Утверждённые шаблоны"
+msgstr "Approved templates"
+
+msgid "Версия"
+msgstr "Version"
+
+msgid "Планов пока нет."
+msgstr "No plans yet."
+
+msgid "Сотрудники без плана"
+msgstr "Employees without a plan"
+
+msgid "Создать план"
+msgstr "Create a plan"
+
+msgid "У всех текущих сотрудников план есть."
+msgstr "All current employees have a plan."
+
+msgid "Импорт плана из XLSX"
+msgstr "Import a plan from XLSX"
+
+msgid ""
+"Используйте файл, скачанный кнопкой «Скачать XLSX» (листы «Параметры» и "
+"«Задачи»). Сначала покажем предпросмотр и отличия; новая версия создаётся "
+"только после подтверждения и требует нового согласования."
+msgstr ""
+"Use a file downloaded with “Download XLSX” (sheets «Параметры» and "
+"«Задачи»). A preview with differences is shown first; a new version is "
+"created only after you confirm, and it needs a new approval."
+
+msgid "Файл XLSX"
+msgstr "XLSX file"
+
+msgid "Показать предпросмотр"
+msgstr "Show preview"
+
+#, python-format
+msgid "Предпросмотр: задач %(n)s, срок %(d)s дней"
+msgstr "Preview: %(n)s tasks, %(d)s days"
+
+msgid "Отличия от текущей версии"
+msgstr "Differences from the current version"
+
+msgid "Файл нельзя применить: исправьте ошибки и загрузите снова."
+msgstr "The file cannot be applied: fix the errors and upload it again."
+
+msgid "Создать новую версию из файла"
+msgstr "Create a new version from the file"
+
+#, python-format
+msgid "Версия %(v)s ждёт вашего решения до %(d)s"
+msgstr "Version %(v)s awaits your decision by %(d)s"
+
+msgid "Нет планов, ожидающих вашего решения."
+msgstr "No plans are waiting for your decision."
+
+msgid "Остальные планы команды"
+msgstr "Other team plans"
+
+msgid ""
+"Ваш план адаптации появится здесь после утверждения руководителем и выхода "
+"на работу. До этого пользуйтесь памяткой первого дня в базе знаний."
+msgstr ""
+"Your onboarding plan will appear here once your manager approves it and you "
+"start work. Until then, use the first-day guide in the knowledge base."
+
+#, python-format
+msgid ""
+"Сегодня по календарю системы: %(d)s. Задачи с подтверждением отмечает "
+"проверяющий."
+msgstr ""
+"Today by the system calendar: %(d)s. Tasks that need evidence are marked by "
+"the reviewer."
+
+msgid "критерий"
+msgstr "criterion"
+
+msgid "Комментарий проверяющего"
+msgstr "Reviewer comment"
+
+msgid "Блокер"
+msgstr "Blocker"
+
+msgid "Блокер снят"
+msgstr "Blocker removed"
+
+msgid "Отметить выполненной"
+msgstr "Mark as done"
+
+msgid "Отправить результат на подтверждение"
+msgstr "Send the result for confirmation"
+
+msgid "Ждёт подтверждения проверяющего."
+msgstr "Awaiting the reviewer's confirmation."
+
+msgid "Что-то мешает?"
+msgstr "Something in the way?"
+
+msgid "Опишите препятствие"
+msgstr "Describe the obstacle"
+
+msgid "Сообщить"
+msgstr "Report"
+
+msgid "Профиль успешности"
+msgstr "Success profile"
+
+#, python-format
+msgid "Действует версия %(n)s, утверждена %(d)s."
+msgstr "Version %(n)s is in force, approved on %(d)s."
+
+msgid "Утверждённой версии нет."
+msgstr "There is no approved version."
+
+#, python-format
+msgid "Черновик v%(n)s ждёт утверждения руководителем подразделения."
+msgstr "Draft v%(n)s awaits approval by the department head."
+
+#, python-format
+msgid "Утвердить черновик v%(n)s"
+msgstr "Approve draft v%(n)s"
+
+msgid ""
+"Изменения сохраняются в черновик; утверждённая версия не меняется, пока "
+"руководитель не утвердит новую."
+msgstr ""
+"Changes are saved to a draft; the approved version stays unchanged until the"
+" manager approves a new one."
+
+msgid "История версий"
+msgstr "Version history"
+
+msgid ""
+"Профиль успешности описывает, что значит «вышел на продуктивность» для "
+"должности. Нормы демонстрационные; рабочие нормы утверждает руководитель "
+"подразделения."
+msgstr ""
+"A success profile describes what “reached productivity” means for a "
+"position. The norms are demo values; working norms are approved by the "
+"department head."
+
+msgid "Шаблон плана"
+msgstr "Plan template"
+
+msgid "нужен допуск по безопасности"
+msgstr "safety clearance required"
+
+msgid "нет утверждённого"
+msgstr "none approved"
+
+#, python-format
+msgid "черновик v%(n)s ждёт утверждения"
+msgstr "draft v%(n)s awaits approval"
+
+msgid "нет — проект плана по должностной инструкции"
+msgstr "none: plan draft from the job description"
+
+msgid "к шаблонам"
+msgstr "back to templates"
+
+#, python-format
+msgid "Версия %(n)s, срок %(d)s дней"
+msgstr "Version %(n)s, %(d)s days"
+
+msgid "Шаблоны планов"
+msgstr "Plan templates"
+
+#, python-format
+msgid "утверждена версия %(n)s"
+msgstr "version %(n)s approved"
+
+msgid "нет утверждённой версии — выбрать нельзя"
+msgstr "no approved version, cannot be selected"
+
+msgid "Шаблонов нет."
+msgstr "No templates."
+
+msgid "Сравнить с версией"
+msgstr "Compare with version"
+
+msgid "Показать отличия"
+msgstr "Show differences"
+
+#, python-format
+msgid "Отличия: версия %(a)s → %(b)s"
+msgstr "Differences: version %(a)s → %(b)s"
+
+msgid "результат"
+msgstr "result"
+
+msgid "исполнитель"
+msgstr "assignee"
+
+msgid "проверяющий"
+msgstr "reviewer"
+
+msgid "критичность"
+msgstr "criticality"
+
+msgid "предусловия"
+msgstr "prerequisites"
+
+msgid "подтверждение"
+msgstr "evidence"
+
+msgid "длительность"
+msgstr "duration"
+
+msgid "ресурсы"
+msgstr "resources"
+
+msgid "обязательность"
+msgstr "mandatory flag"
+
+msgid "контрольная точка"
+msgstr "checkpoint"
+
+msgid "этап"
+msgstr "stage"
+
+msgid "Создана версия плана из утверждённого шаблона."
+msgstr "A plan version was created from the approved template."
+
+msgid ""
+"Запрос на проект ИИ поставлен в очередь. Обновите страницу через минуту."
+msgstr "The AI draft request is queued. Refresh the page in a minute."
+
+msgid "План отправлен руководителю на согласование."
+msgstr "The plan was sent to the manager for approval."
+
+msgid "Версия утверждена."
+msgstr "Version approved."
+
+msgid "План возвращён на доработку."
+msgstr "The plan was returned for revision."
+
+msgid "План отклонён."
+msgstr "The plan was rejected."
+
+msgid "Комментарий добавлен."
+msgstr "Comment added."
+
+msgid "Выберите должностную инструкцию или загрузите файл."
+msgstr "Choose a job description or upload a file."
+
+msgid "План нельзя редактировать в текущем статусе."
+msgstr "The plan cannot be edited in its current status."
+
+#, python-format
+msgid "Сохранена версия %(n)s. Результат проверки — на странице плана."
+msgstr "Version %(n)s saved. The check result is on the plan page."
+
+msgid "План нельзя изменить в текущем статусе."
+msgstr "The plan cannot be changed in its current status."
+
+msgid "Предпросмотр устарел — загрузите файл ещё раз."
+msgstr "The preview has expired; upload the file again."
+
+#, python-format
+msgid "Импорт XLSX: %s"
+msgstr "XLSX import: %s"
+
+#, python-format
+msgid "Импортирована версия %(n)s. Она требует нового согласования."
+msgstr "Version %(n)s imported. It needs a new approval."
+
+msgid "Выберите файл XLSX."
+msgstr "Choose an XLSX file."
+
+msgid "Срок перенесён. Исходный срок (baseline) сохранён."
+msgstr "Deadline moved. The original deadline (baseline) is kept."
+
+msgid "Укажите корректную дату."
+msgstr "Enter a valid date."
+
+msgid "Профиль успешности утверждён."
+msgstr "Success profile approved."
+
+msgid "Черновик профиля сохранён. Утверждает руководитель подразделения."
+msgstr "Profile draft saved. It is approved by the department head."
+
+msgid "Результат отправлен проверяющему."
+msgstr "Result sent to the reviewer."
+
+msgid "Блокер снят."
+msgstr "Blocker removed."
+
+msgid "Сообщение о блокере отправлено руководителю и наставнику."
+msgstr "Blocker reported to your manager and mentor."
+
+msgid "Файл больше 2 МБ."
+msgstr "The file is larger than 2 MB."
+
+msgid "Файл не читается как XLSX."
+msgstr "The file cannot be read as XLSX."
+
+msgid ""
+"Нет листов «Параметры» и «Задачи» — используйте выгрузку плана как шаблон."
+msgstr ""
+"Sheets «Параметры» and «Задачи» are missing; use a plan export as the "
+"template."
+
+#, python-format
+msgid "Неизвестный формат файла (ожидается %s)."
+msgstr "Unknown file format (expected %s)."
+
+msgid "Срок адаптации должен быть целым числом."
+msgstr "The onboarding period must be a whole number."
+
+msgid "Лист «Задачи» пуст."
+msgstr "Sheet «Задачи» is empty."
+
+#, python-format
+msgid "Нет колонок: %s."
+msgstr "Missing columns: %s."
+
+#, python-format
+msgid "Слишком много строк (больше %s)."
+msgstr "Too many rows (more than %s)."
+
+#, python-format
+msgid "Строка %(n)s: «Обязательно» — да или нет."
+msgstr "Row %(n)s: «Обязательно» must be да or нет."
+
+#, python-format
+msgid "Заявка к выходу сотрудника: %(title)s"
+msgstr "Request for a new employee start: %(title)s"
+
+#, python-format
+msgid "Новый сотрудник: %(name)s, %(job)s."
+msgstr "New employee: %(name)s, %(job)s."
+
+#, python-format
+msgid "Выход: %(when)s, %(where)s."
+msgstr "Start: %(when)s, %(where)s."
+
+#, python-format
+msgid "Что нужно: %(title)s."
+msgstr "What is needed: %(title)s."
+
+#, python-format
+msgid "Срок: %(due)s%(urgent)s."
+msgstr "Due: %(due)s%(urgent)s."
+
+msgid " (срочно)"
+msgstr " (urgent)"
+
+#, python-format
+msgid "Критичность: %(c)s."
+msgstr "Criticality: %(c)s."
+
+msgid "критично для первого дня"
+msgstr "critical for the first day"
+
+msgid ""
+"Пожалуйста, подтвердите выполнение HR. Отметку в системе ставит HR после "
+"вашего подтверждения."
+msgstr ""
+"Please confirm completion to HR. HR marks it in the system after your "
+"confirmation."
+
+#, python-format
+msgid "Добро пожаловать в команду! Ваш первый рабочий день — %(when)s"
+msgstr "Welcome to the team! Your first working day is %(when)s"
+
+#, python-format
+msgid "Здравствуйте, %(name)s!"
+msgstr "Hello, %(name)s!"
+
+#, python-format
+msgid "Ждём вас %(when)s."
+msgstr "We look forward to seeing you on %(when)s."
+
+#, python-format
+msgid "Адрес: %(address)s."
+msgstr "Address: %(address)s."
+
+#, python-format
+msgid "Карта: %(url)s"
+msgstr "Map: %(url)s"
+
+#, python-format
+msgid "Вас встретит: %(name)s%(position)s."
+msgstr "You will be met by: %(name)s%(position)s."
+
+#, python-format
+msgid "Пропуск: %(text)s"
+msgstr "Access pass: %(text)s"
+
+#, python-format
+msgid "Документы с собой: %(text)s"
+msgstr "Documents to bring: %(text)s"
+
+#, python-format
+msgid "Питание: %(text)s"
+msgstr "Meals: %(text)s"
+
+msgid "кухня — есть"
+msgstr "kitchen available"
+
+msgid "кухни нет"
+msgstr "no kitchen"
+
+msgid "микроволновка — есть"
+msgstr "microwave available"
+
+msgid "микроволновки нет"
+msgstr "no microwave"
+
+#, python-format
+msgid "Условия: %(text)s."
+msgstr "Facilities: %(text)s."
+
+#, python-format
+msgid "Парковка: %(text)s"
+msgstr "Parking: %(text)s"
+
+#, python-format
+msgid "руководитель — %(name)s"
+msgstr "manager — %(name)s"
+
+#, python-format
+msgid "наставник — %(name)s"
+msgstr "mentor — %(name)s"
+
+#, python-format
+msgid "Ваши контакты: %(list)s."
+msgstr "Your contacts: %(list)s."
+
+msgid ""
+"В первый день: знакомство с компанией и командой, рабочее место и первая "
+"посильная задача."
+msgstr ""
+"On your first day: getting to know the company and the team, your workplace "
+"and a first manageable task."
+
+msgid ""
+"Пароли и доступы вы получите лично в первый день — мы никогда не присылаем "
+"пароли по почте."
+msgstr ""
+"You will receive passwords and access in person on your first day — we never"
+" send passwords by email."
+
+msgid "Изменилась дата вашего первого рабочего дня"
+msgstr "Your first working day has changed"
+
+#, python-format
+msgid "Дата выхода изменена: было %(old)s, теперь %(new)s."
+msgstr "The start date has changed: was %(old)s, now %(new)s."
+
+msgid "Подробности первого дня пришлём накануне."
+msgstr "We will send first-day details the day before."
+
+#, python-format
+msgid "Перенос выхода сотрудника: %(title)s"
+msgstr "Employee start moved: %(title)s"
+
+#, python-format
+msgid "Дата выхода %(name)s изменена: %(old)s → %(new)s."
+msgstr "Start date of %(name)s changed: %(old)s → %(new)s."
+
+#, python-format
+msgid "Новый срок по заявке «%(title)s»: %(due)s."
+msgstr "New due date for the request “%(title)s”: %(due)s."
+
+#, python-format
+msgid "Отмена выхода сотрудника: %(title)s"
+msgstr "Employee start cancelled: %(title)s"
+
+#, python-format
+msgid "Выход сотрудника %(name)s отменён."
+msgstr "The start of %(name)s has been cancelled."
+
+#, python-format
+msgid "Требуется: %(title)s. Срок: %(due)s."
+msgstr "Required: %(title)s. Due: %(due)s."
+
+#, python-format
+msgid "Просрочена критичная заявка: %(title)s"
+msgstr "Critical request overdue: %(title)s"
+
+#, python-format
+msgid "Заявка «%(title)s» для %(name)s не подтверждена в срок (%(due)s)."
+msgstr ""
+"The request “%(title)s” for %(name)s was not confirmed on time (%(due)s)."
+
+#, python-format
+msgid "Выход: %(when)s. Сообщите HR статус или препятствие."
+msgstr "Start: %(when)s. Please tell HR the status or the blocker."
+
+#, python-format
+msgid "Пребординг %(name)s: не всё готово к выходу"
+msgstr "Preboarding of %(name)s: not everything is ready"
+
+#, python-format
+msgid "Выход: %(when)s."
+msgstr "Start: %(when)s."
+
+#, python-format
+msgid "Готовность: %(p)s%% (%(d)s из %(a)s)."
+msgstr "Readiness: %(p)s%% (%(d)s of %(a)s)."
+
+#, python-format
+msgid "Не готовы критичные пункты: %(list)s."
+msgstr "Critical items not ready: %(list)s."
+
+msgid ""
+"Дату выхода система не переносит — решение за HR. Подготовьте безопасный "
+"альтернативный план первого дня."
+msgstr ""
+"The system does not move the start date — HR decides. Prepare a safe "
+"alternative plan for the first day."
+
+#, python-format
+msgid ""
+"Приветственное письмо НЕ отправлено: в профиле локации не хватает данных "
+"(%(list)s). Заполните справочник «Локации»."
+msgstr ""
+"The welcome email was NOT sent: the location profile is missing data "
+"(%(list)s). Fill in the “Locations” reference."
+
+#, python-format
+msgid "Подтвердите фактический выход: %(name)s"
+msgstr "Confirm the actual start: %(name)s"
+
+#, python-format
+msgid ""
+"Плановый выход был %(when)s. Подтвердите в карточке пребординга, вышел ли "
+"сотрудник."
+msgstr ""
+"The planned start was %(when)s. Confirm in the preboarding record whether "
+"the employee started."
+
+msgid "Готовый план есть — выбрать утверждённый шаблон плана"
+msgstr "A ready plan exists — choose an approved plan template"
+
+msgid "Плана нет — загрузить должностную инструкцию"
+msgstr "No plan — upload the job description"
+
+msgid "Плана нет — выбрать должностную инструкцию из базы знаний"
+msgstr "No plan — select the job description from the knowledge base"
+
+msgid "Пока нет ни плана, ни инструкции (план будет «нужна информация»)"
+msgstr ""
+"Neither a plan nor a job description yet (the plan will be “information "
+"needed”)"
+
+msgid "Фамилия"
+msgstr "Last name"
+
+msgid "Имя"
+msgstr "First name"
+
+msgid "Отчество"
+msgstr "Middle name"
+
+msgid "Личная почта для приветственного письма"
+msgstr "Personal email for the welcome message"
+
+msgid ""
+"В демо-версии — только вымышленные адреса @example.com. Реальные письма "
+"уходят лишь на подтверждённый тестовый адрес."
+msgstr ""
+"In the demo, only fictitious @example.com addresses. Real emails go only to "
+"the confirmed test address."
+
+msgid "Язык общения"
+msgstr "Communication language"
+
+msgid "Дата выхода"
+msgstr "Start date"
+
+msgid "Время выхода"
+msgstr "Start time"
+
+msgid "Оффер принят"
+msgstr "Offer accepted"
+
+msgid "Дата принятия оффера"
+msgstr "Offer acceptance date"
+
+msgid "Дата выхода подтверждена"
+msgstr "Start date confirmed"
+
+msgid "…или новая должность (ввести вручную)"
+msgstr "…or a new position (type it in)"
+
+msgid "Будет создан черновик должности в справочнике — HR дополнит профиль."
+msgstr ""
+"A draft position will be created in the reference data — HR will complete "
+"the profile."
+
+msgid "Резервный наставник"
+msgstr "Backup mentor"
+
+msgid "График"
+msgstr "Schedule"
+
+msgid "Встречающий в первый день"
+msgstr "First-day greeter"
+
+msgid "Пакеты оборудования и доступов"
+msgstr "Equipment and access packages"
+
+msgid "Утверждённый шаблон плана"
+msgstr "Approved plan template"
+
+msgid "Файл должностной инструкции (PDF, DOCX, TXT)"
+msgstr "Job description file (PDF, DOCX, TXT)"
+
+msgid "Я проверил(а): это другой человек, не дубль"
+msgstr "I have checked: this is a different person, not a duplicate"
+
+msgid "Выберите должность или введите новую."
+msgstr "Select a position or enter a new one."
+
+msgid "Либо выбор из списка, либо новая должность — не оба сразу."
+msgstr "Either a selection from the list or a new position — not both."
+
+msgid "Дата выхода не может быть в прошлом."
+msgstr "The start date cannot be in the past."
+
+msgid "Резервный наставник должен отличаться от основного."
+msgstr "The backup mentor must differ from the main mentor."
+
+msgid ""
+"Похоже на дубль уже созданного выхода (тот же email или ФИО и дата). "
+"Проверьте список ниже и подтвердите, что это другой человек."
+msgstr ""
+"This looks like a duplicate of an existing start (same email or name and "
+"date). Check the list below and confirm that this is a different person."
+
+msgid "Выберите утверждённый шаблон плана."
+msgstr "Select an approved plan template."
+
+msgid ""
+"У этого шаблона нет утверждённой версии — отметить «готовый план» нельзя. "
+"Выберите другой вариант."
+msgstr ""
+"This template has no approved version — you cannot mark a “ready plan”. "
+"Choose another option."
+
+msgid "Шаблон относится к другой должности."
+msgstr "The template belongs to a different position."
+
+msgid "Выберите должностную инструкцию."
+msgstr "Select a job description."
+
+msgid "Загрузите файл должностной инструкции."
+msgstr "Upload the job description file."
+
+msgid "Новая дата выхода"
+msgstr "New start date"
+
+msgid "Время"
+msgstr "Time"
+
+msgid "Причина отказа"
+msgstr "Reason for withdrawal"
+
+msgid "Подтверждаю: остановить подготовку и создать заявки на отмену/возврат"
+msgstr "I confirm: stop preparation and create cancellation/return requests"
+
+msgid "Фактическая дата выхода"
+msgstr "Actual start date"
+
+msgid "ожидает подтверждения оффера и даты"
+msgstr "waiting for offer and date confirmation"
+
+msgid "сотрудник вышел"
+msgstr "employee started"
+
+msgid "отменён (отказ от выхода)"
+msgstr "cancelled (offer withdrawn)"
+
+msgid "утверждённый план из базы знаний"
+msgstr "approved plan from the knowledge base"
+
+msgid "загружена должностная инструкция"
+msgstr "job description uploaded"
+
+msgid "выбрана существующая должностная инструкция"
+msgstr "existing job description selected"
+
+msgid "нет данных для плана"
+msgstr "no data for the plan"
+
+msgid "шаблон плана есть"
+msgstr "plan template available"
+
+msgid "есть источник для проекта плана (этап 04)"
+msgstr "source for a draft plan available (stage 04)"
+
+msgid "нужна информация"
+msgstr "information needed"
+
+msgid "личная почта для приветственного письма"
+msgstr "personal email for the welcome message"
+
+msgid "язык общения"
+msgstr "communication language"
+
+msgid "дата и время выхода"
+msgstr "start date and time"
+
+msgid "оффер принят"
+msgstr "offer accepted"
+
+msgid "дата принятия оффера"
+msgstr "offer acceptance date"
+
+msgid "дата выхода подтверждена"
+msgstr "start date confirmed"
+
+msgid "график"
+msgstr "schedule"
+
+msgid "IT: учётная запись, почта, доступы"
+msgstr "IT: account, email, access"
+
+msgid "оборудование"
+msgstr "equipment"
+
+msgid "рабочее место (АХО)"
+msgstr "workplace (facilities)"
+
+msgid "СИЗ и инструктаж по безопасности"
+msgstr "PPE and safety briefing"
+
+msgid "наставник предупреждён"
+msgstr "mentor informed"
+
+msgid "программа первого дня"
+msgstr "first-day programme"
+
+msgid "план адаптации"
+msgstr "onboarding plan"
+
+msgid "отмена / возврат ресурсов"
+msgstr "cancellation / return of resources"
+
+msgid "создана"
+msgstr "created"
+
+msgid "направлена службе"
+msgstr "sent to the service"
+
+msgid "подтверждено службой"
+msgstr "confirmed by the service"
+
+msgid "заблокирована"
+msgstr "blocked"
+
+msgid "черновик должности"
+msgstr "draft position"
+
+#, python-format
+msgid "Включено демо-время: %(t)s. Сроки и задания считаются по нему."
+msgstr "Demo time is on: %(t)s. Deadlines and jobs use it."
+
+msgid "Отказ от выхода"
+msgstr "Offer withdrawal"
+
+#, python-format
+msgid "готовность (%(d)s из %(a)s)"
+msgstr "readiness (%(d)s of %(a)s)"
+
+msgid "критичные пункты готовы"
+msgstr "critical items ready"
+
+msgid "критичных пунктов не готово"
+msgstr "critical items not ready"
+
+msgid "дата подтверждена"
+msgstr "date confirmed"
+
+msgid ""
+"Процент не главное: пока критичные пункты не подтверждены, сотрудник не "
+"готов к выходу. Дату система не переносит — решение за HR."
+msgstr ""
+"The percentage is not what matters: until critical items are confirmed, the "
+"employee is not ready to start. The system does not move the date — HR "
+"decides."
+
+msgid "Заявки службам"
+msgstr "Service requests"
+
+msgid ""
+"Система не выдаёт доступы и оборудование сама: «подтверждено службой» ставит"
+" HR, когда служба подтвердила выполнение."
+msgstr ""
+"The system does not grant access or equipment itself: HR sets “confirmed by "
+"the service” once the service confirms completion."
+
+msgid "Заявка"
+msgstr "Request"
+
+msgid "критично"
+msgstr "critical"
+
+msgid "срочно"
+msgstr "urgent"
+
+msgid "было"
+msgstr "was"
+
+msgid "Заявок пока нет: они появятся, когда оффер принят и дата подтверждена."
+msgstr ""
+"No requests yet: they will appear once the offer is accepted and the date is"
+" confirmed."
+
+msgid "Письма"
+msgstr "Emails"
+
+msgid "фактически"
+msgstr "actually"
+
+msgid "Писем пока нет."
+msgstr "No emails yet."
+
+msgid "демо"
+msgstr "demo"
+
+msgid "Оффер и дата"
+msgstr "Offer and date"
+
+msgid "Перенести выход"
+msgstr "Move start date"
+
+msgid "Сотрудник вышел"
+msgstr "Employee started"
+
+msgid "Подтвердить фактический выход"
+msgstr "Confirm actual start"
+
+msgid "Остановить подготовку"
+msgstr "Stop preparation"
+
+msgid "Данные"
+msgstr "Details"
+
+msgid "резерв"
+msgstr "backup"
+
+msgid "Встречающий"
+msgstr "Greeter"
+
+msgid "Личная почта"
+msgstr "Personal email"
+
+msgid "План"
+msgstr "Plan"
+
+msgid "Запланированные проверки"
+msgstr "Scheduled checks"
+
+msgid "Новый выход"
+msgstr "New start"
+
+msgid "Новый выход сотрудника"
+msgstr "New employee start"
+
+msgid ""
+"Подготовка (заявки службам, письма, проверки) начнётся, только когда "
+"отмечены оба пункта: «оффер принят» и «дата выхода подтверждена»."
+msgstr ""
+"Preparation (service requests, emails, checks) starts only when both are "
+"ticked: “offer accepted” and “start date confirmed”."
+
+msgid "Возможные дубли:"
+msgstr "Possible duplicates:"
+
+msgid "Оффер и дата выхода"
+msgstr "Offer and start date"
+
+msgid "Должность и окружение"
+msgstr "Position and environment"
+
+msgid ""
+"При выборе должности и локации руководитель, наставники, встречающий и "
+"пакеты подставятся из справочников — их можно изменить."
+msgstr ""
+"When you select a position and location, the manager, mentors, greeter and "
+"packages are filled in from the reference data — you can change them."
+
+msgid "Создать"
+msgstr "Create"
+
+msgid "Пребординг: подготовка к выходу"
+msgstr "Preboarding: preparing for the start"
+
+msgid "Показать все, включая закрытые"
+msgstr "Show all, including closed"
+
+msgid "Только текущие"
+msgstr "Current only"
+
+msgid "Готовность"
+msgstr "Readiness"
+
+msgid "Критичные пункты"
+msgstr "Critical items"
+
+msgid "оффер не принят"
+msgstr "offer not accepted"
+
+msgid "дата не подтверждена"
+msgstr "date not confirmed"
+
+msgid "готовы"
+msgstr "ready"
+
+#, python-format
+msgid "не готово: %(n)s"
+msgstr "not ready: %(n)s"
+
+msgid "Нет текущих выходов. Нажмите «Новый выход», чтобы оформить сотрудника."
+msgstr "No current starts. Click “New start” to register an employee."
+
+msgid ""
+"Случай создан. Оффер принят и дата подтверждена — заявки службам будут "
+"созданы автоматически в течение минуты."
+msgstr ""
+"Record created. The offer is accepted and the date confirmed — service "
+"requests will be created automatically within a minute."
+
+msgid ""
+"Случай создан. Подготовка начнётся, когда будут отмечены оба пункта: «оффер "
+"принят» и «дата подтверждена»."
+msgstr ""
+"Record created. Preparation will start once both are ticked: “offer "
+"accepted” and “date confirmed”."
+
+msgid "Статусы оффера и даты сохранены."
+msgstr "Offer and date statuses saved."
+
+msgid "Дата выхода изменена. Сроки заявок и проверки будут пересчитаны."
+msgstr ""
+"Start date changed. Request deadlines and checks will be recalculated."
+
+msgid "Укажите причину и подтвердите отказ."
+msgstr "Enter a reason and confirm the withdrawal."
+
+msgid "Подготовка остановлена. Будущие письма и задания отменены."
+msgstr "Preparation stopped. Future emails and jobs were cancelled."
+
+msgid "Фактический выход подтверждён."
+msgstr "Actual start confirmed."
+
+msgid "Дата увольнения (подтверждённая)"
+msgstr "Termination date (confirmed)"
+
+msgid "Официальная причина (из кадрового учёта)"
+msgstr "Official reason (from HR records)"
+
+msgid "Характер увольнения"
+msgstr "Type of termination"
+
+msgid "Служебное примечание (без подробностей о здоровье и личной жизни)"
+msgstr "Internal note (no health or private-life details)"
+
+msgid ""
+"Подтверждаю: решение принято уполномоченным лицом, вход сотрудника будет "
+"закрыт, будущие задания и письма — отменены"
+msgstr ""
+"I confirm: the decision was made by an authorised person; the employee's "
+"sign-in will be closed and future jobs and emails cancelled"
+
+msgid "Дата завершения адаптации"
+msgstr "Onboarding completion date"
+
+msgid "Комментарий (критерии продуктивности достигнуты)"
+msgstr "Comment (productivity criteria met)"
+
+msgid ""
+"Подтверждаю завершение: оставшиеся задачи плана будут закрыты, сотруднику "
+"откроется итоговая анкета"
+msgstr ""
+"I confirm completion: remaining plan tasks will be closed and the final "
+"survey will open for the employee"
+
+msgid "пульс-опрос"
+msgstr "pulse survey"
+
+msgid "итоговая анкета"
+msgstr "final survey"
+
+msgid "анкета при уходе"
+msgstr "exit survey"
+
+msgid "ожидает ответа"
+msgstr "awaiting answer"
+
+msgid "ответ получен"
+msgstr "answered"
+
+msgid "отказ отвечать"
+msgstr "declined to answer"
+
+msgid "по собственному желанию"
+msgstr "at own request"
+
+msgid "по соглашению сторон"
+msgstr "by mutual agreement"
+
+msgid "не прошёл испытательный срок"
+msgstr "did not pass probation"
+
+msgid "окончание срочного договора"
+msgstr "end of fixed-term contract"
+
+msgid "иное"
+msgstr "other"
+
+msgid "не указано"
+msgstr "not specified"
+
+msgid "служебное примечание"
+msgstr "internal note"
+
+msgid "Недопустимый вариант ответа."
+msgstr "Invalid answer option."
+
+msgid "Оценка — от 1 до 5."
+msgstr "The rating must be from 1 to 5."
+
+msgid "Недопустимый ответ."
+msgstr "Invalid answer."
+
+msgid "Неизвестный тип вопроса."
+msgstr "Unknown question type."
+
+msgid "Ответ уже отправлен — повторная отправка не принимается."
+msgstr "The answer has already been submitted — it cannot be submitted again."
+
+msgid "Анкета закрыта."
+msgstr "The survey is closed."
+
+msgid "Анкета уже закрыта."
+msgstr "The survey is already closed."
+
+msgid "Увольнение уже оформлено — повтор ничего не меняет."
+msgstr "The termination is already recorded — repeating changes nothing."
+
+msgid ""
+"Оформить уход здесь можно только в период адаптации (до выхода — «отказ от "
+"выхода»)."
+msgstr ""
+"A departure can be recorded here only during onboarding (before the start "
+"date use “withdrawal”)."
+
+msgid ""
+"Дата увольнения не может быть в будущем: фиксируется подтверждённое событие."
+msgstr ""
+"The termination date cannot be in the future: only a confirmed event is "
+"recorded."
+
+msgid "Дата увольнения раньше даты выхода."
+msgstr "The termination date is before the start date."
+
+msgid "Укажите официальную причину и характер увольнения."
+msgstr "Specify the official reason and type of termination."
+
+msgid "Адаптация уже завершена."
+msgstr "Onboarding has already been completed."
+
+msgid "Завершить можно только идущую адаптацию."
+msgstr "Only an ongoing onboarding can be completed."
+
+msgid "Недопустимая дата завершения."
+msgstr "Invalid completion date."
+
+#, python-format
+msgid ""
+"Ответов: %(n)s. Итоги скрыты, пока ответивших меньше %(m)s, — чтобы нельзя "
+"было узнать ответы отдельного человека."
+msgstr ""
+"Responses: %(n)s. Results are hidden while fewer than %(m)s people have "
+"answered, so no individual's answers can be identified."
+
+msgid "Ответов пока нет."
+msgstr "No responses yet."
+
+#, python-format
+msgid ""
+"Ответов: %(n)s. Пропуск, «неприменимо» и «предпочитаю не отвечать» в среднее"
+" не входят."
+msgstr ""
+"Responses: %(n)s. Skipped, “not applicable” and “prefer not to answer” are "
+"excluded from the average."
+
+msgid "Среднее (1–5)"
+msgstr "Average (1–5)"
+
+msgid "Ответили"
+msgstr "Answered"
+
+msgid "Неприменимо / не ответили / пропуск"
+msgstr "Not applicable / prefer not / skipped"
+
+msgid "пока нет"
+msgstr "not yet"
+
+msgid "Кто увидит ответы"
+msgstr "Who will see your answers"
+
+#, python-format
+msgid ""
+"Анкета не анонимная, но ваши ответы видит только уполномоченный сотрудник "
+"HR. Руководитель и наставник ваши ответы не видят — только обобщённые итоги "
+"по группе, если ответивших не меньше %(min_group)s. Любой вопрос можно "
+"пропустить: отсутствие ответа не считается недовольством."
+msgstr ""
+"The survey is not anonymous, but only an authorised HR person sees your "
+"answers. Your manager and mentor do not see them — only group summaries when"
+" at least %(min_group)s people have answered. You can skip any question: no "
+"answer is not treated as dissatisfaction."
+
+msgid "1 — совсем нет, 5 — полностью"
+msgstr "1 — not at all, 5 — completely"
+
+msgid "Пока нет"
+msgstr "Not yet"
+
+msgid "— не выбрано —"
+msgstr "— not selected —"
+
+msgid "Предпочитаю не отвечать"
+msgstr "Prefer not to answer"
+
+msgid "Неприменимо"
+msgstr "Not applicable"
+
+msgid "Пропущено"
+msgstr "Skipped"
+
+#, python-format
+msgid "день %(d)s"
+msgstr "day %(d)s"
+
+msgid "Казахский перевод анкеты — черновой, ещё не утверждён."
+msgstr "The Kazakh translation of the survey is a draft and not yet approved."
+
+msgid "Ответ отправлен"
+msgstr "Answer submitted"
+
+msgid "Изменить ответ нельзя."
+msgstr "The answer cannot be changed."
+
+msgid "Хочу обсудить что-то с HR лично (HR свяжется с вами)"
+msgstr "I would like to talk to HR in person (HR will contact you)"
+
+msgid "Не хочу отвечать"
+msgstr "I don't want to answer"
+
+msgid "Завершение адаптации"
+msgstr "Onboarding completion"
+
+#, python-format
+msgid "Сейчас день %(day)s адаптации."
+msgstr "Today is onboarding day %(day)s."
+
+msgid ""
+"Решение о достижении критериев продуктивности принимает руководитель (или "
+"HR). Досрочное завершение допустимо: итоговая анкета откроется сразу и не "
+"придёт повторно."
+msgstr ""
+"The manager (or HR) decides whether the productivity criteria are met. Early"
+" completion is allowed: the final survey opens immediately and will not be "
+"sent again."
+
+msgid "Отмена"
+msgstr "Cancel"
+
+msgid "Анкета при уходе"
+msgstr "Exit survey"
+
+#, python-format
+msgid ""
+"%(name)s, спасибо, что были с нами. Анкета добровольная: можно ответить на "
+"часть вопросов или закрыть её. На официальное оформление ответы не влияют."
+msgstr ""
+"%(name)s, thank you for being with us. The survey is voluntary: you can "
+"answer some of the questions or close it. Your answers do not affect "
+"official paperwork."
+
+#, python-format
+msgid ""
+"Ответы видит только уполномоченный сотрудник HR; руководитель их не видит. "
+"Ссылка одноразовая и действует до %(d)s. Напоминаний не будет."
+msgstr ""
+"Only an authorised HR person sees the answers; your manager does not. The "
+"link works once and is valid until %(d)s. There will be no reminders."
+
+msgid "Спасибо! Ответ сохранён. Ссылка больше не действует."
+msgstr "Thank you! Your answer is saved. The link no longer works."
+
+msgid "По этой ссылке ответ уже отправлен. Повторная отправка не принимается."
+msgstr ""
+"An answer has already been submitted via this link. It cannot be submitted "
+"again."
+
+msgid "Анкета закрыта по вашему решению. Напоминаний не будет."
+msgstr "The survey was closed at your request. There will be no reminders."
+
+msgid "Срок действия ссылки истёк."
+msgstr "The link has expired."
+
+msgid "Анкета отменена."
+msgstr "The survey was cancelled."
+
+msgid "Ссылка недействительна."
+msgstr "The link is not valid."
+
+#, python-format
+msgid ""
+"Пульс-опрос в дни адаптации %(days)s; в последний день вместо пульса — "
+"итоговая анкета. При досрочном завершении итоговая открывается сразу, "
+"повторно не приходит. Напоминаний нет."
+msgstr ""
+"Pulse survey on onboarding days %(days)s; on the last day the final survey "
+"replaces the pulse. On early completion the final survey opens immediately "
+"and is not sent again. No reminders."
+
+msgid ""
+"У вас нет права читать индивидуальные ответы. Видны только статусы и "
+"обобщённые итоги (с порогом малой группы). Право выдаёт технический "
+"администратор."
+msgstr ""
+"You are not permitted to read individual answers. Only statuses and group "
+"summaries (with a small-group threshold) are shown. The technical "
+"administrator grants this permission."
+
+msgid "Пульс-опросы"
+msgstr "Pulse surveys"
+
+msgid "Итоговые анкеты"
+msgstr "Final surveys"
+
+msgid ""
+"Официальная причина (кадровый учёт) и ответ сотрудника хранятся и "
+"показываются раздельно."
+msgstr ""
+"The official reason (HR records) and the employee's answer are stored and "
+"shown separately."
+
+msgid "Причины по словам сотрудников"
+msgstr "Reasons as reported by employees"
+
+msgid "Нет ответов."
+msgstr "No answers."
+
+msgid "Приглашения"
+msgstr "Invitations"
+
+msgid "Анкета"
+msgstr "Survey"
+
+msgid "просит связаться"
+msgstr "asks to be contacted"
+
+msgid "Ответы"
+msgstr "Answers"
+
+msgid ""
+"Приглашений пока нет: они появляются после подтверждённого выхода "
+"сотрудника."
+msgstr "No invitations yet: they appear after the employee's confirmed start."
+
+msgid "Ответы анкеты"
+msgstr "Survey answers"
+
+msgid ""
+"Конфиденциально: просмотр записан в журнал. Не пересылайте ответы "
+"руководителю."
+msgstr ""
+"Confidential: this view has been logged. Do not forward the answers to the "
+"manager."
+
+msgid "Отправлено"
+msgstr "Submitted"
+
+msgid "Официальные данные (кадровый учёт)"
+msgstr "Official data (HR records)"
+
+msgid "Ответ сотрудника (самоотчёт)"
+msgstr "Employee's answer (self-report)"
+
+msgid "К анкетам"
+msgstr "Back to surveys"
+
+msgid ""
+"Только обобщённые данные по вашим новым сотрудникам. Индивидуальные ответы и"
+" тексты руководителю не показываются."
+msgstr ""
+"Only aggregated data on your new employees. Individual answers and texts are"
+" not shown to managers."
+
+msgid ""
+"Короткие опросы помогают HR вовремя заметить, что мешает. Ответ "
+"добровольный."
+msgstr ""
+"Short surveys help HR notice early what gets in the way. Answering is "
+"voluntary."
+
+msgid "Доступна"
+msgstr "Available"
+
+msgid "Мои ответы"
+msgstr "My answers"
+
+msgid "Анкет пока нет. Первая придёт на 3-й день адаптации."
+msgstr "No surveys yet. The first one arrives on onboarding day 3."
+
+msgid "Уход оформлен"
+msgstr "Departure recorded"
+
+msgid "Одноразовая ссылка на анкету при уходе"
+msgstr "One-time link to the exit survey"
+
+msgid ""
+"Показывается один раз — если письмо не будет доставлено (почта выключена), "
+"передайте её сотруднику. Не открывайте её сами: ссылка одноразовая."
+msgstr ""
+"Shown only once — if the email is not delivered (mail is off), pass it to "
+"the employee. Do not open it yourself: the link works only once."
+
+msgid "действует до"
+msgstr "valid until"
+
+msgid "Увольнение уже оформлено."
+msgstr "The termination has already been recorded."
+
+msgid "Итоги"
+msgstr "Summary"
+
+msgid "Фиксируйте только подтверждённое кадровое решение. Система сразу:"
+msgstr "Record only a confirmed HR decision. The system will immediately:"
+
+msgid "закроет вход сотрудника и завершит его активные сессии;"
+msgstr "close the employee's sign-in and end their active sessions;"
+
+msgid ""
+"отменит будущие задания, письма, анкеты, встречи и задачи плана (история "
+"сохранится);"
+msgstr ""
+"cancel future jobs, emails, surveys, meetings and plan tasks (history is "
+"kept);"
+
+msgid "закроет открытые обращения с указанием причины;"
+msgstr "close open requests, stating the reason;"
+
+msgid ""
+"отправит на личную почту одноразовую ссылку на добровольную анкету при "
+"уходе."
+msgstr ""
+"send a one-time link to the voluntary exit survey to the personal email."
+
+msgid "Хорошо, анкета закрыта. Напоминаний не будет."
+msgstr "OK, the survey is closed. There will be no reminders."
+
+msgid "Спасибо! Ответ сохранён."
+msgstr "Thank you! Your answer is saved."
+
+msgid "Увольнение оформлено: вход закрыт, будущие задания и письма отменены."
+msgstr ""
+"Termination recorded: sign-in closed, future jobs and emails cancelled."
+
+msgid "Письмо со ссылкой на анкету не создано: нет адреса сотрудника."
+msgstr ""
+"No email with the survey link was created: the employee has no address."
+
+#, python-format
+msgid "Письмо со ссылкой на анкету: %(state)s."
+msgstr "Email with the survey link: %(state)s."
+
+msgid "Адаптация завершена. Сотруднику открыта итоговая анкета."
+msgstr "Onboarding completed. The final survey is now open for the employee."
+
+msgid "письменный кейс"
+msgstr "written case"
+
+msgid "диалоговая тренировка"
+msgstr "dialog training"
+
+msgid "голосовая тренировка"
+msgstr "voice training"
+
+msgid "диалог идёт"
+msgstr "dialog in progress"
+
+msgid "предварительная оценка"
+msgstr "preliminary assessment"
+
+msgid "оценка не выполнена"
+msgstr "assessment not performed"
+
+msgid "проверено человеком"
+msgstr "reviewed by a person"
+
+msgid "создана, микрофон не включён"
+msgstr "created, microphone not on"
+
+msgid "идёт разговор"
+msgstr "conversation in progress"
+
+msgid "завершена"
+msgstr "ended"
+
+msgid "ошибка, сессия закрыта"
+msgstr "error, session closed"
+
+msgid "остановлена пользователем"
+msgstr "stopped by the user"
+
+msgid "истекло время"
+msgstr "time ran out"
+
+msgid "ошибка сети/провайдера"
+msgstr "network/provider error"
+
+msgid "не начата"
+msgstr "not started"
+
+msgid "к кейсу"
+msgstr "back to the case"
+
+msgid "к проверке кейсов"
+msgstr "back to case review"
+
+#, python-format
+msgid "рубрика v%(n)s"
+msgstr "rubric v%(n)s"
+
+msgid "Клиент (ИИ)"
+msgstr "Customer (AI)"
+
+msgid "Ваша реплика"
+msgstr "Your line"
+
+msgid "Сказать"
+msgstr "Say"
+
+msgid "Завершить и получить оценку"
+msgstr "Finish and get the assessment"
+
+msgid "Диалог"
+msgstr "Dialog"
+
+msgid "Клиент"
+msgstr "Customer"
+
+msgid "Оценка не выполнена"
+msgstr "Assessment not performed"
+
+msgid ""
+"Недостаточно данных для итоговой оценки — это не 0. Дополните ответ в новой "
+"попытке или попросите эксперта оценить вручную."
+msgstr ""
+"Not enough data for a final assessment — this is not 0. Add to your answer "
+"in a new attempt or ask an expert to assess it manually."
+
+msgid "Предварительная оценка ИИ (до пересмотра)"
+msgstr "Preliminary AI assessment (before review)"
+
+msgid "Предварительная оценка ИИ"
+msgstr "Preliminary AI assessment"
+
+msgid "Итог эксперта"
+msgstr "Expert result"
+
+msgid "Апелляция сотрудника"
+msgstr "Employee appeal"
+
+msgid "Не согласен(на) с оценкой"
+msgstr "I disagree with the assessment"
+
+msgid "Что не так"
+msgstr "What is wrong"
+
+msgid "Отправить на пересмотр"
+msgstr "Send for review"
+
+msgid "Ручной пересмотр"
+msgstr "Manual review"
+
+msgid "Комментарий для сотрудника"
+msgstr "Comment for the employee"
+
+msgid "Сохранить итоговую оценку"
+msgstr "Save the final assessment"
+
+msgid ""
+"Оценка ведётся только по утверждённой версии рубрики. Эталонные примеры "
+"помогают ИИ калибровать предварительную оценку."
+msgstr ""
+"Assessment uses only the approved rubric version. Reference examples help "
+"the AI calibrate the preliminary assessment."
+
+#, python-format
+msgid "ориентир %(p)s%%"
+msgstr "target %(p)s%%"
+
+#, python-format
+msgid "Эталонных примеров: %(n)s"
+msgstr "Reference examples: %(n)s"
+
+#, python-format
+msgid "Утвердить v%(n)s"
+msgstr "Approve v%(n)s"
+
+msgid "Кейсы"
+msgstr "Cases"
+
+msgid ""
+"Учебные ситуации по вашей должности. ИИ даёт предварительную оценку по "
+"утверждённой рубрике с цитатами из вашего ответа; итог подтверждает "
+"наставник или руководитель. Это тренировка, а не кадровая оценка."
+msgstr ""
+"Practice situations for your position. The AI gives a preliminary assessment"
+" by the approved rubric with quotes from your answer; your mentor or manager"
+" confirms the result. This is training, not a performance rating."
+
+#, python-format
+msgid "Попыток: %(n)s"
+msgstr "Attempts: %(n)s"
+
+msgid "лучшая"
+msgstr "best"
+
+msgid "последняя"
+msgstr "latest"
+
+msgid "Для вашей должности кейсов пока нет."
+msgstr "No cases for your position yet."
+
+msgid ""
+"Предварительные оценки ИИ и апелляции. Итоговую оценку ставите вы; ИИ не "
+"принимает решений о сотруднике."
+msgstr ""
+"Preliminary AI assessments and appeals. You set the final assessment; the AI"
+" makes no decisions about the employee."
+
+msgid "предварительно"
+msgstr "preliminary"
+
+msgid "Нет кейсов, ожидающих проверки."
+msgstr "No cases awaiting review."
+
+msgid "к кейсам"
+msgstr "back to cases"
+
+msgid ""
+"Черновой перевод, не утверждён. Оценка выполняется по утверждённой рубрике."
+msgstr "Draft translation, not approved. Assessment uses the approved rubric."
+
+msgid "По каким критериям оценивается"
+msgstr "Assessment criteria"
+
+#, python-format
+msgid "Каждый критерий 0–4, итог в процентах; ориентир — %(p)s%%."
+msgstr "Each criterion is 0–4, the total in percent; target %(p)s%%."
+
+msgid "Ваш ответ"
+msgstr "Your answer"
+
+msgid "Отправить на оценку"
+msgstr "Send for assessment"
+
+msgid "Продолжить диалог"
+msgstr "Continue the dialog"
+
+msgid "Начать разговор с клиентом"
+msgstr "Start the conversation with the customer"
+
+#, python-format
+msgid "ИИ сыграет клиента по утверждённому сценарию. До %(n)s ваших реплик."
+msgstr ""
+"The AI will play the customer from the approved scenario. Up to %(n)s of "
+"your lines."
+
+msgid "Мои попытки"
+msgstr "My attempts"
+
+msgid "Попыток нет."
+msgstr "No attempts."
+
+msgid "Голос не подключён"
+msgstr "Voice is not connected"
+
+msgid ""
+"Это блокер настройки, а не ошибка тренировки. Можно пройти текстовый "
+"вариант."
+msgstr ""
+"This is a setup blocker, not a training error. You can take the text "
+"version."
+
+msgid "Перед началом"
+msgstr "Before you start"
+
+msgid ""
+"Ваш голос будет передаваться внешнему сервису OpenAI для распознавания речи "
+"и ответов виртуального собеседника во время разговора."
+msgstr ""
+"Your voice will be sent to the external service OpenAI for speech "
+"recognition and the virtual partner's replies during the conversation."
+
+msgid ""
+"Звук не записывается и не хранится в приложении. Хранится только текст "
+"реплик и оценка."
+msgstr ""
+"Audio is not recorded or stored by the app. Only the text of the lines and "
+"the assessment are kept."
+
+#, python-format
+msgid "Текст разговора удаляется через %(d)s дн."
+msgstr "The conversation text is deleted after %(d)s days."
+
+#, python-format
+msgid "Длительность — до %(m)s минут; остановить можно в любой момент."
+msgstr "Duration up to %(m)s minutes; you can stop at any time."
+
+msgid ""
+"Оцениваются аргументы и наблюдаемые действия по рубрике, а не голос, акцент,"
+" эмоции или личность. Оценка предварительная, её проверяет наставник."
+msgstr ""
+"Arguments and observable actions are assessed by the rubric — not your "
+"voice, accent, emotions or personality. The assessment is preliminary and "
+"checked by your mentor."
+
+msgid ""
+"Используйте только вымышленные данные — не называйте реальных клиентов и "
+"коллег."
+msgstr "Use only fictional data — do not name real customers or colleagues."
+
+msgid "Язык разговора"
+msgstr "Conversation language"
+
+msgid "Я согласен(на) на передачу голоса для этой тренировки"
+msgstr "I agree to my voice being transmitted for this training"
+
+msgid "Перейти к тренировке"
+msgstr "Go to the training"
+
+msgid "Текстовый вариант тренировки (без голоса)"
+msgstr "Text version of the training (no voice)"
+
+msgid "Мои голосовые тренировки"
+msgstr "My voice trainings"
+
+msgid "к тренировке"
+msgstr "back to the training"
+
+msgid "сек."
+msgstr "sec."
+
+msgid "Открыть оценку по рубрике"
+msgstr "Open the rubric assessment"
+
+msgid ""
+"Оценка готовится: сервер завершает получение реплик. Обновите страницу через"
+" минуту."
+msgstr ""
+"The assessment is being prepared: the server is finishing receiving the "
+"lines. Refresh the page in a minute."
+
+msgid "Расшифровка, полученная сервером"
+msgstr "Transcript received by the server"
+
+msgid "Автоматическое распознавание речи, возможны ошибки. Звук не хранится."
+msgstr ""
+"Automatic speech recognition; errors are possible. Audio is not stored."
+
+msgid "Собеседник"
+msgstr "Partner"
+
+msgid ""
+"Реплик нет (разговор не состоялся или текст уже удалён по сроку хранения)."
+msgstr ""
+"No lines (the conversation did not take place or the text was already "
+"deleted after the retention period)."
+
+msgid "Текстовый вариант тренировки"
+msgstr "Text version of the training"
+
+msgid "Эта сессия уже использована или закрыта. Начните новую тренировку."
+msgstr "This session has already been used or closed. Start a new training."
+
+msgid "Разрешите доступ к микрофону в окне браузера…"
+msgstr "Allow microphone access in the browser window…"
+
+msgid "Соединяемся…"
+msgstr "Connecting…"
+
+msgid "Соединение установлено — говорите"
+msgstr "Connected — go ahead and speak"
+
+msgid ""
+"Нет доступа к микрофону. Разрешите микрофон или выберите текстовый вариант."
+msgstr ""
+"No microphone access. Allow the microphone or choose the text version."
+
+msgid ""
+"Браузер не поддерживает голосовую связь (WebRTC). Выберите текстовый "
+"вариант."
+msgstr ""
+"The browser does not support voice calls (WebRTC). Choose the text version."
+
+msgid "Соединение прервалось. Сессия закрыта."
+msgstr "The connection dropped. The session is closed."
+
+msgid "Не удалось начать разговор. Сессия закрыта."
+msgstr "Could not start the conversation. The session is closed."
+
+msgid "Ошибка на стороне сервиса распознавания."
+msgstr "Error on the recognition service side."
+
+msgid "Время вышло — завершаем…"
+msgstr "Time is up — finishing…"
+
+msgid "Завершаем и готовим оценку…"
+msgstr "Finishing and preparing the assessment…"
+
+msgid "Не удалось завершить сессию на сервере; она закроется по таймеру."
+msgstr "Could not end the session on the server; it will close on the timer."
+
+msgid "микрофон включён"
+msgstr "microphone on"
+
+msgid "микрофон выключен"
+msgstr "microphone off"
+
+msgid "микрофон на паузе"
+msgstr "microphone paused"
+
+msgid "Выключить микрофон"
+msgstr "Mute microphone"
+
+msgid "Включить микрофон"
+msgstr "Unmute microphone"
+
+msgid "готово к началу"
+msgstr "ready to start"
+
+msgid "Микрофон"
+msgstr "Microphone"
+
+msgid "Осталось"
+msgstr "Time left"
+
+msgid "Включить микрофон и начать"
+msgstr "Turn on the microphone and start"
+
+msgid "Перебить собеседника"
+msgstr "Interrupt the partner"
+
+msgid "Завершить"
+msgstr "Finish"
+
+msgid "Субтитры"
+msgstr "Subtitles"
+
+msgid "Перейти к текстовому варианту тренировки"
+msgstr "Go to the text version of the training"
+
+msgid ""
+"Можно перебивать собеседника голосом — он остановится и выслушает. Звук не "
+"записывается приложением."
+msgstr ""
+"You can interrupt the partner by speaking — they will stop and listen. Audio"
+" is not recorded by the app."
+
+msgid "Апелляция отправлена наставнику или руководителю."
+msgstr "Appeal sent to your mentor or manager."
+
+msgid "Итоговая оценка сохранена."
+msgstr "Final assessment saved."
+
+msgid "Версия рубрики утверждена. Новые попытки оцениваются по ней."
+msgstr "Rubric version approved. New attempts are assessed by it."
+
+msgid ""
+"Без согласия голосовая тренировка не начинается. Можно пройти текстовый "
+"вариант."
+msgstr ""
+"Voice training does not start without consent. You can take the text "
+"version."
+
+msgid "Выберите язык тренировки."
+msgstr "Choose the training language."
+
+msgid "Этот сценарий вам не назначен."
+msgstr "This scenario is not assigned to you."
+
+msgid "У рубрики нет утверждённой версии."
+msgstr "The rubric has no approved version."
+
+msgid "Голос не подключён:"
+msgstr "Voice is not connected:"
+
+msgid ""
+"Исчерпан дневной лимит голосовых тренировок (VOICE_DAILY_SESSION_LIMIT)."
+msgstr ""
+"The daily voice training limit is used up (VOICE_DAILY_SESSION_LIMIT)."
+
+msgid "Исчерпан месячный бюджет голоса (VOICE_MONTHLY_BUDGET_USD)."
+msgstr "The monthly voice budget is used up (VOICE_MONTHLY_BUDGET_USD)."
+
+msgid "Сессия уже начата или закрыта. Начните новую тренировку."
+msgstr "The session has already started or is closed. Start a new training."
+
+msgid "Русский"
+msgstr "Русский"
+
+msgid "Қазақша"
+msgstr "Қазақша"
+
+msgid "English"
+msgstr "English"
+
+msgid "Доступ запрещён"
+msgstr "Access denied"
+
+msgid "Этот раздел недоступен для вашей роли."
+msgstr "This section is not available for your role."
+
+msgid "На мою главную страницу"
+msgstr "To my home page"
+
+msgid "Страница не найдена"
+msgstr "Page not found"
+
+msgid "Страницы нет или у вас нет к ней доступа."
+msgstr "The page does not exist or you do not have access to it."
+
+msgid "Поиск…"
+msgstr "Search…"
+
+msgid "Перейти к содержанию"
+msgstr "Skip to content"
+
+msgid "Верхняя панель"
+msgstr "Top bar"
+
+msgid "Открыть меню"
+msgstr "Open menu"
+
+msgid "Все данные вымышленные"
+msgstr "All data is fictitious"
+
+msgid "Выйти"
+msgstr "Sign out"
+
+msgid "Меню"
+msgstr "Menu"
+
+msgid "Закрыть меню"
+msgstr "Close menu"
+
+#, python-format
+msgid ""
+"Раздел в разработке (этап %(stage)s). Здесь пока нет данных — это не ошибка."
+msgstr ""
+"This section is under development (stage %(stage)s). There is no data here "
+"yet — this is not an error."
+
+msgid "Основное меню"
+msgstr "Main menu"
+
+#, python-format
+msgid "в разработке · этап %(stage)s"
+msgstr "in development · stage %(stage)s"
+
+msgid "Профиль"
+msgstr "Profile"
+
+msgid "Вход"
+msgstr "Sign in"
+
+msgid "Вход в AI Onboarding"
+msgstr "Sign in to AI Onboarding"
+
+msgid "Управление выходом новых сотрудников на продуктивность."
+msgstr "Guiding new employees to productivity."
+
+msgid "Логин"
+msgstr "Username"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Войти"
+msgstr "Sign in"
+
+msgid ""
+"Самостоятельной регистрации нет: учётные записи создаёт HR. Демонстрационная"
+" версия — все данные вымышленные."
+msgstr ""
+"There is no self-registration: accounts are created by HR. Demo version — "
+"all data is fictitious."
+
+msgid "Пароль изменён"
+msgstr "Password changed"
+
+msgid "Вернуться к настройкам"
+msgstr "Back to settings"
+
+msgid "Смена пароля"
+msgstr "Change password"
+
+#~ msgid ""
+#~ "Увольнение оформлено: вход закрыт, будущие задания и письма отменены. "
+#~ "Сотруднику отправлена одноразовая ссылка на добровольную анкету."
+#~ msgstr ""
+#~ "Termination recorded: sign-in closed, future jobs and emails cancelled. A "
+#~ "one-time link to the voluntary survey was sent to the employee."

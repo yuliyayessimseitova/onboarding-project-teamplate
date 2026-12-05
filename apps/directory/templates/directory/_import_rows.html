@@ -1,0 +1,21 @@
+{% load i18n %}
+{% if results %}
+<div class="aio-card p-0 aio-table-wrap">
+  <table class="table table-sm mb-0">
+    <thead><tr><th scope="col">{% translate "Строка" %}</th><th scope="col">{% translate "Ключ" %}</th><th scope="col">{% translate "Действие" %}</th><th scope="col">{% translate "Подробности" %}</th></tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.line }}</td><td>{{ r.key|default:"—" }}</td>
+        <td><span class="aio-status aio-import-{{ r.action }}">{% if r.action == "create" %}{% translate "создать" %}{% elif r.action == "update" %}{% translate "изменить" %}{% elif r.action == "unchanged" %}{% translate "без изменений" %}{% elif r.action == "conflict" %}{% translate "отличается" %}{% else %}{% translate "ошибка" %}{% endif %}</span></td>
+        <td class="small">
+          {% for e in r.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+          {% for w in r.warnings %}<div>{{ w }}</div>{% endfor %}
+          {% for k, change in r.changes.items %}<div>{{ k }}: {{ change.0|default:"—" }} → {{ change.1|default:"—" }}</div>{% endfor %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}

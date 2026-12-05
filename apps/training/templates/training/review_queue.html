@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Проверка кейсов" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Проверка кейсов" %}</h1>
+<p class="small">{% translate "Предварительные оценки ИИ и апелляции. Итоговую оценку ставите вы; ИИ не принимает решений о сотруднике." %}</p>
+{% for a in pending %}<div class="aio-card p-3 mb-2"><a href="{% url 'training:attempt' a.pk %}"><strong>{{ a.episode.employee.full_name }}</strong> · {{ a.scenario.content.ru.title }} #{{ a.number }}</a>
+  <div class="small">{{ a.get_status_display }}{% if a.total_percent is not None %} · {% translate "предварительно" %} {{ a.total_percent }}%{% endif %}{% if a.appeal %} · <strong>{% translate "апелляция" %}</strong>{% endif %}</div></div>
+{% empty %}<div class="aio-empty p-3 mb-3">{% translate "Нет кейсов, ожидающих проверки." %}</div>{% endfor %}
+{% if done %}<h2 class="h6 mt-3">{% translate "Проверенные" %}</h2><ul class="small">{% for a in done %}<li><a href="{% url 'training:attempt' a.pk %}">{{ a.episode.employee.full_name }} · #{{ a.number }}</a> · {{ a.review_percent }}%</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

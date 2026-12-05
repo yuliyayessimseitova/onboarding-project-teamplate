@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Уход в период адаптации" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Уход в период адаптации" %}: {{ episode.employee.full_name }}</h1>
+{% if done %}<div class="aio-empty p-3">{% translate "Увольнение уже оформлено." %} <a href="{% url 'surveys:offboarded' episode.pk %}">{% translate "Итоги" %}</a></div>
+{% else %}
+<div class="aio-card p-3 mb-3 small" role="note">
+  <p class="mb-1">{% translate "Фиксируйте только подтверждённое кадровое решение. Система сразу:" %}</p>
+  <ul class="mb-0"><li>{% translate "закроет вход сотрудника и завершит его активные сессии;" %}</li>
+  <li>{% translate "отменит будущие задания, письма, анкеты, встречи и задачи плана (история сохранится);" %}</li>
+  <li>{% translate "закроет открытые обращения с указанием причины;" %}</li>
+  <li>{% translate "отправит на личную почту одноразовую ссылку на добровольную анкету при уходе." %}</li></ul>
+</div>
+<form method="post" class="aio-card p-3">{% csrf_token %}
+  {% for field in form %}<div class="mb-3">{% if field.field.widget.input_type == "checkbox" %}<div class="form-check">{{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>{% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+  <button class="btn btn-danger" type="submit">{% translate "Оформить уход" %}</button>
+  <a class="btn btn-link" href="{% url 'accounts:person_detail' episode.employee_id %}">{% translate "Отмена" %}</a>
+</form>{% endif %}
+{% endblock %}

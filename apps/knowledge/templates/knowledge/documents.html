@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "База знаний" %}{% endblock %}
+{% block content %}
+<h1>{% translate "База знаний: документы" %}</h1>
+<div class="d-flex flex-wrap gap-2 my-3">
+  <a class="btn btn-primary" href="{% url 'knowledge:document_new' %}">{% translate "Загрузить документ" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'knowledge:search' %}">{% translate "Поиск" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'knowledge:review' %}">{% translate "Ежемесячная проверка" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'integrations:index' %}">{% translate "Google Drive" %}</a>
+</div>
+{% if documents %}
+<div class="aio-card p-0 aio-table-wrap">
+  <table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "Документ" %}</th><th scope="col">{% translate "Действующая версия" %}</th><th scope="col">{% translate "Ожидают решения" %}</th><th scope="col">{% translate "Текст" %}</th><th scope="col">{% translate "Владелец" %}</th><th scope="col">{% translate "Проверить до" %}</th><th scope="col">{% translate "Источник" %}</th></tr></thead>
+    <tbody>
+    {% for d in documents %}{% with a=d.approved_version l=d.latest_version %}
+      <tr>
+        <td><a href="{% url 'knowledge:document' d.pk %}">{{ d.title }}</a><div class="small">{{ d.get_kind_display }} · {{ d.language|upper }}{% if not d.is_active %} · {% translate "неактивен" %}{% endif %}</div></td>
+        <td>{% if a %}v{{ a.number }}{% else %}<span class="aio-status aio-status-offer">{% translate "нет утверждённой" %}</span>{% endif %}</td>
+        <td>{% with n=d.pending_drafts.count %}{% if n %}<span class="aio-status aio-status-preboarding">{{ n }}</span>{% else %}—{% endif %}{% endwith %}</td>
+        <td>{% if l.extraction_status == "ok" %}{% translate "есть" %}{% else %}<span class="aio-status aio-status-withdrawn">{{ l.get_extraction_status_display }}</span>{% endif %}{% if l.has_instruction_like_text %} ⚠{% endif %}</td>
+        <td>{{ d.owner.short_name|default:"—" }}</td>
+        <td>{{ d.next_review_at|default:"—" }}</td>
+        <td>{{ d.get_source_display }}</td>
+      </tr>
+    {% endwith %}{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="aio-empty p-3">{% translate "Документов пока нет. Загрузите файл или подключите папку Google Drive." %}</div>
+{% endif %}
+{% endblock %}

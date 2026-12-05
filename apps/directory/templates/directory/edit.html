@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ spec.title }}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'directory:index' %}">{% translate "Справочники" %}</a> / <a href="{% url 'directory:list' spec.slug %}">{{ spec.title }}</a> /</nav>
+<h1>{% if instance %}{{ instance }}{% else %}{% translate "Новая запись" %}{% endif %}</h1>
+{% if instance %}<p>{% if instance.version %}{% blocktranslate with v=instance.version %}Версия {{ v }}{% endblocktranslate %} · {% endif %}{% translate "изменено" %} {{ instance.updated_at }}{% if not instance.is_active %} · <strong>{% translate "деактивирована" %}</strong>{% endif %}</p>{% endif %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form method="post" class="aio-card p-4" novalidate>{% csrf_token %}
+      {% include "includes/form_fields.html" %}
+      <button class="btn btn-primary" type="submit">{% translate "Сохранить" %}</button>
+    </form>
+    {% if instance %}
+    <form method="post" action="{% url 'directory:toggle' spec.slug instance.pk %}" class="mt-3">{% csrf_token %}
+      <button class="btn btn-outline-primary" type="submit">{% if instance.is_active %}{% translate "Деактивировать" %}{% else %}{% translate "Активировать снова" %}{% endif %}</button>
+      <span class="form-text d-block">{% translate "Удаления нет: запись остаётся в истории и ссылках." %}</span>
+    </form>
+    {% endif %}
+  </div>
+  {% if instance %}
+  <div class="col-lg-5">
+    <section class="aio-card p-3" aria-labelledby="history-title">
+      <h2 id="history-title" class="h6">{% translate "Журнал изменений" %}</h2>
+      {% if history %}
+      <ul class="list-unstyled small mb-0">
+        {% for ch in history %}
+        <li class="mb-2"><strong>{{ ch.get_action_display }}</strong> · v{{ ch.version }} · {{ ch.created_at }} · {{ ch.actor|default:"—" }}
+          {% if ch.diff and ch.before %}<details><summary>{% translate "что изменилось" %}</summary>
+            <ul>{% for k, old, new in ch.diff %}<li>{{ k }}: {{ old|default:"—" }} → {{ new|default:"—" }}</li>{% endfor %}</ul></details>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="small mb-0">{% translate "Изменений пока нет." %}</p>{% endif %}
+    </section>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

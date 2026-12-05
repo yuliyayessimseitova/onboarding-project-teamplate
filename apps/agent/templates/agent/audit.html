@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Журнал аудита" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Журнал аудита" %}</h1>
+<p class="small">{% translate "Записи только добавляются: изменить или удалить их из приложения нельзя. Секреты скрыты, адреса почты маскируются." %}</p>
+<nav class="mb-2" aria-label="{% translate 'Фильтр' %}"><a href="?">{% translate "все" %}</a> · <a href="?kind=human">{% translate "люди" %}</a> · <a href="?kind=agent">{% translate "агент" %}</a> · <a href="?kind=system">{% translate "система" %}</a></nav>
+{% if items %}<div class="aio-card p-0 aio-table-wrap"><table class="table table-sm mb-0">
+  <thead><tr><th scope="col">{% translate "Когда" %}</th><th scope="col">{% translate "Кто" %}</th><th scope="col">{% translate "Действие" %}</th><th scope="col">{% translate "Права" %}</th><th scope="col">{% translate "Описание" %}</th></tr></thead>
+  <tbody>{% for a in items %}<tr><td class="small">{{ a.real_time|date:"d.m.Y H:i" }}</td>
+  <td class="small">{% if a.actor %}{{ a.actor.get_full_name|default:a.actor.username }}{% else %}{{ a.actor_kind }}{% endif %}</td>
+  <td class="small">{{ a.action }}</td><td class="small">{% if a.permission == "allowed" %}{% translate "разрешено" %}{% elif a.permission == "approval" %}{% translate "нужно согласование" %}{% elif a.permission == "denied" %}{% translate "отказано" %}{% elif a.permission == "forbidden" %}{% translate "только человек" %}{% else %}{{ a.permission }}{% endif %}</td><td class="small">{{ a.summary }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="aio-empty p-3">{% translate "Записей нет." %}</div>{% endif %}
+<p class="mt-3"><a href="{% url 'agent:journal' %}">{% translate "К журналу агента" %}</a></p>
+{% endblock %}

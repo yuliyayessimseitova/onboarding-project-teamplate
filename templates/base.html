@@ -1,0 +1,58 @@
+{% load i18n static %}<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}" data-search-placeholder="{% translate 'Поиск…' %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Onboarding{% endblock %} · AI Onboarding</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.9/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a class="aio-skip" href="#main">{% translate "Перейти к содержанию" %}</a>
+  <header class="aio-header">
+    <nav class="navbar px-3" aria-label="{% translate 'Верхняя панель' %}">
+      <div class="d-flex align-items-center gap-2">
+        {% if menu_sections %}
+        <button class="btn btn-link d-lg-none p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#aio-sidebar"
+                aria-controls="aio-sidebar" aria-label="{% translate 'Открыть меню' %}">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        {% endif %}
+        <a class="navbar-brand fw-bold" href="{% url 'accounts:home' %}"><span class="aio-brand-dot" aria-hidden="true"></span>AI Onboarding</a>
+        {% if app_mode == "demo" %}<span class="badge aio-demo-badge" title="{% translate 'Все данные вымышленные' %}">DEMO</span>{% endif %}
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+        {% include "includes/language_switch.html" %}
+        {% if user.is_authenticated %}
+          <a class="nav-link d-none d-sm-inline px-1" href="{% url 'accounts:profile' %}">{% if current_employee %}{{ current_employee.short_name }}{% else %}{{ user.get_username }}{% endif %}</a>
+          <form method="post" action="{% url 'accounts:logout' %}" class="m-0">{% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-primary bg-white">{% translate "Выйти" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <div class="d-lg-flex">
+    {% if menu_sections %}
+    <aside class="aio-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="aio-sidebar" aria-labelledby="aio-sidebar-title">
+      <div class="offcanvas-header d-lg-none">
+        <h2 class="offcanvas-title h5" id="aio-sidebar-title">{% translate "Меню" %}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#aio-sidebar" aria-label="{% translate 'Закрыть меню' %}"></button>
+      </div>
+      <div class="offcanvas-body d-block p-3">
+        {% include "includes/menu.html" %}
+      </div>
+    </aside>
+    {% endif %}
+    <main id="main" class="flex-grow-1 p-3 p-md-4" tabindex="-1">
+      {% if messages %}
+        {% for message in messages %}<div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}" role="status">{{ message }}</div>{% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'vendor/bootstrap-5.3.9/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/searchable-select.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% load i18n %}{% if ai %}<div class="aio-card p-3 mb-3">
+  <p class="mb-1">{% translate "Текстовый ИИ (Anthropic)" %}: <strong>{{ ai.label }}</strong> · {% translate "модель" %} <code>{{ ai.model }}</code></p>
+  <p class="small mb-1">{% blocktranslate with n=ai.requests_today l=ai.daily_limit s=ai.spent_month b=ai.budget %}Запросов сегодня: {{ n }} из {{ l }} · расходы за месяц (оценка): ${{ s }} из ${{ b }}{% endblocktranslate %}</p>
+  {% for r in ai.reasons %}<p class="small mb-0 text-danger">{{ r }}</p>{% endfor %}
+  {% if ai.reasons %}<p class="small mb-0">{% translate "Без ИИ работают шаблоны и ручное редактирование. Проект по должностной инструкции даст явную ошибку — шаблон не выдаётся за результат ИИ. Как настроить ключ безопасно — docs/INTEGRATIONS.md, §3." %}</p>{% endif %}
+  {% if ai.last and ai.last.error_message %}<p class="small mb-0">{% translate "Последний вызов" %}: {{ ai.last.created_at|date:"d.m.Y H:i" }} · {{ ai.last.get_status_display }} · {{ ai.last.error_message }}</p>{% endif %}
+</div>{% endif %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Качество данных" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Качество данных" %}</h1>
+<p class="small">{% translate "Проверки выполняются до выводов: пропуски не подставляются нулями, ошибки дат и дубли видны отдельно." %}</p>
+{% for i in issues %}<section class="aio-card p-3 mb-2"><h2 class="h6 mb-1"><span class="aio-status {% if i.level == 'error' %}aio-status-withdrawn{% endif %}">{% if i.level == "error" %}{% translate "ошибка" %}{% elif i.level == "warning" %}{% translate "предупреждение" %}{% else %}{% translate "к сведению" %}{% endif %}</span> {{ i.message }} — {{ i.count }}</h2>
+{% if i.people %}<ul class="small mb-0">{% for name, emp in i.people %}<li><a href="{% url 'accounts:person_detail' emp %}">{{ name }}</a></li>{% endfor %}</ul>{% endif %}</section>
+{% empty %}<div class="aio-empty p-3">{% translate "Проблем не найдено." %}</div>{% endfor %}
+<p><a href="{% if scope.is_hr %}{% url 'analytics:hr_dashboard' %}{% else %}{% url 'analytics:team_dashboard' %}{% endif %}?{{ query }}">{% translate "К аналитике" %}</a></p>
+{% endblock %}

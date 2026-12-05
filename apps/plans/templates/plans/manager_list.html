@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Планы на согласовании" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Планы на согласовании" %}</h1>
+{% for p in waiting %}
+  <div class="aio-card p-3 mb-2"><a href="{% url 'plans:detail' p.pk %}"><strong>{{ p.episode.employee.full_name }}</strong></a> · {{ p.job_profile.title }}
+    <div class="small">{% blocktranslate with v=p.current_version.number d=p.approval_due|date:"d.m.Y" %}Версия {{ v }} ждёт вашего решения до {{ d }}{% endblocktranslate %}</div></div>
+{% empty %}<div class="aio-empty p-3 mb-3">{% translate "Нет планов, ожидающих вашего решения." %}</div>{% endfor %}
+{% if others %}<h2 class="h5 mt-4">{% translate "Остальные планы команды" %}</h2>
+<ul class="list-unstyled">{% for p in others %}<li class="mb-1"><a href="{% url 'plans:detail' p.pk %}">{{ p.episode.employee.full_name }}</a> · {{ p.get_status_display }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

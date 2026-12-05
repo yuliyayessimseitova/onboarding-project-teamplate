@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Анкета при уходе" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Анкета при уходе" %}</h1>
+<p>{% blocktranslate with name=inv.episode.employee.first_name %}{{ name }}, спасибо, что были с нами. Анкета добровольная: можно ответить на часть вопросов или закрыть её. На официальное оформление ответы не влияют.{% endblocktranslate %}</p>
+{% if draft_note %}<p class="small aio-card p-2" role="note">{% translate "Казахский перевод анкеты — черновой, ещё не утверждён." %}</p>{% endif %}
+<div class="aio-card p-3 mb-3 small" role="note"><strong>{% translate "Кто увидит ответы" %}</strong>
+  <p class="mb-0">{% blocktranslate with d=inv.expires_on|date:"d.m.Y" %}Ответы видит только уполномоченный сотрудник HR; руководитель их не видит. Ссылка одноразовая и действует до {{ d }}. Напоминаний не будет.{% endblocktranslate %}</p></div>
+<form method="post">{% csrf_token %}
+  {% for q in questions %}{% include "surveys/_question.html" %}{% endfor %}
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button class="btn btn-primary" type="submit" name="action" value="submit">{% translate "Отправить" %}</button>
+    <button class="btn btn-outline-secondary" type="submit" name="action" value="decline" formnovalidate>{% translate "Не хочу отвечать" %}</button>
+  </div>
+</form>
+{% endblock %}

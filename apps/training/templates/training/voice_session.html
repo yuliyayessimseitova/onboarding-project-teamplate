@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block content %}
+<h1>{{ text.title }}</h1>
+{% if v.status != "created" %}
+  <div class="aio-empty p-3">{% translate "Эта сессия уже использована или закрыта. Начните новую тренировку." %} <a href="{% url 'training:voice_result' v.pk %}">{% translate "Результат" %}</a></div>
+{% else %}
+<div id="voice-app" data-csrf="{{ csrf_token }}" data-sdp-url="{% url 'training:voice_sdp' v.pk %}" data-end-url="{% url 'training:voice_end' v.pk %}"
+     data-max-seconds="{{ max_seconds }}" data-t-you="{% translate 'Вы' %}" data-t-client="{% translate 'Собеседник' %}"
+     data-t-ask-mic="{% translate 'Разрешите доступ к микрофону в окне браузера…' %}" data-t-connecting="{% translate 'Соединяемся…' %}"
+     data-t-connected="{% translate 'Соединение установлено — говорите' %}" data-t-no-mic="{% translate 'Нет доступа к микрофону. Разрешите микрофон или выберите текстовый вариант.' %}"
+     data-t-no-support="{% translate 'Браузер не поддерживает голосовую связь (WebRTC). Выберите текстовый вариант.' %}"
+     data-t-network="{% translate 'Соединение прервалось. Сессия закрыта.' %}" data-t-failed="{% translate 'Не удалось начать разговор. Сессия закрыта.' %}"
+     data-t-provider-error="{% translate 'Ошибка на стороне сервиса распознавания.' %}" data-t-timeout="{% translate 'Время вышло — завершаем…' %}"
+     data-t-ending="{% translate 'Завершаем и готовим оценку…' %}" data-t-end-failed="{% translate 'Не удалось завершить сессию на сервере; она закроется по таймеру.' %}"
+     data-t-mic-on="{% translate 'микрофон включён' %}" data-t-mic-off="{% translate 'микрофон выключен' %}" data-t-mic-muted="{% translate 'микрофон на паузе' %}"
+     data-t-mute="{% translate 'Выключить микрофон' %}" data-t-unmute="{% translate 'Включить микрофон' %}">
+  <p class="aio-note p-3">{{ text.task }}</p>
+  <div class="d-flex flex-wrap gap-3 align-items-center mb-2 small">
+    <span>{% translate "Статус" %}: <strong id="voice-status" role="status" aria-live="polite">{% translate "готово к началу" %}</strong></span>
+    <span>{% translate "Микрофон" %}: <strong id="voice-mic">{% translate "микрофон выключен" %}</strong></span>
+    <span>{% translate "Осталось" %}: <strong id="voice-timer">{{ v.max_minutes }}:00</strong></span>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button class="btn btn-primary" id="btn-start" type="button">{% translate "Включить микрофон и начать" %}</button>
+    <button class="btn btn-outline-primary" id="btn-mute" type="button" disabled>{% translate "Выключить микрофон" %}</button>
+    <button class="btn btn-outline-primary" id="btn-interrupt" type="button" disabled>{% translate "Перебить собеседника" %}</button>
+    <button class="btn btn-outline-danger" id="btn-stop" type="button" disabled>{% translate "Завершить" %}</button>
+  </div>
+  <audio id="voice-audio" autoplay></audio>
+  <section class="aio-card p-3 mb-3" aria-labelledby="subs-title"><h2 id="subs-title" class="h6">{% translate "Субтитры" %}</h2>
+    <div id="voice-subs" class="aio-subs" aria-live="polite"></div></section>
+  <p id="voice-alt" hidden>{% if alt %}<a href="{% url 'training:scenario' alt.pk %}">{% translate "Перейти к текстовому варианту тренировки" %}</a>{% endif %}</p>
+  <p class="small">{% translate "Можно перебивать собеседника голосом — он остановится и выслушает. Звук не записывается приложением." %}</p>
+</div>
+<script src="{% static 'js/voice.js' %}"></script>
+{% endif %}
+{% endblock %}

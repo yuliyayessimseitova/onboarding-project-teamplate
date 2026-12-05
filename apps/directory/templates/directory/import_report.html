@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Отчёт об импорте" %}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'directory:index' %}">{% translate "Справочники" %}</a> / <a href="{% url 'directory:list' spec.slug %}">{{ spec.title }}</a> /</nav>
+<h1>{% translate "Отчёт об импорте" %}</h1>
+<p>{{ batch.get_source_display }}: {{ batch.source_name }} · {{ batch.get_status_display }}{% if batch.applied_at %} · {{ batch.applied_at }}{% endif %} · {{ batch.created_by|default:"" }}</p>
+{% if batch.result %}
+<div class="aio-empty p-3 mb-3">
+  {% blocktranslate with c=batch.result.applied.created u=batch.result.applied.updated %}Создано: {{ c }}, изменено: {{ u }}.{% endblocktranslate %}
+  {% blocktranslate with n=batch.result.summary.unchanged e=batch.result.summary.error k=batch.result.summary.conflict %}Без изменений: {{ n }}, с ошибками (не применены): {{ e }}, отличаются без разрешения на обновление (не применены): {{ k }}.{% endblocktranslate %}
+</div>
+{% include "directory/_import_rows.html" with results=batch.result.rows %}
+{% endif %}
+<p class="mt-3"><a class="btn btn-outline-primary" href="{% url 'directory:list' spec.slug %}">{% translate "К справочнику" %}</a></p>
+{% endblock %}

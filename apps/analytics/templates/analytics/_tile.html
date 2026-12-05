@@ -1,0 +1,12 @@
+{% load i18n analytics_tags %}<div class="aio-card p-3 h-100 aio-metric">
+  <div class="small text-muted">{{ t.name }}{% if t.horizon %} · {% blocktranslate with n=t.horizon %}D+{{ n }}{% endblocktranslate %}{% endif %}</div>
+  <div class="h4 mb-1">{{ t|fmt }}</div>
+  <div class="small">
+    {% if t.suppressed %}{% blocktranslate with n=t.size m=min_group %}n={{ n }} меньше {{ m }} — не раскрывается{% endblocktranslate %}
+    {% elif t.unit == "days" %}{% blocktranslate with n=t.n|default:0 %}среди достигших: {{ n }}{% endblocktranslate %}{% if t.missing %} · {% blocktranslate with m=t.missing %}не достигли/нет данных: {{ m }}{% endblocktranslate %}{% endif %}
+    {% else %}{% if t.den is not None %}{{ t.num|default:0 }} / {{ t.den }}{% endif %}{% if t.missing %} · {% blocktranslate with m=t.missing %}неизвестно: {{ m }}{% endblocktranslate %}{% endif %}{% endif %}
+    {% if t.immature %} · {% blocktranslate with i=t.immature %}незрелые: {{ i }}{% endblocktranslate %}{% endif %}
+    {% if t.small and not t.suppressed %} · <span class="text-danger">{% translate "малая выборка" %}</span>{% endif %}
+  </div>
+  {% if link %}<a class="small" href="{{ link }}">{% translate "Детализация" %}</a>{% endif %}
+</div>

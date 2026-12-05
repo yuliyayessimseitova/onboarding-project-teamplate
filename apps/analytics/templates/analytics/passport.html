@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Паспорт метрик" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Паспорт метрик" %} · {{ version }}</h1>
+<div class="aio-card p-3 mb-3 small">{% translate "Дни — календарные от даты фактического выхода (день выхода = 0; в интерфейсе «день 1»). Горизонт N: событие засчитывается, если произошло не позже выход + N. Зрелая когорта: выход + N не позже даты среза; уволенные раньше N входят; оффер и невыход — нет. Веха считается на дату среза, только если она и достигнута, и подтверждена. Нулевой знаменатель — N/A. Формулы прототипа — утвердить при пилоте." %}</div>
+<div class="aio-card p-0 aio-table-wrap"><table class="table table-sm mb-0"><thead><tr><th scope="col">{% translate "Метрика" %}</th><th scope="col">{% translate "Формула и правила" %}</th><th scope="col">{% translate "Источник" %}</th></tr></thead>
+<tbody>{% for p in metrics %}<tr><td>{{ p.name }}</td><td class="small">{{ p.formula }}{% if p.note %}<br><em>{{ p.note }}</em>{% endif %}</td><td class="small">{{ p.source }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

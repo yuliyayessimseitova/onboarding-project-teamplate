@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Анкеты" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Анкеты" %}</h1>
+<p>{% translate "Короткие опросы помогают HR вовремя заметить, что мешает. Ответ добровольный." %}</p>
+{% if invitations %}
+<div class="aio-card p-0 aio-table-wrap"><table class="table mb-0">
+  <thead><tr><th scope="col">{% translate "Анкета" %}</th><th scope="col">{% translate "Доступна" %}</th><th scope="col">{% translate "Статус" %}</th><th scope="col"><span class="visually-hidden">{% translate "Действие" %}</span></th></tr></thead>
+  <tbody>{% for inv in invitations %}<tr>
+    <td>{{ inv.get_kind_display }}{% if inv.day %} · {% blocktranslate with d=inv.day %}день {{ d }}{% endblocktranslate %}{% endif %}</td>
+    <td>{{ inv.available_from|date:"d.m.Y" }} — {{ inv.expires_on|date:"d.m.Y" }}</td>
+    <td>{{ inv.get_status_display }}</td>
+    <td>{% if inv.open_now %}<a class="btn btn-primary btn-sm" href="{% url 'surveys:answer' inv.pk %}">{% translate "Ответить" %}</a>{% elif inv.status == "submitted" %}<a class="small" href="{% url 'surveys:answer' inv.pk %}">{% translate "Мои ответы" %}</a>{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="aio-empty p-3">{% translate "Анкет пока нет. Первая придёт на 3-й день адаптации." %}</div>{% endif %}
+{% endblock %}

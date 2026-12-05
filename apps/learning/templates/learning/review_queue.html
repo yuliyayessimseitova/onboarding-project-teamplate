@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Практические задания" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Практические задания" %}</h1>
+<p class="small">{% translate "Подтвердите результат, если он соответствует критерию, или верните с комментарием. Без вашего подтверждения модуль не засчитывается." %}</p>
+{% for r in pending %}{% with s=r.s %}
+<section class="aio-card p-3 mb-2">
+  <h2 class="h6">{{ s.assignment.episode.employee.full_name }} · {{ r.module }} · {{ r.step.title }}</h2>
+  <p class="small mb-1">{% translate "Задание" %}: {{ r.step.task }}</p>
+  <p class="small">{% translate "Критерий" %}: {{ r.step.criteria }}</p>
+  <blockquote class="aio-note p-2">{{ s.text|linebreaksbr }}</blockquote>
+  <form method="post" action="{% url 'learning:review' s.pk %}">{% csrf_token %}
+    <label class="form-label small" for="c-{{ s.pk }}">{% translate "Комментарий (обязателен при возврате)" %}</label>
+    <textarea class="form-control mb-2" id="c-{{ s.pk }}" name="comment" rows="2"></textarea>
+    <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary btn-sm" name="decision" value="approve" type="submit">{% translate "Подтвердить" %}</button>
+    <button class="btn btn-outline-primary btn-sm" name="decision" value="reject" type="submit">{% translate "Вернуть на доработку" %}</button></div>
+  </form>
+</section>{% endwith %}
+{% empty %}<div class="aio-empty p-3 mb-3">{% translate "Нет работ, ожидающих проверки." %}</div>{% endfor %}
+{% if done %}<h2 class="h6 mt-3">{% translate "Проверенные" %}</h2><ul class="small">{% for r in done %}<li>{{ r.s.assignment.episode.employee.full_name }} · {{ r.step.title }} · {{ r.s.get_status_display }} · {{ r.s.reviewed_at|date:"d.m.Y" }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Лаборатория улучшений" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Лаборатория улучшений" %}</h1>
+<p class="small">{% translate "Порядок: качество данных и размер выборки → альтернативные объяснения → гипотеза → согласованный эксперимент → сравнение сопоставимых когорт «до/после». Шаблон плана меняется только после утверждения, с новой версией." %}</p>
+<div class="row g-3 mb-3">
+<section class="col-lg-7"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Повторяющиеся задержки задач (по исходному сроку)" %}</h2>
+  <p class="small text-muted">{% blocktranslate with n=min_n %}Только группы от {{ n }} задач. Это факт для гипотезы, а не вывод о причинах.{% endblocktranslate %}</p>
+  {% if problems %}<div class="aio-table-wrap"><table class="table table-sm mb-0"><thead><tr><th scope="col">{% translate "Задача" %}</th><th scope="col">{% translate "Должность / версия плана" %}</th><th scope="col">{% translate "Не к исходному сроку" %}</th></tr></thead>
+  <tbody>{% for p in problems %}<tr><td>{{ p.title }}</td><td class="small">{{ p.job }} · {{ p.plan_version }}</td><td>{{ p.rate }} % ({{ p.late }}/{{ p.n }})</td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="small mb-0">{% translate "Нет данных." %}</p>{% endif %}</div></section>
+<section class="col-lg-5"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Готовность первого дня по должностям" %}</h2>
+  {% if day_one %}<ul class="small mb-0">{% for d in day_one %}<li>{{ d.job }}: {{ d.value|default_if_none:"N/A" }} % ({{ d.num }}/{{ d.den }}){% if d.unknown %}, {% translate "неизвестно" %} {{ d.unknown }}{% endif %}</li>{% endfor %}</ul>
+  {% else %}<p class="small mb-0">{% translate "Нет данных." %}</p>{% endif %}</div></section></div>
+
+<h2 class="h5">{% translate "Гипотезы и эксперименты" %}</h2>
+{% if items %}<ul>{% for i in items %}<li><a href="{% url 'analytics:lab_detail' i.pk %}">{{ i.title }}</a> · {{ i.get_status_display }}</li>{% endfor %}</ul>{% else %}<div class="aio-empty p-3 mb-3">{% translate "Гипотез пока нет." %}</div>{% endif %}
+
+<details class="aio-card p-3"{% if form.errors %} open{% endif %}><summary class="h6 mb-0">{% translate "Новая гипотеза" %}</summary>
+<form method="post" class="mt-3">{% csrf_token %}
+  <div class="row g-2">{% for field in form %}<div class="col-md-6"><label class="form-label small" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}</div>
+  {% for e in form.non_field_errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  <button class="btn btn-primary btn-sm mt-2" type="submit">{% translate "Сохранить черновик" %}</button></form></details>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Сигнал риска" %}{% endblock %}
+{% block content %}
+<h1>{{ label }}</h1>
+<p>{{ r.episode.employee.full_name }} · {{ r.get_severity_display }} · {{ r.get_status_display }} · {% translate "обнаружен" %} {{ r.detected_on|date:"d.m.Y" }}</p>
+<div class="row g-3">
+<section class="col-lg-6"><div class="aio-card p-3 h-100">
+  <h2 class="h6">{% translate "Факты" %}</h2><ul class="small">{% for f in r.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+  <p class="small mb-1"><strong>{% translate "Источник" %}:</strong> {{ r.source }}</p>
+  <p class="small mb-1"><strong>{% translate "Гипотеза" %}:</strong> {{ r.hypothesis }}</p>
+  <p class="small mb-1"><strong>{% translate "Допустимое действие" %}:</strong> {{ r.action }}</p>
+  <p class="small mb-1"><strong>{% translate "Ответственный" %}:</strong> {% if r.owner_role == "hr" %}{% translate "HR" %}{% elif r.owner_role == "manager" %}{% translate "руководитель" %}{% elif r.owner_role == "mentor" %}{% translate "наставник" %}{% else %}{{ r.owner_role }}{% endif %} · <strong>{% translate "Проверить до" %}:</strong> {{ r.check_on|date:"d.m.Y" }}</p>
+  {% if active is not None %}<p class="small mb-0"><strong>{% translate "Правило сейчас" %}:</strong> {% if active %}{% translate "срабатывает (проблема не решена)" %}{% else %}{% translate "не срабатывает" %}{% endif %}</p>{% endif %}
+  {% if r.effect_note %}<p class="small mt-2 mb-0"><strong>{% translate "Эффект / причина" %}:</strong> {{ r.effect_note }}</p>{% endif %}
+</div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100">
+  <h2 class="h6">{% translate "Вмешательства" %}</h2>
+  {% for iv in r.interventions.all %}<div class="border-bottom py-2 small"><strong>{{ iv.action }}</strong> · {% translate "срок" %} {{ iv.due_on|date:"d.m.Y" }}{% if iv.owner %} · {{ iv.owner.get_full_name|default:iv.owner.username }}{% endif %}
+    {% if iv.done_on %}<br>{% translate "Сделано" %} {{ iv.done_on|date:"d.m.Y" }}: {{ iv.result }}{% elif r.status != "closed" and r.status != "dismissed" %}
+    <form method="post" class="mt-1">{% csrf_token %}<input type="hidden" name="action" value="done"><input type="hidden" name="intervention" value="{{ iv.pk }}">
+      <label class="visually-hidden" for="res-{{ iv.pk }}">{% translate "Что сделано" %}</label><input class="form-control form-control-sm mb-1" id="res-{{ iv.pk }}" name="text" required placeholder="{% translate 'Что сделано' %}">
+      <button class="btn btn-sm btn-outline-primary" type="submit">{% translate "Отметить выполненным" %}</button></form>{% endif %}</div>
+  {% empty %}<p class="small">{% translate "Действий пока нет." %}</p>{% endfor %}
+  {% if r.status == "open" or r.status == "action" or r.status == "verify" %}
+  <form method="post" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="intervene">
+    <label class="form-label small" for="iv-text">{% translate "Новое действие" %}</label><input class="form-control form-control-sm mb-1" id="iv-text" name="text" required value="{{ r.action|truncatechars:200 }}">
+    <label class="form-label small" for="iv-due">{% translate "Срок" %}</label><input class="form-control form-control-sm mb-2" type="date" id="iv-due" name="due_on" value="{{ r.check_on|date:'Y-m-d' }}">
+    <button class="btn btn-sm btn-primary" type="submit">{% translate "Назначить действие" %}</button></form>
+  {% if r.status == "verify" %}<form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="action" value="close">
+    <label class="form-label small" for="eff">{% translate "Наблюдаемый эффект (что изменилось в фактах)" %}</label><textarea class="form-control form-control-sm mb-1" id="eff" name="text" rows="2" required></textarea>
+    <button class="btn btn-sm btn-success" type="submit">{% translate "Закрыть: эффект подтверждён" %}</button></form>{% endif %}
+  <form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="action" value="dismiss">
+    <label class="form-label small" for="dis">{% translate "Сигнал не подтвердился — почему" %}</label><input class="form-control form-control-sm mb-1" id="dis" name="text" required>
+    <button class="btn btn-sm btn-outline-secondary" type="submit">{% translate "Снять сигнал" %}</button></form>{% endif %}
+</div></section></div>
+<p class="mt-3"><a href="{% url 'analytics:risks' %}">{% translate "Ко всем сигналам" %}</a></p>
+{% endblock %}

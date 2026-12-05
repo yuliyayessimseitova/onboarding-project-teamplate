@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Шаблоны планов" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Шаблоны планов" %}</h1>
+{% for t in templates %}<div class="aio-card p-3 mb-2"><a href="{% url 'plans:template_detail' t.pk %}"><strong>{{ t.title }}</strong></a> · {{ t.job_profile.title }}
+  <div class="small">{% if t.approved_version %}{% blocktranslate with n=t.approved_version.number %}утверждена версия {{ n }}{% endblocktranslate %}{% else %}<span class="text-danger">{% translate "нет утверждённой версии — выбрать нельзя" %}</span>{% endif %}</div></div>
+{% empty %}<div class="aio-empty p-3">{% translate "Шаблонов нет." %}</div>{% endfor %}
+{% endblock %}

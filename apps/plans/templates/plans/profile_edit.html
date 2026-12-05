@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Профиль успешности" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Профиль успешности" %}: {{ job.title }}</h1>
+<p>{% if approved %}{% blocktranslate with n=approved.number d=approved.approved_at|date:"d.m.Y" %}Действует версия {{ n }}, утверждена {{ d }}.{% endblocktranslate %}{% if approved.approved_by %} {{ approved.approved_by.get_full_name|default:approved.approved_by.username }}.{% endif %}{% else %}{% translate "Утверждённой версии нет." %}{% endif %}
+  {% if draft %}{% blocktranslate with n=draft.number %}Черновик v{{ n }} ждёт утверждения руководителем подразделения.{% endblocktranslate %}{% endif %}</p>
+{% if is_head and draft %}<form method="post" class="mb-3">{% csrf_token %}<input type="hidden" name="approve" value="1"><button class="btn btn-primary" type="submit">{% blocktranslate with n=draft.number %}Утвердить черновик v{{ n }}{% endblocktranslate %}</button></form>{% endif %}
+{% if is_hr %}
+<form method="post" class="aio-card p-3">{% csrf_token %}
+  <p class="small">{% translate "Изменения сохраняются в черновик; утверждённая версия не меняется, пока руководитель не утвердит новую." %}</p>
+  {% include "includes/form_fields.html" %}
+  <button class="btn btn-primary mt-2" type="submit">{% translate "Сохранить черновик" %}</button>
+</form>
+{% else %}
+<div class="aio-card p-3">{% for f in form %}<p class="mb-1"><strong>{{ f.label }}:</strong> {{ f.value|default:"—" }}</p>{% endfor %}</div>
+{% endif %}
+<h2 class="h6 mt-3">{% translate "История версий" %}</h2>
+<ul class="small">{% for p in history %}<li>v{{ p.number }} · {{ p.get_status_display }} · {{ p.created_at|date:"d.m.Y" }}</li>{% endfor %}</ul>
+{% endblock %}

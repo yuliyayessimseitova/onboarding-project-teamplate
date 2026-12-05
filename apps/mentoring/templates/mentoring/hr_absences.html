@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Отсутствия и замещения" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Отсутствия и замещения" %}</h1>
+<div class="d-flex flex-wrap gap-2 mb-3"><a class="btn btn-outline-primary" href="{% url 'mentoring:hr_matrix' %}">{% translate "Матрица замещения" %}</a></div>
+<p class="small">{% translate "Указываются только даты, доступность и категория. Не вносите диагнозы и сведения о здоровье. Заместитель назначается автоматически только по утверждённой матрице; иначе решение за HR." %}</p>
+<form method="post" class="aio-card p-3 mb-3 row g-2 align-items-end">{% csrf_token %}
+  <div class="col-12 col-lg-4"><label class="form-label small" for="ap">{% translate "Сотрудник" %}</label><select class="form-select" id="ap" name="person">{% for p in people %}<option value="{{ p.pk }}">{{ p.full_name }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-lg-2"><label class="form-label small" for="as">{% translate "С" %}</label><input class="form-control" type="date" id="as" name="start" value="{{ today|date:'Y-m-d' }}" required></div>
+  <div class="col-6 col-lg-2"><label class="form-label small" for="ae">{% translate "По" %}</label><input class="form-control" type="date" id="ae" name="end" required></div>
+  <div class="col-6 col-lg-2"><label class="form-label small" for="ac">{% translate "Категория" %}</label><select class="form-select" id="ac" name="category">{% for v, l in categories %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-lg-2"><label class="form-label small" for="aa">{% translate "Доступность" %}</label><select class="form-select" id="aa" name="availability">{% for v, l in availability %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-12 col-lg-10"><label class="form-label small" for="an">{% translate "Примечание (без медицинских сведений)" %}</label><input class="form-control" id="an" name="note" maxlength="200"></div>
+  <div class="col-12 col-lg-2"><button class="btn btn-primary w-100" type="submit">{% translate "Зарегистрировать" %}</button></div>
+</form>
+{% for r in rows %}<div class="aio-card p-3 mb-2"><a href="{% url 'mentoring:hr_absence' r.a.pk %}"><strong>{{ r.a.person.full_name }}</strong></a> · {{ r.a.start_date|date:"d.m.Y" }}–{{ r.a.end_date|date:"d.m.Y" }} · {{ r.a.get_category_display }}{% if r.a.returned_at %} · {% translate "вернулся(лась)" %}{% endif %}{% if r.a.escalated %} · <span class="text-danger">{% translate "нужно решение HR" %}</span>{% endif %}
+  <div class="small">{% for d in r.delegations %}{{ d.delegate.full_name }} ({{ d.get_role_display }}, {{ d.get_source_display }}){% if d.revoked_at %} — {% translate "отозвано" %}{% endif %}{% if not forloop.last %}; {% endif %}{% empty %}{% translate "заместителей нет" %}{% endfor %}</div></div>
+{% empty %}<div class="aio-empty p-3">{% translate "Отсутствий не зарегистрировано." %}</div>{% endfor %}
+{% endblock %}

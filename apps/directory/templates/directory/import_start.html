@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Импорт" %}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'directory:index' %}">{% translate "Справочники" %}</a> / <a href="{% url 'directory:list' spec.slug %}">{{ spec.title }}</a> /</nav>
+<h1>{% blocktranslate with t=spec.title %}Импорт: {{ t }}{% endblocktranslate %}</h1>
+<div class="aio-empty p-3 mb-3">
+  <p class="mb-1">{% translate "Сначала будет предпросмотр (пробный прогон): в базе ничего не изменится, пока вы не нажмёте «Применить»." %}</p>
+  <p class="mb-0">{% translate "Существующие записи без вашего разрешения не меняются, пустая ячейка не стирает значение. Повторная загрузка того же файла не создаёт дублей." %}
+    <a href="{% url 'directory:export_xlsx' spec.slug %}?template=1">{% translate "Скачать шаблон" %}</a></p>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <form method="post" enctype="multipart/form-data" class="aio-card p-4 h-100">{% csrf_token %}
+      <input type="hidden" name="source" value="file">
+      <h2 class="h5">{% translate "Файл CSV или XLSX" %}</h2>
+      <label class="form-label" for="file">{% translate "Файл (до 2 МБ, без макросов)" %}</label>
+      <input class="form-control mb-3" type="file" id="file" name="file" accept=".csv,.xlsx" required>
+      <button class="btn btn-primary" type="submit">{% translate "Загрузить и проверить" %}</button>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <form method="post" class="aio-card p-4 h-100">{% csrf_token %}
+      <input type="hidden" name="source" value="sheets">
+      <h2 class="h5">Google Sheets</h2>
+      {% if google_ready %}
+      <label class="form-label" for="sid">{% translate "ID таблицы (из адреса после /d/)" %}</label>
+      <input class="form-control mb-2" id="sid" name="spreadsheet_id" required>
+      <label class="form-label" for="rng">{% translate "Диапазон" %}</label>
+      <input class="form-control mb-3" id="rng" name="range" value="A1:Z5000">
+      <button class="btn btn-primary" type="submit">{% translate "Прочитать и проверить" %}</button>
+      {% else %}
+      <p class="mb-0">{% translate "Google не подключён. Подключение — в разделе «Интеграции»." %}</p>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endblock %}

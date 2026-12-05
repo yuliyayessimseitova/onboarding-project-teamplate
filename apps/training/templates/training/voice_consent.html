@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'training:my_training' %}">← {% translate "к кейсам" %}</a></p>
+<h1>{{ text.title }}</h1>
+<p class="aio-note p-3">{{ text.task }}</p>
+{% if rubric %}<details class="mb-3"><summary>{% translate "По каким критериям оценивается" %}</summary><ul class="small mt-2">{% for c in rubric.criteria %}<li><strong>{{ c.title }}</strong> — {{ c.description }}</li>{% endfor %}</ul></details>{% endif %}
+{% if status.reasons %}
+<div class="aio-card p-3 mb-3 border-danger"><strong class="text-danger">{% translate "Голос не подключён" %}</strong>
+  {% for r in status.reasons %}<p class="small mb-1">{{ r }}</p>{% endfor %}
+  <p class="small mb-0">{% translate "Это блокер настройки, а не ошибка тренировки. Можно пройти текстовый вариант." %}</p></div>
+{% endif %}
+<section class="aio-card p-3 mb-3" aria-labelledby="c-title">
+  <h2 id="c-title" class="h5">{% translate "Перед началом" %}</h2>
+  <ul class="small">
+    <li>{% translate "Ваш голос будет передаваться внешнему сервису OpenAI для распознавания речи и ответов виртуального собеседника во время разговора." %}</li>
+    <li>{% translate "Звук не записывается и не хранится в приложении. Хранится только текст реплик и оценка." %} {% blocktranslate with d=ttl %}Текст разговора удаляется через {{ d }} дн.{% endblocktranslate %}</li>
+    <li>{% blocktranslate with m=max_minutes %}Длительность — до {{ m }} минут; остановить можно в любой момент.{% endblocktranslate %}</li>
+    <li>{% translate "Оцениваются аргументы и наблюдаемые действия по рубрике, а не голос, акцент, эмоции или личность. Оценка предварительная, её проверяет наставник." %}</li>
+    <li>{% translate "Используйте только вымышленные данные — не называйте реальных клиентов и коллег." %}</li>
+  </ul>
+  <form method="post">{% csrf_token %}
+    <label class="form-label" for="vl">{% translate "Язык разговора" %}</label>
+    <select class="form-select mb-2" id="vl" name="language">{% for code, label in langs %}<option value="{{ code }}"{% if code == lang %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="vc" name="consent" value="yes" required><label class="form-check-label" for="vc">{% translate "Я согласен(на) на передачу голоса для этой тренировки" %}</label></div>
+    <button class="btn btn-primary" type="submit"{% if status.reasons %} disabled{% endif %}>{% translate "Перейти к тренировке" %}</button>
+  </form>
+</section>
+{% if alt %}<p><a href="{% url 'training:scenario' alt.pk %}">{% translate "Текстовый вариант тренировки (без голоса)" %}</a></p>{% endif %}
+{% if history %}<h2 class="h6">{% translate "Мои голосовые тренировки" %}</h2><ul class="small">{% for h in history %}<li><a href="{% url 'training:voice_result' h.pk %}">{{ h.created_at|date:"d.m.Y H:i" }}</a> · {{ h.get_status_display }}{% if h.end_reason %} · {{ h.get_end_reason_display }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

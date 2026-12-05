@@ -1,0 +1,10 @@
+{% load i18n %}<figure class="mb-0">
+<svg class="aio-bars" viewBox="0 0 400 {{ chart.height }}" role="img" aria-label="{{ title }}" preserveAspectRatio="xMinYMin meet">
+  {% for b in chart.items %}
+  <text x="0" y="{{ b.ty }}" class="aio-bar-label">{{ b.label }}</text>
+  <rect x="150" y="{{ b.y }}" width="{{ b.w }}" height="16" rx="2" class="aio-bar"></rect>
+  <text x="{{ b.tx }}" y="{{ b.ty }}" class="aio-bar-value">{% if b.value is None %}N/A{% else %}{{ b.value }}{{ unit }}{% endif %}</text>
+  {% endfor %}
+</svg>
+<figcaption class="small text-muted">{{ caption }}</figcaption>
+</figure>

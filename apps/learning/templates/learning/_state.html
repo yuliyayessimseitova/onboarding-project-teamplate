@@ -1,0 +1,1 @@
+{% load i18n %}{% if state == "completed" %}{% translate "освоено" %}{% elif state == "in_progress" %}{% translate "в процессе" %}{% elif state == "review" %}{% translate "на проверке" %}{% elif state == "locked" %}{% translate "закрыто" %}{% elif state == "waived" %}{% translate "снято" %}{% else %}{% translate "не начато" %}{% endif %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Конфиденциальный канал" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Конфиденциальный канал" %}</h1>
+<p class="small">{% translate "Доступ только у уполномоченного HR. Не пересылайте содержание руководителю без согласия сотрудника." %}</p>
+<ul class="list-unstyled">{% for r in rows %}<li class="aio-card p-2 mb-2"><a href="{% url 'assistant:hr_confidential_thread' r.u.pk %}">{{ r.u.get_full_name|default:r.u.username }}</a> · {{ r.last.created_at|date:"d.m.Y H:i" }}{% if not r.last.from_hr %} · <strong>{% translate "ждёт ответа" %}</strong>{% endif %}</li>{% empty %}<li class="aio-empty p-3">{% translate "Обращений нет." %}</li>{% endfor %}</ul>
+{% endblock %}

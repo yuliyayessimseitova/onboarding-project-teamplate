@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'training:my_training' %}">← {% translate "к кейсам" %}</a></p>
+<h1>{{ text.title }}</h1>
+{% if draft %}<div class="aio-note p-2 mb-2 small">{% translate "Черновой перевод, не утверждён. Оценка выполняется по утверждённой рубрике." %}</div>{% endif %}
+<p class="aio-note p-3">{{ text.task }}</p>
+{% if rubric %}<details class="mb-3"><summary>{% translate "По каким критериям оценивается" %}</summary><ul class="small mt-2">{% for c in rubric.criteria %}<li><strong>{{ c.title }}</strong>{% if c.weight != 1 %} (×{{ c.weight }}){% endif %} — {{ c.description }}</li>{% endfor %}</ul>
+  <p class="small">{% blocktranslate with p=rubric.pass_percent %}Каждый критерий 0–4, итог в процентах; ориентир — {{ p }}%.{% endblocktranslate %}</p></details>{% endif %}
+{% if s.mode == "written" %}
+<form method="post" class="aio-card p-3 mb-3">{% csrf_token %}<label class="form-label" for="ans">{% translate "Ваш ответ" %}</label>
+  <textarea class="form-control mb-2" id="ans" name="answer" rows="6" maxlength="8000" required></textarea>
+  <button class="btn btn-primary" type="submit">{% translate "Отправить на оценку" %}</button></form>
+{% elif open_dialog %}<a class="btn btn-primary mb-3" href="{% url 'training:attempt' open_dialog.pk %}">{% translate "Продолжить диалог" %}</a>
+{% else %}<form method="post" class="mb-3">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Начать разговор с клиентом" %}</button>
+  <p class="small mt-1">{% blocktranslate with n=s.max_turns %}ИИ сыграет клиента по утверждённому сценарию. До {{ n }} ваших реплик.{% endblocktranslate %}</p></form>{% endif %}
+<h2 class="h6">{% translate "Мои попытки" %}</h2>
+<ul class="small">{% for a in attempts %}<li><a href="{% url 'training:attempt' a.pk %}">#{{ a.number }}</a> · {{ a.created_at|date:"d.m.Y H:i" }} · {{ a.get_status_display }}{% if a.final_percent is not None %} · {{ a.final_percent }}%{% endif %}</li>{% empty %}<li>{% translate "Попыток нет." %}</li>{% endfor %}</ul>
+{% endblock %}

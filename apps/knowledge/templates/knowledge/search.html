@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "База знаний" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Поиск по базе знаний" %}</h1>
+<p>{% translate "Ищем только в утверждённых документах, доступных вашей роли. Каждый результат — со ссылкой на документ, версию и страницу или раздел." %}</p>
+<form method="get" class="row g-2 align-items-end mb-3" role="search">
+  <div class="col-md-8"><label class="form-label" for="q">{% translate "Что найти" %}</label>
+    <input class="form-control" id="q" name="q" value="{{ q }}" required minlength="2"></div>
+  {% if "hr" in request.access.roles %}
+  <div class="col-auto form-check mb-2 ms-2"><input class="form-check-input" type="checkbox" id="drafts" name="drafts" value="1"{% if include_drafts %} checked{% endif %}>
+    <label class="form-check-label" for="drafts">{% translate "Искать и в черновиках (только HR)" %}</label></div>
+  {% endif %}
+  <div class="col-auto"><button class="btn btn-primary" type="submit">{% translate "Найти" %}</button></div>
+</form>
+{% if q %}
+  {% if results %}
+  <ol class="list-unstyled">
+    {% for r in results %}{% with c=r.chunk v=r.chunk.version %}
+    <li class="aio-card p-3 mb-2">
+      <a class="fw-semibold" href="{% url 'knowledge:document' v.document.pk %}{% if v.status != 'approved' %}?version={{ v.pk }}{% endif %}#chunk-{{ c.seq }}">{{ v.document.title }}</a>
+      <div class="small">{% blocktranslate with n=v.number %}версия {{ n }}{% endblocktranslate %} · {{ v.get_status_display }}{% if c.page %} · {% blocktranslate with p=c.page %}стр. {{ p }}{% endblocktranslate %}{% endif %}{% if c.section %} · {{ c.section }}{% endif %}</div>
+      <p class="mb-0 mt-1">{{ r.snippet.0 }}<mark>{{ r.snippet.1 }}</mark>{{ r.snippet.2 }}</p>
+      {% if c.instruction_like %}<p class="small mb-0 mt-1">⚠ {% translate "Фрагмент содержит фразы, похожие на команды для ИИ. Они не выполняются и считаются только текстом." %}</p>{% endif %}
+    </li>
+    {% endwith %}{% endfor %}
+  </ol>
+  {% else %}
+  <div class="aio-empty p-3">{% translate "Ничего не найдено в доступных вам утверждённых документах. Если ответа нет — обратитесь к HR или наставнику." %}</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'training:voice_consent' v.scenario.pk %}">← {% translate "к тренировке" %}</a></p>
+<h1>{{ text.title }}</h1>
+<p>{{ v.get_status_display }}{% if v.end_reason %} · {{ v.get_end_reason_display }}{% endif %}{% if v.duration_seconds %} · {{ v.duration_seconds }} {% translate "сек." %}{% endif %} · {{ v.language|upper }}</p>
+{% if v.error %}<div class="aio-card p-3 mb-3 text-danger">{{ v.error }}</div>{% endif %}
+{% if v.attempt %}<p><a class="btn btn-primary" href="{% url 'training:attempt' v.attempt.pk %}">{% translate "Открыть оценку по рубрике" %}</a></p>
+{% elif v.status == "ended" and v.end_reason != "abandoned" %}<div class="aio-empty p-3 mb-3">{% translate "Оценка готовится: сервер завершает получение реплик. Обновите страницу через минуту." %}</div>{% endif %}
+<h2 class="h6">{% translate "Расшифровка, полученная сервером" %}</h2>
+<p class="small">{% translate "Автоматическое распознавание речи, возможны ошибки. Звук не хранится." %}</p>
+{% for t in turns %}<p class="small mb-1"><span class="text-muted">{{ t.seconds }}s</span> <strong>{% if t.role == "employee" %}{% translate "Вы" %}{% else %}{% translate "Собеседник" %}{% endif %}:</strong> {{ t.text }}</p>
+{% empty %}<p class="small">{% translate "Реплик нет (разговор не состоялся или текст уже удалён по сроку хранения)." %}</p>{% endfor %}
+{% if alt %}<p class="mt-3"><a href="{% url 'training:scenario' alt.pk %}">{% translate "Текстовый вариант тренировки" %}</a></p>{% endif %}
+{% endblock %}

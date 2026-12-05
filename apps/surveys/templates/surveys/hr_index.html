@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n surveys_tags %}
+{% block title %}{% translate "Анкеты и обратная связь" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Анкеты и обратная связь" %}</h1>
+<p class="small">{% blocktranslate with days=pulse_days|join:", " %}Пульс-опрос в дни адаптации {{ days }}; в последний день вместо пульса — итоговая анкета. При досрочном завершении итоговая открывается сразу, повторно не приходит. Напоминаний нет.{% endblocktranslate %}</p>
+{% if not can_read %}<div class="aio-card p-3 mb-3 small" role="note">{% translate "У вас нет права читать индивидуальные ответы. Видны только статусы и обобщённые итоги (с порогом малой группы). Право выдаёт технический администратор." %}</div>{% endif %}
+<div class="row g-3"><div class="col-xl-6">{% translate "Пульс-опросы" as t %}{% include "surveys/_aggregate.html" with agg=pulse title=t %}</div>
+<div class="col-xl-6">{% translate "Итоговые анкеты" as t %}{% include "surveys/_aggregate.html" with agg=final title=t %}</div></div>
+{% if exit %}<section class="aio-card p-3 mb-3"><h2 class="h5">{% translate "Уход в период адаптации" %}</h2>
+  <p class="small">{% translate "Официальная причина (кадровый учёт) и ответ сотрудника хранятся и показываются раздельно." %}</p>
+  <div class="row g-3"><div class="col-md-6"><h3 class="h6">{% translate "Официальные причины" %}</h3>
+    {% if exit.official %}<ul class="small mb-0">{% for label, n in exit.official %}<li>{{ label }} — {{ n }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет данных." %}</p>{% endif %}</div>
+  <div class="col-md-6"><h3 class="h6">{% translate "Причины по словам сотрудников" %}</h3>
+    {% if exit.reported %}<ul class="small mb-0">{% for label, n in exit.reported %}<li>{{ label|lang_text:lang }} — {{ n }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет ответов." %}</p>{% endif %}</div></div>
+</section>{% endif %}
+<h2 class="h5 mt-3">{% translate "Приглашения" %}</h2>
+{% if invitations %}<div class="aio-card p-0 aio-table-wrap"><table class="table mb-0">
+  <thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Анкета" %}</th><th scope="col">{% translate "Срок" %}</th><th scope="col">{% translate "Статус" %}</th><th scope="col"><span class="visually-hidden">{% translate "Действие" %}</span></th></tr></thead>
+  <tbody>{% for inv in invitations %}<tr>
+    <td>{{ inv.episode.employee.short_name }}</td>
+    <td>{{ inv.get_kind_display }}{% if inv.day %} · {{ inv.day }}{% endif %} · v{{ inv.version.number }}</td>
+    <td>{{ inv.expires_on|date:"d.m.Y" }}</td>
+    <td>{{ inv.get_status_display }}{% if inv.cancel_reason %} <span class="small text-muted">({{ inv.cancel_reason }})</span>{% endif %}{% if inv.response.contact_request %} · <strong>{% translate "просит связаться" %}</strong>{% endif %}</td>
+    <td>{% if can_read and inv.status == "submitted" %}<a class="small" href="{% url 'surveys:hr_response' inv.pk %}">{% translate "Ответы" %}</a>{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="aio-empty p-3">{% translate "Приглашений пока нет: они появляются после подтверждённого выхода сотрудника." %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Обучение и мини-LMS" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Обучение и мини-LMS" %}</h1>
+{% if not episode %}<div class="aio-empty p-3">{% translate "Учебный маршрут появится после начала адаптации." %}</div>{% else %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <p class="small">{% translate "Ваш личный маршрут. Модуль засчитывается, когда материалы просмотрены, тесты сданы, а практику подтвердил проверяющий. Обязательные курсы пропустить нельзя." %}</p>
+    {% for r in rows %}{% with a=r.a p=r.p %}
+    <article class="aio-card p-3 mb-2">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <h2 class="h6 mb-1">{% if p.state == "locked" %}{{ r.title }}{% else %}<a href="{% url 'learning:module' a.pk %}">{{ r.title }}</a>{% endif %}
+          {% if a.module.mandatory %}<span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}</h2>
+        <span class="aio-status aio-lms-{{ p.state }}">{% include "learning/_state.html" with state=p.state %}</span>
+      </div>
+      <p class="small mb-1">{{ r.summary }}</p>
+      <progress class="aio-progress" value="{{ p.percent }}" max="100" aria-label="{% translate 'Прогресс модуля' %}">{{ p.percent }}%</progress>
+      <p class="small mb-0">{{ p.percent }}%{% if a.due_date %} · {% translate "срок" %} {{ a.due_date|date:"d.m.Y" }}{% endif %} · {{ a.get_source_display }}
+        {% if p.blocked_by %} · {% translate "откроется после" %}: {{ p.blocked_by|join:", " }}{% endif %}
+        {% if a.waived_at %} · {% translate "снят решением HR" %}: {{ a.waive_reason }}{% endif %}</p>
+    </article>{% endwith %}
+    {% empty %}<div class="aio-empty p-3">{% translate "Модули пока не назначены." %}</div>{% endfor %}
+  </div>
+  <div class="col-lg-4">{% include "learning/_summary.html" %}<a class="btn btn-outline-primary w-100" href="{% url 'learning:calendar' %}">{% translate "Календарь" %}</a></div>
+</div>{% endif %}
+{% endblock %}

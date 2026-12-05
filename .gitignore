@@ -1,0 +1,41 @@
+# Секреты и локальная конфигурация — никогда не в Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+client_secret*.json
+credentials*.json
+token*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Данные приложения (локальная БД, загрузки, бэкапы)
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+private_media/
+media/
+backups/
+staticfiles/
+
+# Служебные файлы запуска (журналы, PID, локальные учётные данные демо)
+var/
+
+# Отчёты/скриншоты проверок могут содержать данные — хранить вне Git
+test-artifacts/
+
+# Система/редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

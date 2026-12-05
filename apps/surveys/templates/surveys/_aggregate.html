@@ -1,0 +1,17 @@
+{% load i18n surveys_tags %}<section class="aio-card p-3 mb-3" aria-label="{{ title }}">
+  <h2 class="h5">{{ title }}</h2>
+  {% if agg.suppressed %}
+    <div class="aio-empty p-3">{% blocktranslate with n=agg.responses m=agg.min_group %}Ответов: {{ n }}. Итоги скрыты, пока ответивших меньше {{ m }}, — чтобы нельзя было узнать ответы отдельного человека.{% endblocktranslate %}</div>
+  {% elif not agg.rows %}
+    <div class="aio-empty p-3">{% translate "Ответов пока нет." %}</div>
+  {% else %}
+  <p class="small">{% blocktranslate with n=agg.responses %}Ответов: {{ n }}. Пропуск, «неприменимо» и «предпочитаю не отвечать» в среднее не входят.{% endblocktranslate %}</p>
+  <div class="aio-table-wrap"><table class="table table-sm mb-0">
+    <thead><tr><th scope="col">{% translate "Вопрос" %}</th><th scope="col">{% translate "Среднее (1–5)" %}</th><th scope="col">{% translate "Ответили" %}</th><th scope="col">{% translate "Неприменимо / не ответили / пропуск" %}</th></tr></thead>
+    <tbody>{% for r in agg.rows %}<tr>
+      <td>{{ r.text|lang_text:lang }}</td>
+      <td>{% if r.type == "scale" %}{{ r.avg|default_if_none:"—" }}{% else %}{% translate "да" %} {{ r.yes }} · {% translate "пока нет" %} {{ r.no }}{% endif %}</td>
+      <td>{{ r.answered }}</td><td>{{ r.na }} / {{ r.prefer_not }} / {{ r.skipped }}</td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% endif %}
+</section>

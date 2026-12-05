@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "ИИ-помощник" %}{% endblock %}
+{% block content %}
+<h1>{% translate "ИИ-помощник" %}</h1>
+<p class="small">{% translate "Отвечаю только по утверждённым документам, к которым у вас есть доступ, и по вашему плану. Если ответа нет — создам запрос в HR. История чата видна только вам." %}
+  <a href="{% url 'assistant:my_requests' %}">{% translate "Мои запросы" %}</a>{% if is_employee %} · <a href="{% url 'assistant:confidential' %}">{% translate "Конфиденциально в HR" %}</a>{% endif %}</p>
+<div class="aio-chat mb-3">
+{% for m in history %}
+  <div class="aio-card p-2 mb-2 {% if m.role == 'user' %}aio-chat-user{% else %}aio-chat-bot{% endif %}">
+    <div class="small text-muted">{% if m.role == "user" %}{% translate "Вы" %}{% else %}{% translate "Помощник" %} · {{ m.get_outcome_display }}{% endif %} · {{ m.created_at|date:"d.m.Y H:i" }}</div>
+    <div>{{ m.text|linebreaksbr }}</div>
+    {% if m.sources %}<div class="small mt-1">{% translate "Источники" %}: {% for s in m.sources %}{% if s.document %}<a href="{% url 'knowledge:document' s.document %}">{{ s.title }}</a> (v{{ s.version }}{% if s.page %}, {% translate "стр." %} {{ s.page }}{% endif %}){% else %}{{ s.title }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}</div>{% endif %}
+    {% if m.help_request %}<div class="small mt-1">{% translate "Создан запрос в HR" %} · {{ m.help_request.get_status_display }}</div>{% endif %}
+  </div>
+{% empty %}<div class="aio-empty p-3">{% translate "Задайте вопрос — например, «как получить пропуск» или «что у меня на этой неделе»." %}</div>{% endfor %}
+</div>
+<form method="post" class="aio-card p-3">{% csrf_token %}
+  <label class="form-label" for="q">{% translate "Ваш вопрос" %}</label>
+  <textarea class="form-control mb-2" id="q" name="question" rows="2" maxlength="2000" required></textarea>
+  <button class="btn btn-primary" type="submit">{% translate "Спросить" %}</button>
+</form>
+{% endblock %}

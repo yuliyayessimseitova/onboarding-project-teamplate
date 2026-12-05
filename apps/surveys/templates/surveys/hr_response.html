@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ответы анкеты" %}{% endblock %}
+{% block content %}
+<h1>{{ inv.get_kind_display|capfirst }} · {{ inv.episode.employee.full_name }}</h1>
+<p class="small">{% translate "Конфиденциально: просмотр записан в журнал. Не пересылайте ответы руководителю." %} {% translate "Отправлено" %}: {{ response.submitted_at|date:"d.m.Y H:i" }} · {% translate "язык" %}: {{ response.language }}{% if response.contact_request %} · <strong>{% translate "просит связаться" %}</strong>{% endif %}</p>
+{% if termination %}<section class="aio-card p-3 mb-3"><h2 class="h6">{% translate "Официальные данные (кадровый учёт)" %}</h2>
+  <p class="small mb-0">{{ termination.date|date:"d.m.Y" }} · {{ termination.get_reason_display }} · {{ termination.get_voluntary_display }}</p></section>
+<h2 class="h6">{% translate "Ответ сотрудника (самоотчёт)" %}</h2>{% endif %}
+{% for q in questions %}{% include "surveys/_question.html" with readonly=True %}{% endfor %}
+<a href="{% url 'surveys:hr_index' %}">{% translate "К анкетам" %}</a>
+{% endblock %}

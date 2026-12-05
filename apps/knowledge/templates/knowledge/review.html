@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ежемесячная проверка" %}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'knowledge:documents' %}">{% translate "База знаний" %}</a> /</nav>
+<h1>{% translate "Ежемесячная проверка справочников и документов" %}</h1>
+<p>{% blocktranslate with d=first_day %}Проверка формируется автоматически в первый рабочий день месяца ({{ d }} в этом месяце). Повторный запуск не создаёт дублей. Пока пункты не разобраны, напоминание повторяется раз в 5 дней.{% endblocktranslate %}</p>
+<form method="post" class="mb-3">{% csrf_token %}<button class="btn btn-outline-primary" name="action" value="run" type="submit">{% translate "Сформировать проверку за текущий месяц сейчас" %}</button></form>
+{% if current %}
+<h2>{% blocktranslate with p=current.period %}Проверка за {{ p }}{% endblocktranslate %}</h2>
+<p>{% blocktranslate with d=current.run_date n=current.pending.count r=current.reminder_count %}Сформирована {{ d }} · ожидают: {{ n }} · напоминаний: {{ r }}{% endblocktranslate %}{% if current.closed_at %} · {% translate "все пункты разобраны" %}{% endif %}</p>
+{% if items %}
+<div class="aio-card p-0 aio-table-wrap">
+  <table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "Что" %}</th><th scope="col">{% translate "Причина" %}</th><th scope="col" class="aio-nowrap">{% translate "Статус" %}</th><th scope="col">{% translate "Действия" %}</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.label }}</td>
+        <td>{{ item.get_reason_display }}</td>
+        <td class="aio-nowrap">{{ item.get_status_display }}{% if item.assigned_to %} · {{ item.assigned_to.short_name }}{% endif %}{% if item.acted_by %}<div class="small">{{ item.acted_by }} · {{ item.acted_at|date:"d.m.Y H:i" }}</div>{% endif %}</td>
+        <td>
+          {% if item.status == "pending" %}
+          <form method="post" action="{% url 'knowledge:review_item' item.pk %}" class="d-flex flex-wrap gap-1 align-items-center">{% csrf_token %}
+            <button class="btn btn-primary btn-sm" name="action" value="checked" type="submit">{% translate "Проверено" %}</button>
+            <button class="btn btn-outline-primary btn-sm" name="action" value="update" type="submit">{% translate "Обновить" %}</button>
+            <label class="visually-hidden" for="as{{ item.pk }}">{% translate "Владелец" %}</label>
+            <select class="form-select form-select-sm w-auto" id="as{{ item.pk }}" name="assignee">{% for e in employees %}<option value="{{ e.pk }}">{{ e.short_name }}</option>{% endfor %}</select>
+            <button class="btn btn-outline-primary btn-sm" name="action" value="assign" type="submit">{% translate "Назначить владельцу" %}</button>
+          </form>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<div class="aio-empty p-3">{% translate "Замечаний нет: всё актуально." %}</div>{% endif %}
+{% else %}
+<div class="aio-empty p-3">{% translate "Проверок ещё не было." %}</div>
+{% endif %}
+{% if history %}<h2 class="mt-4">{% translate "Предыдущие проверки" %}</h2>
+<ul>{% for r in history %}<li>{{ r.period }} · {% blocktranslate with n=r.items.count %}пунктов: {{ n }}{% endblocktranslate %}{% if r.closed_at %} · {% translate "закрыта" %}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

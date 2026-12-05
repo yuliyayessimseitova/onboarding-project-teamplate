@@ -1,0 +1,1 @@
+{% load i18n %}{% for r in meetings %}<li class="mb-1"><a href="{% url 'mentoring:meeting' r.m.pk %}">{{ r.m.topic }}</a> · {{ r.m.contact.full_name }} · {{ r.m.starts_at|date:"d.m.Y H:i" }} · {{ r.status.label }}</li>{% empty %}<li>{% translate "Встреч пока нет." %}</li>{% endfor %}

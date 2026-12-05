@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Конфиденциально в HR" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Конфиденциально в HR" %}</h1>
+<p class="small">{% translate "Сообщения видит только уполномоченный HR. Руководитель и наставник их не видят, ИИ их не читает." %}</p>
+{% for m in thread %}<div class="aio-card p-2 mb-2 {% if m.from_hr %}aio-chat-bot{% else %}aio-chat-user{% endif %}"><div class="small text-muted">{% if m.from_hr %}HR{% else %}{% translate "Вы" %}{% endif %} · {{ m.created_at|date:"d.m.Y H:i" }}</div>{{ m.text|linebreaksbr }}</div>
+{% empty %}<div class="aio-empty p-3 mb-3">{% translate "Сообщений пока нет." %}</div>{% endfor %}
+<form method="post" class="aio-card p-3">{% csrf_token %}<label class="form-label" for="ct">{% translate "Сообщение" %}</label>
+  <textarea class="form-control mb-2" id="ct" name="text" rows="3" maxlength="4000" required></textarea>
+  <button class="btn btn-primary" type="submit">{% translate "Отправить" %}</button></form>
+{% endblock %}

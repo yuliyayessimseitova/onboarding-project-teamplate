@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ role_title }}{% endblock %}
+{% block content %}
+<h1>{% translate "Требует действия" %}</h1>
+{% for d in acting %}<div class="aio-note p-2 mb-2 small">{% blocktranslate with p=d.principal.full_name s=d.starts|date:"d.m.Y" e=d.ends|date:"d.m.Y" %}Вы замещаете {{ p }} с {{ s }} по {{ e }}.{% endblocktranslate %} {% translate "Полномочия" %}: {% for s in d.scope %}{% for k, v in scopes.items %}{% if k == s %}{{ v }}{% endif %}{% endfor %}{% if not forloop.last %}, {% endif %}{% endfor %}.</div>{% endfor %}
+{% if overdue %}<p class="text-danger small">{% blocktranslate with n=overdue %}Просроченных обязательных задач в команде: {{ n }}.{% endblocktranslate %}</p>{% endif %}
+{% for i in items %}
+<section class="aio-card p-3 mb-2">
+  <div class="d-flex flex-wrap justify-content-between gap-2"><strong>{{ i.who.full_name }}</strong><span class="aio-status aio-q-{{ i.kind }}">{% include "mentoring/_kind.html" with kind=i.kind %}</span></div>
+  {% if i.kind == "plan" %}
+    <p class="small mb-1">{{ i.title }} · {% blocktranslate with v=i.version d=i.date|date:"d.m.Y" %}версия {{ v }}, срок {{ d }}{% endblocktranslate %}</p>
+    <a class="btn btn-primary btn-sm" href="{% url 'plans:detail' i.obj.pk %}">{% translate "Открыть план и решить" %}</a>
+  {% elif i.kind == "task" %}
+    <p class="small mb-1">{{ i.title }}</p><blockquote class="aio-note p-2 small mb-2">{{ i.obj.evidence_text|linebreaksbr }}</blockquote>
+    <form method="post" action="{% url 'plans:task_confirm' i.obj.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <label class="form-label small" for="tc-{{ i.obj.pk }}">{% translate "Комментарий (обязателен при возврате)" %}</label><input class="form-control form-control-sm mb-1" id="tc-{{ i.obj.pk }}" name="comment">
+      <div class="d-flex gap-2"><button class="btn btn-primary btn-sm" name="decision" value="approve" type="submit">{% translate "Подтвердить" %}</button><button class="btn btn-outline-primary btn-sm" name="decision" value="return" type="submit">{% translate "Вернуть" %}</button></div></form>
+  {% elif i.kind == "blocker" %}
+    <p class="small mb-1">{{ i.title }}</p><p class="small text-danger mb-1">{{ i.obj.blocker_text }}</p>
+    <form method="post" action="{% url 'plans:task_blocker' i.obj.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><input type="hidden" name="action" value="resolve">
+      <label class="form-label small" for="bc-{{ i.obj.pk }}">{% translate "Как решено" %}</label><input class="form-control form-control-sm mb-1" id="bc-{{ i.obj.pk }}" name="comment" required>
+      <button class="btn btn-primary btn-sm" type="submit">{% translate "Снять блокер" %}</button></form>
+  {% elif i.kind == "practice" %}
+    <p class="small mb-1">{{ i.title }}</p><a class="btn btn-primary btn-sm" href="{% url 'learning:review_queue' %}">{% translate "Проверить практику" %}</a>
+  {% elif i.kind == "case" %}
+    <p class="small mb-1">{{ i.title }} · {{ i.obj.get_status_display }}{% if i.obj.appeal %} · {% translate "апелляция" %}{% endif %}</p><a class="btn btn-primary btn-sm" href="{% url 'training:attempt' i.obj.pk %}">{% translate "Проверить кейс" %}</a>
+  {% elif i.kind == "network" %}
+    <p class="small mb-1">{% blocktranslate with n=i.title %}Контактов в предложенной карте: {{ n }}{% endblocktranslate %}</p><a class="btn btn-primary btn-sm" href="{% url 'mentoring:team_network' i.obj.episode_id %}">{% translate "Проверить и утвердить карту" %}</a>
+  {% else %}
+    <p class="small mb-1">{{ i.title }} · {{ i.obj.starts_at|date:"d.m.Y H:i" }}</p><a class="btn btn-primary btn-sm" href="{% url 'mentoring:meeting' i.obj.pk %}">{% if i.kind == "meeting_dispute" %}{% translate "Уточнить" %}{% else %}{% translate "Подтвердить факт встречи" %}{% endif %}</a>
+  {% endif %}
+</section>
+{% empty %}<div class="aio-empty p-3">{% translate "Сейчас нет задач, требующих вашего действия." %}</div>{% endfor %}
+<section class="mt-4" aria-labelledby="team-title">
+  <h2 id="team-title">{{ team_title }}</h2>
+  {% if episodes %}<div class="row g-3">{% for episode in episodes %}<div class="col-md-6 col-xl-4"><div class="aio-card p-3 h-100">
+    <h3 class="h6 mb-1"><a href="{% url 'accounts:person_detail' episode.employee.pk %}">{{ episode.employee.full_name }}</a></h3>
+    <p class="mb-2 small">{{ episode.employee.position_title|default:"—" }}</p>{% include "includes/status_badge.html" %}
+    {% with day=episode.adaptation_day %}{% if day %}<p class="mb-0 mt-2 small">{% blocktranslate %}День адаптации: {{ day }}{% endblocktranslate %}</p>{% elif episode.planned_start_date %}<p class="mb-0 mt-2 small">{% translate "Плановый выход:" %} {{ episode.planned_start_date }}</p>{% endif %}{% endwith %}
+    {% if episode.manager_id == request.access.employee.pk %}<p class="mb-0 mt-2 small"><a href="{% url 'mentoring:team_network' episode.pk %}">{% translate "Карта знакомств" %}</a></p>{% endif %}
+  </div></div>{% endfor %}</div>
+  {% else %}<div class="aio-empty p-3">{% translate "За вами пока не закреплены сотрудники в адаптации." %}</div>{% endif %}
+</section>
+{% endblock %}

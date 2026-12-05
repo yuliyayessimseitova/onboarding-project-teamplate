@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{{ content.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'learning:my_learning' %}">← {% translate "к обучению" %}</a></p>
+<h1>{{ content.title }}</h1>
+<p>{{ content.summary }} · <span class="aio-status aio-lms-{{ p.state }}">{% include "learning/_state.html" with state=p.state %}</span> · {{ p.percent }}% · {% blocktranslate with n=a.version.number %}версия {{ n }}{% endblocktranslate %}</p>
+{% if draft %}<div class="aio-card p-2 mb-3 aio-note">{% translate "Это черновой перевод, он ещё не утверждён. Утверждённый оригинал — на русском." %} <a href="?orig=1">{% translate "Открыть оригинал" %}</a></div>{% endif %}
+{% if p.state == "locked" %}<div class="aio-empty p-3 mb-3">{% translate "Модуль откроется после" %}: {{ p.blocked_by|join:", " }}</div>{% endif %}
+{% for item in steps %}{% with s=item.step st=item.state %}
+<section class="aio-card p-3 mb-3" aria-labelledby="st-{{ s.key }}">
+  <h2 id="st-{{ s.key }}" class="h5">{{ forloop.counter }}. {{ s.title }} {% if st.done %}<span class="aio-status aio-lms-completed">{% if s.type == "practice" %}{% translate "подтверждено" %}{% elif s.type == "quiz" or s.type == "case" %}{% translate "сдано" %}{% else %}{% translate "просмотрено" %}{% endif %}</span>{% endif %}</h2>
+  {% if s.type == "video" %}
+    <video class="aio-video" controls preload="metadata" aria-label="{{ s.title }}">
+      <source src="{% static s.src|add:'.webm' %}" type="video/webm"><source src="{% static s.src|add:'.mp4' %}" type="video/mp4">
+      <track kind="captions" srclang="ru" label="Русский" src="{% static s.src|add:'.ru.vtt' %}"{% if video_lang == "ru" %} default{% endif %}>
+      <track kind="captions" srclang="kk" label="Қазақша" src="{% static s.src|add:'.kk.vtt' %}"{% if video_lang == "kk" %} default{% endif %}>
+      <track kind="captions" srclang="en" label="English" src="{% static s.src|add:'.en.vtt' %}"{% if video_lang == "en" %} default{% endif %}>
+      {% translate "Ваш браузер не воспроизводит видео." %}
+    </video>
+    <p class="small mt-1">{% translate "Видео без звука, смысл — в субтитрах (кнопка CC)." %}</p>
+  {% elif s.type == "text" %}
+    {% for para in s.body %}<p>{{ para }}</p>{% endfor %}
+  {% endif %}
+  {% if s.type == "video" or s.type == "text" %}{% if not st.done and p.state != "locked" %}
+    <form method="post" action="{% url 'learning:view_step' a.pk s.key %}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Я изучил(а) материал" %}</button></form>
+  {% endif %}{% endif %}
+
+  {% if s.type == "quiz" or s.type == "case" %}
+    {% if s.scenario %}<p class="aio-note p-2">{{ s.scenario }}</p>{% endif %}
+    {% if st.attempts %}<p class="small">{% if st.done %}{% blocktranslate with n=st.attempts b=st.best_score %}Попыток: {{ n }}, лучший результат: {{ b }}%.{% endblocktranslate %}{% else %}{% blocktranslate with n=st.attempts b=st.best_score left=st.attempts_left %}Попыток: {{ n }}, лучший результат: {{ b }}%, осталось попыток: {{ left }}.{% endblocktranslate %}{% endif %}</p>{% endif %}
+    {% if s.type == "case" %}{% for key, rows in explain.items %}{% if key == s.key %}<ul class="small">{% for r in rows %}<li>{% if r.ok %}✓{% else %}✗{% endif %} {{ r.text }}{% if r.explain %} — {{ r.explain }}{% endif %}</li>{% endfor %}</ul>{% endif %}{% endfor %}{% endif %}
+    {% if not st.done and st.attempts_left and p.state != "locked" %}
+    <form method="post" action="{% url 'learning:quiz' a.pk s.key %}">{% csrf_token %}
+      {% for qn in s.questions %}<fieldset class="mb-2"><legend class="h6">{{ qn.text }}</legend>
+        {% for o in qn.options %}<div class="form-check"><input class="form-check-input" type="radio" name="q-{{ qn.key }}" id="{{ s.key }}-{{ qn.key }}-{{ o.key }}" value="{{ o.key }}" required><label class="form-check-label" for="{{ s.key }}-{{ qn.key }}-{{ o.key }}">{{ o.text }}</label></div>{% endfor %}
+      </fieldset>{% endfor %}
+      <button class="btn btn-primary btn-sm" type="submit">{% translate "Проверить ответы" %}</button>
+    </form>
+    {% elif not st.done and not st.attempts_left %}<p class="text-danger small mb-0">{% translate "Попытки закончились. Пройдите назначенный дополнительный материал или обратитесь к наставнику." %}</p>{% endif %}
+  {% endif %}
+
+  {% if s.type == "practice" %}
+    <p>{{ s.task }}</p><p class="small">{% translate "Критерий" %}: {{ s.criteria }}</p>
+    {% for key, sub in subs.items %}{% if key == s.key %}<div class="aio-note p-2 mb-2 small">{% translate "Ваша работа" %} ({{ sub.created_at|date:"d.m.Y H:i" }}): {{ sub.get_status_display }}{% if sub.review_comment %} · {% translate "комментарий" %}: {{ sub.review_comment }}{% endif %}</div>{% endif %}{% endfor %}
+    {% if not st.done and st.detail != "submitted" and p.state != "locked" %}
+    <form method="post" action="{% url 'learning:practice' a.pk s.key %}">{% csrf_token %}
+      <label class="form-label small" for="pr-{{ s.key }}">{% translate "Опишите, что сделано (подтверждает проверяющий)" %}</label>
+      <textarea class="form-control mb-2" id="pr-{{ s.key }}" name="text" rows="3" minlength="20" required></textarea>
+      <button class="btn btn-primary btn-sm" type="submit">{% translate "Отправить на проверку" %}</button></form>
+    {% endif %}
+  {% endif %}
+</section>{% endwith %}{% endfor %}
+{% endblock %}

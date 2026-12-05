@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Анкета при уходе" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Анкета при уходе" %}</h1>
+<div class="aio-empty p-3">
+{% if reason == "thanks" %}{% translate "Спасибо! Ответ сохранён. Ссылка больше не действует." %}
+{% elif reason == "submitted" %}{% translate "По этой ссылке ответ уже отправлен. Повторная отправка не принимается." %}
+{% elif reason == "declined" %}{% translate "Анкета закрыта по вашему решению. Напоминаний не будет." %}
+{% elif reason == "expired" %}{% translate "Срок действия ссылки истёк." %}
+{% elif reason == "cancelled" %}{% translate "Анкета отменена." %}
+{% else %}{% translate "Ссылка недействительна." %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ content.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'learning:hr_modules' %}">← {% translate "к модулям" %}</a></p>
+<h1>{{ content.title }}</h1>
+<p>{% blocktranslate with n=version.number %}Версия {{ n }}{% endblocktranslate %} · {{ version.get_status_display }}{% if version.approved_at %} · {{ version.approved_at|date:"d.m.Y" }}{% endif %}{% if version.note %} · {{ version.note }}{% endif %}</p>
+<div class="d-flex flex-wrap gap-2 mb-2">{% for v in versions %}<a class="btn btn-sm {% if v.number == version.number %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?v={{ v.number }}&amp;lang={{ lang }}">v{{ v.number }} · {{ v.get_status_display }}</a>{% endfor %}</div>
+<div class="d-flex flex-wrap gap-2 mb-3">{% for l in langs %}<a class="btn btn-sm {% if l == lang %}btn-primary{% else %}btn-outline-primary{% endif %}" href="?v={{ version.number }}&amp;lang={{ l }}">{{ l|upper }}</a>{% endfor %}</div>
+{% if draft_translation %}<div class="aio-note p-2 mb-3">{% translate "Черновой перевод — не утверждён. Сотрудник видит пометку и ссылку на оригинал." %}</div>{% endif %}
+{% if version.status == "draft" %}
+<form method="post" class="aio-card p-3 mb-3">{% csrf_token %}<input type="hidden" name="number" value="{{ version.number }}">
+  <p class="mb-2">{% translate "Проверьте материал и банк вопросов. После утверждения новые назначения получат эту версию; начатые продолжат свою." %}</p>
+  <div class="d-flex gap-2"><button class="btn btn-primary" name="decision" value="approve" type="submit">{% blocktranslate with n=version.number %}Утвердить версию {{ n }}{% endblocktranslate %}</button>
+  <button class="btn btn-outline-danger" name="decision" value="reject" type="submit">{% translate "Отклонить" %}</button></div>
+</form>{% endif %}
+{% for s in content.steps %}
+<section class="aio-card p-3 mb-2"><h2 class="h6">{{ forloop.counter }}. {{ s.title }} <span class="small text-muted">({{ s.type }})</span></h2>
+  {% for para in s.body %}<p class="mb-1">{{ para }}</p>{% endfor %}
+  {% if s.scenario %}<p class="aio-note p-2">{{ s.scenario }}</p>{% endif %}
+  {% if s.questions %}<p class="small">{% blocktranslate with p=s.pass_score n=s.max_attempts %}Порог {{ p }}%, попыток {{ n }}. Правильный ответ отмечен ✓ (видит только HR).{% endblocktranslate %}</p>
+  <ol class="small">{% for qn in s.questions %}<li>{{ qn.text }}<ul>{% for o in qn.options %}<li>{% if o.key == qn.answer %}✓ {% endif %}{{ o.text }}</li>{% endfor %}</ul></li>{% endfor %}</ol>{% endif %}
+  {% if s.task %}<p class="mb-1">{{ s.task }}</p><p class="small mb-0">{% translate "Критерий" %}: {{ s.criteria }} · {% translate "проверяет" %}: {% if s.reviewer == "manager" %}{% translate "руководитель" %}{% else %}{% translate "наставник" %}{% endif %}</p>{% endif %}
+</section>{% endfor %}
+{% endblock %}

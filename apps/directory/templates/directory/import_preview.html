@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Предпросмотр импорта" %}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'directory:index' %}">{% translate "Справочники" %}</a> / <a href="{% url 'directory:list' spec.slug %}">{{ spec.title }}</a> /</nav>
+<h1>{% translate "Предпросмотр импорта (пробный прогон)" %}</h1>
+<p>{{ batch.get_source_display }}: {{ batch.source_name }} · {% blocktranslate with n=batch.rows|length %}строк: {{ n }}{% endblocktranslate %}</p>
+<div class="row g-2 mb-3">
+  <div class="col-6 col-md"><div class="aio-card aio-kpi p-2"><div class="aio-kpi-value">{{ summary.create }}</div>{% translate "будет создано" %}</div></div>
+  <div class="col-6 col-md"><div class="aio-card aio-kpi p-2"><div class="aio-kpi-value">{{ summary.update }}</div>{% translate "будет изменено" %}</div></div>
+  <div class="col-6 col-md"><div class="aio-card aio-kpi p-2"><div class="aio-kpi-value">{{ summary.unchanged }}</div>{% translate "без изменений" %}</div></div>
+  <div class="col-6 col-md"><div class="aio-card aio-kpi p-2"><div class="aio-kpi-value">{{ summary.conflict }}</div>{% translate "отличаются от текущих" %}</div></div>
+  <div class="col-6 col-md"><div class="aio-card aio-kpi p-2"><div class="aio-kpi-value">{{ summary.error }}</div>{% translate "с ошибками" %}</div></div>
+</div>
+{% for e in global_errors %}<div class="alert alert-danger" role="alert">{{ e }}</div>{% endfor %}
+<form method="post" class="aio-card p-3 mb-3">{% csrf_token %}
+  <h2 class="h5">{% translate "Сопоставление колонок" %}</h2>
+  <div class="row g-2">
+    {% for f, selected in mapping_rows %}
+    <div class="col-sm-6 col-lg-4">
+      <label class="form-label small" for="map_{{ f.name }}">{{ f.label|capfirst }}{% if f.required %} *{% endif %}</label>
+      <select class="form-select form-select-sm" id="map_{{ f.name }}" name="map_{{ f.name }}">
+        <option value="">— {% translate "не загружать" %} —</option>
+        {% for idx, header in header_options %}<option value="{{ idx }}"{% if idx == selected %} selected{% endif %}>{{ header|default:"(пусто)" }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="form-check mt-3">
+    <input class="form-check-input" type="checkbox" name="allow_updates" value="1" id="allow_updates"{% if batch.allow_updates %} checked{% endif %}>
+    <label class="form-check-label" for="allow_updates">{% translate "Разрешить обновление существующих записей (изменения показаны ниже)" %}</label>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button class="btn btn-outline-primary" type="submit" name="action" value="check">{% translate "Проверить снова" %}</button>
+    <button class="btn btn-primary" type="submit" name="action" value="apply"{% if global_errors %} disabled{% endif %}>{% translate "Применить (строки с ошибками будут пропущены)" %}</button>
+    <button class="btn btn-outline-primary" type="submit" name="action" value="cancel">{% translate "Отменить" %}</button>
+  </div>
+</form>
+{% include "directory/_import_rows.html" with results=results %}
+{% endblock %}

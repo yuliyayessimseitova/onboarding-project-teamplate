@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Прогресс обучения" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Прогресс обучения" %}</h1>
+<p class="small">{% translate "Список по алфавиту. Сотрудники не сравниваются между собой." %}</p>
+<div class="aio-card p-0 aio-table-wrap"><table class="table mb-0">
+  <thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Обязательные модули" %}</th><th scope="col">{% translate "Все модули" %}</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td><a href="{% url 'learning:hr_person' r.e.pk %}">{{ r.e.employee.full_name }}</a><div class="small">{{ r.e.get_status_display }}</div></td>
+    <td>{{ r.mandatory_done }} / {{ r.mandatory }}</td><td>{{ r.done }} / {{ r.assigned }}</td></tr>
+  {% empty %}<tr><td colspan="3">{% translate "Нет сотрудников в адаптации." %}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

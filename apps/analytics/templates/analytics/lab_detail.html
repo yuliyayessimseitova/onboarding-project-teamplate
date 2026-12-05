@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ i.title }}{% endblock %}
+{% block content %}
+<h1>{{ i.title }}</h1>
+<p>{{ i.get_status_display }} · {{ i.scope }}</p>
+<div class="row g-3">
+<section class="col-lg-6"><div class="aio-card p-3 h-100 small">
+  <p><strong>{% translate "Факты" %}:</strong> {{ i.facts }}</p>
+  <p><strong>{% translate "Качество данных и выборка" %}:</strong> {{ i.data_quality }}</p>
+  <p><strong>{% translate "Альтернативные объяснения" %}:</strong> {{ i.alternatives|default:"—" }}</p>
+  <p><strong>{% translate "Гипотеза" %}:</strong> {{ i.hypothesis }}</p>
+  <p><strong>{% translate "Изменение" %}:</strong> {{ i.action }}</p>
+  <p class="mb-0"><strong>{% translate "Метрика" %}:</strong> {{ metric_label }} · <strong>{% translate "Критерий успеха" %}:</strong> {{ i.success_criterion }}<br>
+  {% translate "До" %}: {{ i.baseline_from|date:"d.m.Y"|default:"—" }} — {{ i.baseline_to|date:"d.m.Y"|default:"—" }} · {% translate "После" %}: {{ i.test_from|date:"d.m.Y"|default:"—" }} — {{ i.test_to|date:"d.m.Y"|default:"—" }}</p>
+</div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100">
+  {% if i.result %}<h2 class="h6">{% translate "Сравнение когорт" %} ({{ i.result.as_of }})</h2>
+  <table class="table table-sm"><thead><tr><th scope="col"></th><th scope="col">{% translate "Значение" %}</th><th scope="col">n</th><th scope="col">{% translate "незрелые" %}</th></tr></thead>
+  <tbody><tr><th scope="row">{% translate "До" %}</th><td>{{ i.result.before.value|default_if_none:"N/A" }}</td><td>{{ i.result.before.n }}</td><td>{{ i.result.before.immature }}</td></tr>
+  <tr><th scope="row">{% translate "После" %}</th><td>{{ i.result.after.value|default_if_none:"N/A" }}</td><td>{{ i.result.after.n }}</td><td>{{ i.result.after.immature }}</td></tr></tbody></table>
+  <p class="small">{% translate "Разница" %}: {{ i.result.delta|default_if_none:"N/A" }}{% if i.result.lower_is_better %} ({% translate "меньше — лучше" %}){% endif %}. {% translate "Это сравнение, а не доказательство причины." %}</p>
+  {% for w in i.result.warnings %}<p class="small text-danger mb-1">{{ w }}</p>{% endfor %}
+  {% else %}<p class="small">{% translate "Сравнение появится после согласования и оценки." %}</p>{% endif %}
+  <div class="d-flex flex-wrap gap-2 mt-2">
+  {% if i.status == "draft" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="approve"><button class="btn btn-sm btn-primary" type="submit">{% translate "Согласовать эксперимент" %}</button></form>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="reject"><button class="btn btn-sm btn-outline-secondary" type="submit">{% translate "Отклонить" %}</button></form>{% endif %}
+  {% if i.status == "approved" or i.status == "running" or i.status == "evaluated" %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="evaluate"><button class="btn btn-sm btn-outline-primary" type="submit">{% translate "Сравнить когорты" %}</button></form>{% endif %}
+  </div>
+  {% if i.status == "evaluated" %}<form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="action" value="conclude">
+    <label class="form-label small" for="concl">{% translate "Вывод (пишет человек; изменение шаблона — только после утверждения)" %}</label>
+    <textarea class="form-control form-control-sm mb-1" id="concl" name="text" rows="3">{{ i.conclusion }}</textarea>
+    <button class="btn btn-sm btn-primary" type="submit">{% translate "Сохранить вывод" %}</button></form>{% endif %}
+</div></section></div>
+<p class="mt-3"><a href="{% url 'analytics:lab' %}">{% translate "К лаборатории" %}</a></p>
+{% endblock %}

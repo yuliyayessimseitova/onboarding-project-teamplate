@@ -1,0 +1,9 @@
+{% load i18n plans_tags %}{% if change %}
+{% if change.empty %}<p class="small mb-0">{% translate "Отличий нет." %}</p>{% else %}
+<ul class="list-unstyled small mb-0">
+  {% if change.duration %}<li>{% translate "Срок адаптации" %}: {{ change.duration.0 }} → {{ change.duration.1 }}</li>{% endif %}
+  {% for t in change.added %}<li class="aio-diff-add">+ {{ t.task_id }} · {% translate "день" %} {{ t.due_day }} · {{ t.title }}</li>{% endfor %}
+  {% for t in change.removed %}<li class="aio-diff-del">− {{ t.task_id }} · {{ t.title }}{% if t.mandatory %} <strong>({% translate "обязательное" %})</strong>{% endif %}</li>{% endfor %}
+  {% for c in change.changed %}<li>~ {{ c.task.task_id }} · {{ c.task.title }}:
+    {% for f in c.fields %}{{ f.0|field_label }}: <span class="aio-diff-del">{{ f.1|default_if_none:"—" }}</span> → <span class="aio-diff-add">{{ f.2|default_if_none:"—" }}</span>{% if not forloop.last %}; {% endif %}{% endfor %}</li>{% endfor %}
+</ul>{% endif %}{% endif %}

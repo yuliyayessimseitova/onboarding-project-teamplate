@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n analytics_tags %}
+{% block title %}{% translate "Сигналы риска и вмешательства" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Сигналы риска и вмешательства" %}</h1>
+<p class="small">{% translate "Это сигналы процесса по фактам (сроки, доступы, блокеры), а не оценка человека. Сначала проверяем ресурсы и организацию. Закрыть сигнал можно только после действия и подтверждённого эффекта." %}</p>
+<form method="post" class="mb-3">{% csrf_token %}<button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Проверить правила сейчас" %}</button></form>
+<h2 class="h5">{% translate "Открытые" %}</h2>
+{% if open %}<div class="aio-card p-0 aio-table-wrap mb-3"><table class="table table-sm mb-0"><thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Сигнал" %}</th><th scope="col">{% translate "Критичность" %}</th><th scope="col">{% translate "Статус" %}</th><th scope="col">{% translate "Проверить до" %}</th></tr></thead>
+<tbody>{% for r in open %}<tr><td><a href="{% url 'analytics:risk_detail' r.pk %}">{{ r.episode.employee.full_name }}</a></td><td>{{ labels|get:r.signal|default:r.signal }}</td><td>{{ r.get_severity_display }}</td><td>{{ r.get_status_display }}</td><td>{{ r.check_on|date:"d.m.Y" }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="aio-empty p-3 mb-3">{% translate "Открытых сигналов нет." %}</div>{% endif %}
+{% if closed %}<h2 class="h5">{% translate "Закрытые" %}</h2><ul class="small">{% for r in closed %}<li><a href="{% url 'analytics:risk_detail' r.pk %}">{{ r.episode.employee.full_name }}</a> · {{ r.get_status_display }} · {{ r.closed_on|date:"d.m.Y" }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

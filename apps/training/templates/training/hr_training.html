@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Кейсы и рубрики" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Кейсы и рубрики" %}</h1>
+<p class="small">{% translate "Оценка ведётся только по утверждённой версии рубрики. Эталонные примеры помогают ИИ калибровать предварительную оценку." %}</p>
+{% for r in rubrics %}<section class="aio-card p-3 mb-3"><h2 class="h5">{{ r.title }}</h2>
+  {% for v in r.versions.all %}<div class="mb-2"><strong>v{{ v.number }}</strong> · {{ v.get_status_display }} · {% blocktranslate with p=v.pass_percent %}ориентир {{ p }}%{% endblocktranslate %}
+    <ul class="small mb-1">{% for c in v.criteria %}<li>{{ c.title }}{% if c.weight != 1 %} (×{{ c.weight }}){% endif %} — {{ c.description }}</li>{% endfor %}</ul>
+    {% if v.examples %}<div class="small">{% blocktranslate with n=v.examples|length %}Эталонных примеров: {{ n }}{% endblocktranslate %}</div>{% endif %}
+    {% if v.status == "draft" %}<form method="post">{% csrf_token %}<input type="hidden" name="version" value="{{ v.pk }}"><button class="btn btn-primary btn-sm" type="submit">{% blocktranslate with n=v.number %}Утвердить v{{ n }}{% endblocktranslate %}</button></form>{% endif %}
+  </div>{% endfor %}</section>{% endfor %}
+<h2 class="h5">{% translate "Кейсы" %}</h2>
+<ul>{% for r in scenarios %}<li>{{ r.text.title }} · {{ r.s.get_mode_display }} · {{ r.s.rubric.title }} · {% for j in r.s.job_profiles.all %}{{ j.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>{% endfor %}</ul>
+{% endblock %}

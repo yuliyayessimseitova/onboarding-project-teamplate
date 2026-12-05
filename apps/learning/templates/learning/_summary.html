@@ -1,0 +1,10 @@
+{% load i18n %}<section class="aio-card p-3 mb-3" aria-labelledby="xp-title">
+  <h2 id="xp-title" class="h5">{% translate "Ваш прогресс" %}</h2>
+  <p class="mb-1">{% blocktranslate with n=level.number name=level.name %}Уровень {{ n }} · {{ name }}{% endblocktranslate %} · <strong>{{ xp }} XP</strong></p>
+  <progress class="aio-progress" value="{{ level.percent }}" max="100" aria-label="{% translate 'Прогресс до следующего уровня' %}">{{ level.percent }}%</progress>
+  <p class="small mb-2">{% if level.next %}{% blocktranslate with n=level.to_next name=level.next.1 %}До уровня «{{ name }}» — {{ n }} XP.{% endblocktranslate %}{% else %}{% translate "Максимальный уровень демо-шкалы." %}{% endif %}
+    {% translate "XP начисляются за подтверждённые результаты и не являются оценкой работы." %}</p>
+  {% if badges %}<h3 class="h6">{% translate "Достижения" %}</h3>
+  <ul class="list-unstyled mb-0 aio-badges">{% for b in badges %}<li class="aio-badge-item"><strong>{{ b.title }}</strong><div class="small">{{ b.text }}</div></li>{% endfor %}</ul>
+  {% else %}<p class="small mb-0">{% translate "Первые достижения появятся после первого сданного теста или выполненной задачи." %}</p>{% endif %}
+</section>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Прогресс обучения" %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'learning:hr_people' %}">← {% translate "к списку" %}</a></p>
+<h1>{{ episode.employee.full_name }}</h1>
+{% for r in rows %}{% with a=r.a p=r.p %}
+<div class="aio-card p-3 mb-2">
+  <div class="d-flex flex-wrap justify-content-between gap-2"><strong>{{ r.title }}</strong><span class="aio-status aio-lms-{{ p.state }}">{% include "learning/_state.html" with state=p.state %} · {{ p.percent }}%</span></div>
+  <div class="small">{% if a.module.mandatory %}{% translate "обязательный" %}{% if not a.module.waivable %} · {% translate "пропуск запрещён" %}{% endif %} · {% endif %}{{ a.get_source_display }} · v{{ a.version.number }}{% if a.due_date %} · {% translate "срок" %} {{ a.due_date|date:"d.m.Y" }}{% endif %}{% if a.waived_at %} · {% translate "снят" %}: {{ a.waive_reason }}{% endif %}</div>
+  {% if a.module.waivable and not a.waived_at and p.state != "completed" %}
+  <details class="small mt-1"><summary>{% translate "Снять модуль решением HR" %}</summary>
+    <form method="post" class="mt-1">{% csrf_token %}<input type="hidden" name="action" value="waive"><input type="hidden" name="assignment" value="{{ a.pk }}">
+      <label class="form-label small" for="w-{{ a.pk }}">{% translate "Основание (сохраняется в журнале)" %}</label><input class="form-control form-control-sm mb-1" id="w-{{ a.pk }}" name="reason" required>
+      <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Снять" %}</button></form></details>{% endif %}
+</div>{% endwith %}{% empty %}<div class="aio-empty p-3">{% translate "Модули не назначены." %}</div>{% endfor %}
+{% if available %}<form method="post" class="row g-2 align-items-end mt-3">{% csrf_token %}<input type="hidden" name="action" value="assign">
+  <div class="col-md-8"><label class="form-label small" for="m">{% translate "Назначить утверждённый модуль" %}</label><select class="form-select" id="m" name="module">{% for m, title in available %}<option value="{{ m.pk }}">{{ title }}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">{% translate "Назначить" %}</button></div></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Запросы в HR" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Запросы в HR" %}</h1>
+<p class="small">{% translate "Вопросы, на которые ИИ-помощник не нашёл ответа в утверждённых документах. Если ответ нужен многим — добавьте документ в базу знаний." %}
+{% if perms.assistant.view_confidential %} <a href="{% url 'assistant:hr_confidential' %}">{% translate "Конфиденциальный канал" %}</a>{% endif %}</p>
+{% for r in open %}<form method="post" class="aio-card p-3 mb-2">{% csrf_token %}<input type="hidden" name="request" value="{{ r.pk }}">
+  <div class="small text-muted">{{ r.author.get_full_name|default:r.author.username }} · {{ r.created_at|date:"d.m.Y H:i" }}</div>
+  <p class="mb-2"><strong>{{ r.question }}</strong></p>
+  <label class="form-label small" for="a-{{ r.pk }}">{% translate "Ответ" %}</label><textarea class="form-control mb-2" id="a-{{ r.pk }}" name="answer" rows="2" required></textarea>
+  <button class="btn btn-primary btn-sm" type="submit">{% translate "Ответить" %}</button></form>
+{% empty %}<div class="aio-empty p-3 mb-3">{% translate "Открытых запросов нет." %}</div>{% endfor %}
+{% if done %}<h2 class="h6 mt-3">{% translate "Отвеченные" %}</h2><ul class="small">{% for r in done %}<li>{{ r.question|truncatechars:80 }} · {{ r.get_status_display }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

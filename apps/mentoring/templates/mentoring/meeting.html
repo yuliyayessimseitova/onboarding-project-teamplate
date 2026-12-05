@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Встреча" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Встреча" %}: {{ m.topic }}</h1>
+<p>{{ m.episode.employee.full_name }} ↔ {{ m.contact.full_name }} · {{ m.starts_at|date:"d.m.Y H:i" }}, {{ m.duration_min }} {% translate "мин" %} · <strong>{{ status.label }}</strong></p>
+<p class="small">{% translate "Календарь" %}: {{ m.get_calendar_state_display }}{% if m.calendar_note %} ({{ m.calendar_note }}){% endif %}. {% if m.busy_checked %}{% translate "Занятость проверена по календарю." %}{% else %}{% translate "Занятость по календарю не проверялась (календарь не подключён): время подобрано по рабочему графику, отсутствиям и другим встречам." %}{% endif %}</p>
+<h2 class="h6">{% translate "Подтверждения факта" %}</h2>
+<ul class="small">{% for c in confirmations %}<li>{{ c.get_side_display }}: {% if c.held %}{% translate "состоялась" %}{% else %}{% translate "не состоялась" %}{% endif %} · {{ c.created_at|date:"d.m.Y H:i" }}{% if c.agreements %} · {% translate "договорённости" %}: {{ c.agreements }}{% endif %}</li>{% empty %}<li>{% translate "Пока никто не подтвердил." %}</li>{% endfor %}</ul>
+{% if status.value == "disputed" %}<p class="text-danger">{% translate "Участники подтвердили по-разному — уточните с ними, состоялась ли встреча." %}</p>{% endif %}
+{% if side and not mine and status.value != "cancelled" %}
+  {% if started %}<form method="post" class="aio-card p-3">{% csrf_token %}
+    <fieldset class="mb-2"><legend class="h6">{% translate "Встреча состоялась?" %}</legend>
+      <div class="form-check"><input class="form-check-input" type="radio" name="held" id="h-yes" value="yes" required><label class="form-check-label" for="h-yes">{% translate "Да" %}</label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="held" id="h-no" value="no"><label class="form-check-label" for="h-no">{% translate "Нет" %}</label></div></fieldset>
+    <label class="form-label small" for="agr">{% translate "Договорённости (кратко)" %}</label><textarea class="form-control mb-2" id="agr" name="agreements" rows="2"></textarea>
+    <button class="btn btn-primary btn-sm" type="submit">{% translate "Подтвердить" %}</button></form>
+  {% else %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="btn btn-outline-danger btn-sm" type="submit">{% translate "Отменить встречу" %}</button></form>{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ text.title }}{% endblock %}
+{% block content %}
+<p>{% if is_owner %}<a href="{% url 'training:scenario' a.scenario.pk %}">← {% translate "к кейсу" %}</a>{% else %}<a href="{% url 'training:review_queue' %}">← {% translate "к проверке кейсов" %}</a>{% endif %}</p>
+<h1>{{ text.title }} · #{{ a.number }}</h1>
+<p>{% if not is_owner %}{{ a.episode.employee.full_name }} · {% endif %}<strong>{{ a.get_status_display }}</strong>{% if a.final_percent is not None %} · {{ a.final_percent }}%{% endif %} · {% blocktranslate with n=a.rubric_version.number %}рубрика v{{ n }}{% endblocktranslate %}</p>
+{% if a.status == "in_dialog" %}
+  <div class="mb-3">{% for t in a.transcript %}<div class="aio-card p-2 mb-2 {% if t.role == 'employee' %}aio-chat-user{% else %}aio-chat-bot{% endif %}"><div class="small text-muted">{% if t.role == "employee" %}{% translate "Вы" %}{% else %}{% translate "Клиент (ИИ)" %}{% endif %}</div>{{ t.text }}</div>{% endfor %}</div>
+  {% if is_owner %}<form method="post" class="aio-card p-3 mb-2">{% csrf_token %}<input type="hidden" name="action" value="say">
+    <label class="form-label" for="say">{% translate "Ваша реплика" %}</label><textarea class="form-control mb-2" id="say" name="text" rows="2" maxlength="1500" required></textarea>
+    <button class="btn btn-primary btn-sm" type="submit">{% translate "Сказать" %}</button></form>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="finish"><button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Завершить и получить оценку" %}</button></form>{% endif %}
+{% else %}
+  {% if a.transcript %}<details class="mb-3"><summary>{% translate "Диалог" %}</summary>{% for t in a.transcript %}<p class="small mb-1"><strong>{% if t.role == "employee" %}{% translate "Сотрудник" %}{% else %}{% translate "Клиент" %}{% endif %}:</strong> {{ t.text }}</p>{% endfor %}</details>
+  {% elif a.answer %}<details class="mb-3"><summary>{% translate "Ответ" %}</summary><p class="small">{{ a.answer|linebreaksbr }}</p></details>{% endif %}
+  {% if a.status == "error" %}<div class="aio-card p-3 mb-3 text-danger">{% translate "Оценка не выполнена" %}: {{ a.error }}</div>{% endif %}
+  {% if a.status == "insufficient" %}<div class="aio-note p-3 mb-3">{% translate "Недостаточно данных для итоговой оценки — это не 0. Дополните ответ в новой попытке или попросите эксперта оценить вручную." %}</div>{% endif %}
+  {% if rows and a.status != "error" %}
+  {% if a.ai_requests.exists %}<h2 class="h5">{% if a.status == "reviewed" %}{% translate "Предварительная оценка ИИ (до пересмотра)" %}{% else %}{% translate "Предварительная оценка ИИ" %}{% endif %}</h2>{% endif %}
+  {% if a.summary %}<p>{{ a.summary }}</p>{% endif %}
+  {% for r in rows %}<div class="aio-card p-2 mb-2"><strong>{{ r.c.title }}</strong> · {% if r.s.score is None %}<span class="aio-warning-text">{% translate "недостаточно данных" %}</span>{% else %}{{ r.s.score }} / 4{% endif %}
+    {% if r.s.evidence %}<ul class="small mb-1">{% for q in r.s.evidence %}<li>«{{ q }}»</li>{% endfor %}</ul>{% endif %}
+    <div class="small">{{ r.s.explanation }}</div></div>{% endfor %}{% endif %}
+  {% if review_rows %}<h2 class="h5 mt-3">{% translate "Итог эксперта" %}: {{ a.review_percent }}%</h2><p class="small">{{ a.reviewer.get_full_name }} · {{ a.reviewed_at|date:"d.m.Y" }}</p>
+    <ul class="small">{% for r in review_rows %}<li>{{ r.c.title }}: {{ r.s.score }} / 4</li>{% endfor %}</ul><p>{{ a.review_comment|linebreaksbr }}</p>{% endif %}
+  {% if a.appeal %}<p class="aio-note p-2 small">{% translate "Апелляция сотрудника" %}: {{ a.appeal }}</p>{% endif %}
+  {% if is_owner and a.status != "error" and not a.appeal %}<details class="mb-3"><summary>{% translate "Не согласен(на) с оценкой" %}</summary>
+    <form method="post" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="appeal"><label class="form-label small" for="ap">{% translate "Что не так" %}</label><textarea class="form-control mb-2" id="ap" name="text" rows="2" required></textarea>
+    <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Отправить на пересмотр" %}</button></form></details>{% endif %}
+  {% if is_reviewer and a.status != "in_dialog" %}
+  <form method="post" class="aio-card p-3">{% csrf_token %}<input type="hidden" name="action" value="review">
+    <h2 class="h5">{% translate "Ручной пересмотр" %}</h2>
+    {% for r in rows %}<fieldset class="mb-2"><legend class="h6">{{ r.c.title }}</legend>
+      {% for i in levels %}<div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="s-{{ r.c.key }}" id="s-{{ r.c.key }}-{{ i }}" value="{{ i }}" required{% if r.s.score == i %} checked{% endif %}><label class="form-check-label small" for="s-{{ r.c.key }}-{{ i }}">{{ i }}</label></div>{% endfor %}
+    </fieldset>{% endfor %}
+    <label class="form-label small" for="rc">{% translate "Комментарий для сотрудника" %}</label><textarea class="form-control mb-2" id="rc" name="comment" rows="2" required></textarea>
+    <button class="btn btn-primary btn-sm" type="submit">{% translate "Сохранить итоговую оценку" %}</button></form>{% endif %}
+{% endif %}
+{% endblock %}

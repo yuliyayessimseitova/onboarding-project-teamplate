@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block title %}{% translate "Новый выход" %}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'preboarding:list' %}">{% translate "Пребординг" %}</a> /</nav>
+<h1>{% translate "Новый выход сотрудника" %}</h1>
+<p>{% translate "Подготовка (заявки службам, письма, проверки) начнётся, только когда отмечены оба пункта: «оффер принят» и «дата выхода подтверждена»." %}</p>
+<form method="post" enctype="multipart/form-data" class="aio-card p-4" id="preboarding-form" data-suggest-url="{% url 'preboarding:suggest' %}" novalidate>{% csrf_token %}
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  {% if form.duplicates %}
+  <div class="alert alert-warning" role="alert"><strong>{% translate "Возможные дубли:" %}</strong>
+    <ul class="mb-0">{% for d in form.duplicates %}<li><a href="{% url 'preboarding:detail' d.pk %}">{{ d }}</a> · {{ d.personal_email }} · {{ d.get_status_display }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <fieldset class="mb-3"><legend class="h5">{% translate "Сотрудник" %}</legend>
+    <div class="row g-3">
+      {% include "preboarding/_field.html" with field=form.last_name col="col-md-4" %}
+      {% include "preboarding/_field.html" with field=form.first_name col="col-md-4" %}
+      {% include "preboarding/_field.html" with field=form.middle_name col="col-md-4" %}
+      {% include "preboarding/_field.html" with field=form.personal_email col="col-md-8" %}
+      {% include "preboarding/_field.html" with field=form.language col="col-md-4" %}
+    </div>
+  </fieldset>
+  <fieldset class="mb-3"><legend class="h5">{% translate "Оффер и дата выхода" %}</legend>
+    <div class="row g-3">
+      {% include "preboarding/_field.html" with field=form.start_date col="col-md-3" %}
+      {% include "preboarding/_field.html" with field=form.start_time col="col-md-3" %}
+      {% include "preboarding/_field.html" with field=form.offer_accepted col="col-md-3 pt-md-4" %}
+      {% include "preboarding/_field.html" with field=form.offer_accepted_on col="col-md-3" %}
+      {% include "preboarding/_field.html" with field=form.date_confirmed col="col-md-3" %}
+    </div>
+  </fieldset>
+  <fieldset class="mb-3"><legend class="h5">{% translate "Должность и окружение" %}</legend>
+    <p class="small mb-2" id="suggest-note" aria-live="polite">{% translate "При выборе должности и локации руководитель, наставники, встречающий и пакеты подставятся из справочников — их можно изменить." %}</p>
+    <div class="row g-3">
+      {% include "preboarding/_field.html" with field=form.job_profile col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.new_job_title col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.department col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.manager col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.mentor col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.backup_mentor col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.location col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.greeter col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.work_format col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.schedule col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.packages col="col-12" %}
+    </div>
+  </fieldset>
+  <fieldset class="mb-3"><legend class="h5">{% translate "План адаптации" %}</legend>
+    {% for radio in form.plan_choice %}<div class="form-check">{{ radio.tag }} <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>{% endfor %}
+    {% for e in form.plan_choice.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+    <div class="row g-3 mt-1">
+      {% include "preboarding/_field.html" with field=form.plan_template col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.jd_existing col="col-md-6" %}
+      {% include "preboarding/_field.html" with field=form.jd_file col="col-md-6" %}
+    </div>
+  </fieldset>
+  {% include "preboarding/_field.html" with field=form.confirm_not_duplicate col="mb-3" %}
+  <button class="btn btn-primary" type="submit">{% translate "Создать" %}</button>
+</form>
+<script src="{% static 'js/preboarding-form.js' %}"></script>
+{% endblock %}

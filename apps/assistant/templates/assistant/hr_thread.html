@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Конфиденциальный канал" %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'assistant:hr_confidential' %}">← {% translate "к обращениям" %}</a></p>
+<h1>{{ employee_user.get_full_name|default:employee_user.username }}</h1>
+{% for m in thread %}<div class="aio-card p-2 mb-2 {% if m.from_hr %}aio-chat-bot{% else %}aio-chat-user{% endif %}"><div class="small text-muted">{% if m.from_hr %}HR · {{ m.author.get_full_name }}{% else %}{% translate "сотрудник" %}{% endif %} · {{ m.created_at|date:"d.m.Y H:i" }}</div>{{ m.text|linebreaksbr }}</div>{% endfor %}
+<form method="post" class="aio-card p-3">{% csrf_token %}<label class="form-label" for="rt">{% translate "Ответ" %}</label>
+  <textarea class="form-control mb-2" id="rt" name="text" rows="3" maxlength="4000" required></textarea>
+  <button class="btn btn-primary" type="submit">{% translate "Ответить" %}</button></form>
+{% endblock %}

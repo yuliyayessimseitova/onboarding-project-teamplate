@@ -1,0 +1,154 @@
+/* AI Onboarding — базовая дизайн-система (этап 01).
+   Палитра из ТЗ: голубой #9BD5F5, жёлтый #FFD66B, белый, бежевый #F5EDDF,
+   текст #214A65, акцент #397EA4. Фиолетовый не используется.
+   #2E6A8B — более тёмный тон акцента для текста ссылок и фона кнопок:
+   #397EA4 на белом даёт контраст 4.47:1 (< 4.5 по WCAG AA), #2E6A8B — 5.91:1. */
+
+:root {
+  --aio-blue: #9BD5F5;
+  --aio-yellow: #FFD66B;
+  --aio-white: #FFFFFF;
+  --aio-beige: #F5EDDF;
+  --aio-text: #214A65;
+  --aio-accent: #397EA4;
+  --aio-accent-strong: #2E6A8B;
+  --aio-bg: #F4F9FC;
+  --aio-ok: #2E7D4F;
+  --aio-danger: #B3261E;
+
+  --bs-body-color: var(--aio-text);
+  --bs-body-bg: var(--aio-bg);
+  --bs-link-color: var(--aio-accent-strong);
+  --bs-link-color-rgb: 46, 106, 139;
+  --bs-link-hover-color: var(--aio-text);
+  --bs-border-color: #DCE7EE;
+  --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body { background: var(--aio-bg); color: var(--aio-text); }
+h1, h2, h3, h4, h5 { color: var(--aio-text); }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+
+/* Доступность: пропуск навигации и заметный фокус */
+.aio-skip { position: absolute; left: -999px; top: 0; z-index: 2000; background: var(--aio-yellow);
+  color: var(--aio-text); padding: .5rem 1rem; border-radius: 0 0 8px 0; }
+.aio-skip:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--aio-accent); outline-offset: 2px; }
+
+/* Шапка */
+.aio-header { background: var(--aio-blue); color: var(--aio-text); }
+.aio-header .navbar-brand, .aio-header .nav-link, .aio-header .btn-link { color: var(--aio-text); }
+.aio-brand-dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%;
+  background: var(--aio-yellow); margin-right: .4rem; vertical-align: middle; }
+.aio-demo-badge { background: var(--aio-yellow); color: var(--aio-text); font-weight: 600; }
+
+/* Кнопки */
+.btn-primary {
+  --bs-btn-bg: var(--aio-accent-strong); --bs-btn-border-color: var(--aio-accent-strong);
+  --bs-btn-hover-bg: var(--aio-text); --bs-btn-hover-border-color: var(--aio-text);
+  --bs-btn-active-bg: var(--aio-text); --bs-btn-active-border-color: var(--aio-text);
+  --bs-btn-focus-shadow-rgb: 57, 126, 164;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--aio-accent-strong); --bs-btn-border-color: var(--aio-accent);
+  --bs-btn-hover-bg: var(--aio-accent-strong); --bs-btn-hover-border-color: var(--aio-accent-strong);
+  --bs-btn-active-bg: var(--aio-text);
+}
+.btn { min-height: 44px; }  /* удобная цель касания */
+.btn-sm { min-height: 36px; }
+
+/* Боковое меню */
+.aio-sidebar { background: var(--aio-white); border-right: 1px solid var(--bs-border-color); }
+@media (min-width: 992px) { .aio-sidebar { width: 260px; min-height: calc(100vh - 56px); } }
+.aio-nav-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700;
+  color: var(--aio-text); margin: 1rem 0 .25rem; }
+.aio-nav .nav-link { color: var(--aio-text); border-radius: 8px; padding: .5rem .75rem; }
+.aio-nav .nav-link:hover { background: var(--aio-bg); }
+.aio-nav .nav-link.active { background: var(--aio-bg); border-left: 4px solid var(--aio-accent); font-weight: 600; }
+.aio-nav .aio-nav-disabled { color: #4A6275; padding: .45rem .75rem; display: flex; flex-direction: column;
+  align-items: flex-start; gap: .15rem; }
+.aio-badge-dev { background: var(--aio-beige); color: var(--aio-text); font-weight: 500; white-space: nowrap; }
+
+/* Карточки и KPI */
+.aio-card { background: var(--aio-white); border: 1px solid var(--bs-border-color); border-radius: 12px; }
+.aio-kpi { border-top: 4px solid var(--aio-blue); }
+.aio-kpi .aio-kpi-value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.aio-empty { background: var(--aio-beige); border-radius: 12px; border-left: 4px solid var(--aio-yellow); }
+.aio-dev-note { background: var(--aio-beige); border-radius: 12px; border: 1px dashed #D9C9AE; }
+
+/* Тёплая атмосфера новичка */
+.aio-hero { background: linear-gradient(135deg, var(--aio-blue) 0%, var(--aio-beige) 100%); border-radius: 16px; }
+.aio-day-chip { background: var(--aio-yellow); color: var(--aio-text); border-radius: 999px; padding: .35rem .9rem;
+  font-weight: 700; display: inline-block; }
+
+/* Таблицы без горизонтальной прокрутки страницы */
+.table { --bs-table-color: var(--aio-text); }
+.aio-table-wrap { overflow-x: auto; position: relative; }  /* relative: скрытые подписи не расширяют страницу */
+td, th { overflow-wrap: break-word; }
+.aio-nowrap { white-space: nowrap; }
+
+/* Статусы: цвет только смысловой */
+.aio-status { border-radius: 999px; padding: .15rem .6rem; font-size: .85rem; background: var(--aio-bg);
+  border: 1px solid var(--bs-border-color); white-space: nowrap; }
+.aio-status-onboarding { background: #E3F3FC; }
+.aio-status-preboarding, .aio-status-offer { background: #FFF5D9; }
+.aio-status-terminated, .aio-status-withdrawn { color: var(--aio-danger); }
+.aio-status-completed { color: var(--aio-ok); }
+
+/* Вход */
+.aio-login { max-width: 420px; }
+
+/* Языковой переключатель */
+.aio-lang .btn { min-height: 36px; padding: .25rem .6rem; }
+.aio-lang .btn[aria-pressed="true"] { background: var(--aio-white); font-weight: 700; }
+
+@media (max-width: 575.98px) {
+  h1 { font-size: 1.35rem; }
+  .aio-kpi .aio-kpi-value { font-size: 1.6rem; }
+}
+
+/* Предпросмотр письма */
+.aio-mail-preview { white-space: pre-wrap; overflow-wrap: break-word; font-family: inherit; background: var(--aio-bg);
+  border-radius: 8px; padding: 1rem; color: var(--aio-text); }
+
+/* Этап 04: планы адаптации */
+.aio-plan-review, .aio-plan-revision_requested { background: #FFF5D9; }
+.aio-plan-approved, .aio-plan-active { background: #E3F3FC; }
+.aio-plan-completed { color: var(--aio-ok); }
+.aio-plan-rejected { color: var(--aio-danger); }
+.aio-diff-add { color: var(--aio-ok); }
+.aio-diff-del { color: var(--aio-danger); text-decoration: line-through; }
+.aio-warning-text { color: #7A5A00; }
+fieldset.aio-card legend { float: none; width: auto; font-size: 1rem; }
+
+/* Этап 05: мини-LMS */
+.aio-progress { width: 100%; height: .6rem; accent-color: var(--aio-accent); }
+.aio-lms-completed { color: var(--aio-ok); }
+.aio-lms-review, .aio-lms-in_progress { background: #FFF5D9; }
+.aio-lms-locked, .aio-lms-waived { color: #5A6B78; }
+.aio-note { background: var(--aio-beige); border-radius: .5rem; }
+.aio-video { width: 100%; max-width: 640px; height: auto; border-radius: .5rem; background: #000; }
+.aio-badges { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.aio-badge-item { background: #FFF5D9; border-radius: .5rem; padding: .5rem; }
+
+/* Этап 06 */
+input[type="date"].form-control { min-width: 0; }
+.aio-q-blocker, .aio-q-meeting_dispute { color: var(--aio-danger); }
+.aio-q-plan, .aio-q-task, .aio-q-practice { background: #FFF5D9; }
+
+/* Этап 07: чат и тренировки */
+.aio-chat-user { background: #E3F3FC; margin-left: 2rem; }
+.aio-chat-bot { background: var(--aio-white); margin-right: 2rem; }
+@media (max-width: 575px) { .aio-chat-user { margin-left: .5rem; } .aio-chat-bot { margin-right: .5rem; } }
+
+/* Этап 08: голос */
+.aio-subs { max-height: 18rem; overflow-y: auto; }
+.aio-sub-employee { color: var(--aio-text); }
+.aio-sub-customer { color: var(--aio-accent-strong); }
+
+/* Этап 10: столбчатые диаграммы аналитики (SVG, размеры — атрибутами, без inline-стилей) */
+.aio-bars { width: 100%; max-width: 560px; height: auto; display: block; }
+.aio-bar { fill: #397EA4; }
+.aio-bar-label, .aio-bar-value { font-size: 11px; fill: #214A65; }
+.aio-metric .h4 { color: #214A65; }

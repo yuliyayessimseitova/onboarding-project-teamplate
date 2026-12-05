@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n plans_tags %}
+{% block title %}{% translate "Редактирование плана" %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'plans:detail' plan.pk %}">← {% translate "к плану" %}</a></p>
+<h1>{% translate "Редактирование плана" %}: {{ plan.episode.employee.full_name }}</h1>
+<p class="small">{% if version %}{% blocktranslate with n=version.number %}Основа — версия {{ n }}. Сохранение создаст новую версию; старая останется в истории.{% endblocktranslate %}{% endif %}
+  {% translate "Обязательные мероприятия нельзя удалить или сделать необязательными. Пустые строки внизу — для новых задач." %}</p>
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="lock" value="{{ lock }}"><input type="hidden" name="rows" value="{{ rows|length }}">
+  <div class="row g-2 mb-3">
+    <div class="col-sm-4 col-md-3"><label class="form-label small" for="dur">{% translate "Срок адаптации, дней" %}</label><input class="form-control" type="number" id="dur" name="duration" min="5" max="365" value="{{ duration }}" required></div>
+    <div class="col-sm-8 col-md-9"><label class="form-label small" for="note">{% translate "Комментарий к версии" %}</label><input class="form-control" id="note" name="note" maxlength="500"></div>
+  </div>
+  {% for r in rows %}
+  <fieldset class="aio-card p-2 mb-2">
+    <legend class="h6 mb-1">{% if r.new %}{% translate "Новая задача" %}{% else %}{{ r.task_id }}{% if r.mandatory %} · <span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}{% endif %}</legend>
+    <input type="hidden" name="t{{ forloop.counter0 }}-task_id" value="{{ r.task_id }}">
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label small" for="t{{ forloop.counter0 }}-title">{% translate "Название" %}</label><input class="form-control form-control-sm" id="t{{ forloop.counter0 }}-title" name="t{{ forloop.counter0 }}-title" value="{{ r.title }}" maxlength="300"></div>
+      <div class="col-4 col-md-2"><label class="form-label small" for="t{{ forloop.counter0 }}-due_day">{% translate "День" %}</label><input class="form-control form-control-sm" type="number" min="1" id="t{{ forloop.counter0 }}-due_day" name="t{{ forloop.counter0 }}-due_day" value="{{ r.due_day }}"></div>
+      <div class="col-4 col-md-2"><label class="form-label small" for="t{{ forloop.counter0 }}-duration_min">{% translate "Минут" %}</label><input class="form-control form-control-sm" type="number" min="5" max="480" id="t{{ forloop.counter0 }}-duration_min" name="t{{ forloop.counter0 }}-duration_min" value="{{ r.duration_min }}"></div>
+      <div class="col-4 col-md-2"><label class="form-label small" for="t{{ forloop.counter0 }}-task_type">{% translate "Тип" %}</label><select class="form-select form-select-sm" id="t{{ forloop.counter0 }}-task_type" name="t{{ forloop.counter0 }}-task_type">{% for code, label in enums.task_type.items %}<option value="{{ code }}"{% if code == r.task_type %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><label class="form-label small" for="t{{ forloop.counter0 }}-result">{% translate "Результат" %}</label><input class="form-control form-control-sm" id="t{{ forloop.counter0 }}-result" name="t{{ forloop.counter0 }}-result" value="{{ r.result }}" maxlength="500"></div>
+      <div class="col-md-6"><label class="form-label small" for="t{{ forloop.counter0 }}-criterion">{% translate "Критерий" %}</label><input class="form-control form-control-sm" id="t{{ forloop.counter0 }}-criterion" name="t{{ forloop.counter0 }}-criterion" value="{{ r.criterion }}" maxlength="500"></div>
+      <div class="col-6 col-md-3"><label class="form-label small" for="t{{ forloop.counter0 }}-assignee">{% translate "Исполнитель" %}</label><select class="form-select form-select-sm" id="t{{ forloop.counter0 }}-assignee" name="t{{ forloop.counter0 }}-assignee">{% for code, label in enums.assignee.items %}<option value="{{ code }}"{% if code == r.assignee %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-md-3"><label class="form-label small" for="t{{ forloop.counter0 }}-reviewer">{% translate "Проверяющий" %}</label><select class="form-select form-select-sm" id="t{{ forloop.counter0 }}-reviewer" name="t{{ forloop.counter0 }}-reviewer">{% for code, label in enums.reviewer.items %}<option value="{{ code }}"{% if code == r.reviewer %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-md-3"><label class="form-label small" for="t{{ forloop.counter0 }}-evidence">{% translate "Подтверждение" %}</label><select class="form-select form-select-sm" id="t{{ forloop.counter0 }}-evidence" name="t{{ forloop.counter0 }}-evidence">{% for code, label in enums.evidence.items %}<option value="{{ code }}"{% if code == r.evidence %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-md-3"><label class="form-label small" for="t{{ forloop.counter0 }}-criticality">{% translate "Критичность" %}</label><select class="form-select form-select-sm" id="t{{ forloop.counter0 }}-criticality" name="t{{ forloop.counter0 }}-criticality">{% for code, label in enums.criticality.items %}<option value="{{ code }}"{% if code == r.criticality %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><label class="form-label small" for="t{{ forloop.counter0 }}-prerequisites">{% translate "Предусловия (ID через запятую)" %}</label><input class="form-control form-control-sm" id="t{{ forloop.counter0 }}-prerequisites" name="t{{ forloop.counter0 }}-prerequisites" value="{{ r.prerequisites }}"></div>
+      <div class="col-6 col-md-3"><label class="form-label small" for="t{{ forloop.counter0 }}-checkpoint">{% translate "Контрольная точка" %}</label><select class="form-select form-select-sm" id="t{{ forloop.counter0 }}-checkpoint" name="t{{ forloop.counter0 }}-checkpoint">{% for code, label in enums.checkpoint.items %}<option value="{{ code }}"{% if code == r.checkpoint %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-md-3 d-flex flex-column justify-content-end">
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="t{{ forloop.counter0 }}-mandatory" name="t{{ forloop.counter0 }}-mandatory"{% if r.mandatory %} checked{% endif %}{% if r.mandatory and not r.new %} disabled{% endif %}><label class="form-check-label small" for="t{{ forloop.counter0 }}-mandatory">{% translate "обязательно" %}</label></div>
+        {% if not r.new and not r.mandatory %}<div class="form-check"><input class="form-check-input" type="checkbox" id="t{{ forloop.counter0 }}-delete" name="t{{ forloop.counter0 }}-delete"><label class="form-check-label small" for="t{{ forloop.counter0 }}-delete">{% translate "удалить" %}</label></div>{% endif %}
+      </div>
+    </div>
+  </fieldset>{% endfor %}
+  <button class="btn btn-primary" type="submit">{% translate "Сохранить новую версию" %}</button>
+</form>
+{% endblock %}

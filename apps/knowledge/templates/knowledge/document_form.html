@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if is_new %}{% translate "Новый документ" %}{% else %}{{ document.title }}{% endif %}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'knowledge:documents' %}">{% translate "База знаний" %}</a> /</nav>
+<h1>{% if is_new %}{% translate "Новый документ" %}{% else %}{% blocktranslate with t=document.title %}Свойства: {{ t }}{% endblocktranslate %}{% endif %}</h1>
+{% if is_new %}<p>{% translate "Документ сохраняется как черновик и никому, кроме HR и владельца, не виден до утверждения." %}</p>{% endif %}
+<form method="post" enctype="multipart/form-data" class="aio-card p-4" novalidate>{% csrf_token %}
+  {% include "includes/form_fields.html" %}
+  <button class="btn btn-primary" type="submit">{% if is_new %}{% translate "Загрузить" %}{% else %}{% translate "Сохранить" %}{% endif %}</button>
+</form>
+{% endblock %}

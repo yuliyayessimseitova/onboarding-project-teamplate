@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Сценарная модель ROI" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Сценарная модель ROI" %}</h1>
+<div class="aio-card p-3 mb-3 small" role="note"><strong>{% translate "Это сценарий, а не результат." %}</strong> {% translate "Фактической базы (учёта времени HR и сравнения до/после) в прототипе нет, поэтому все значения вводите сами. Высвобожденные часы — не денежная экономия: в ROI они входят только по вашему явному выбору, чтобы не посчитать эффект дважды." %}
+<br>{% translate "Фактические затраты на текстовый ИИ по журналу (оценка по тарифу)" %}: ${{ api_spent|floatformat:4 }}</div>
+<form method="get" class="aio-card p-3 mb-3"><div class="row g-2">
+  {% for key, label, value in fields %}<div class="col-6 col-md-4"><label class="form-label small" for="r-{{ key }}">{{ label }}</label><input class="form-control form-control-sm" id="r-{{ key }}" name="{{ key }}" value="{{ value }}" inputmode="decimal"></div>{% endfor %}</div>
+  <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="inc" name="include_hours" value="1"{% if include_hours %} checked{% endif %}><label class="form-check-label small" for="inc">{% translate "Учитывать стоимость высвобожденных часов как выгоду" %}</label></div>
+  <button class="btn btn-primary btn-sm mt-2" type="submit">{% translate "Рассчитать" %}</button></form>
+{% for e in errors %}<div class="alert alert-danger py-1 small">{{ e }}</div>{% endfor %}
+{% if result %}<div class="aio-card p-0 aio-table-wrap"><table class="table table-sm mb-0">
+  <thead><tr><th scope="col">{% translate "Сценарий" %}</th><th scope="col">{% translate "Часы HR" %}</th><th scope="col">{% translate "Стоимость часов" %}</th><th scope="col">{% translate "Ускорение" %}</th><th scope="col">{% translate "Удержание" %}</th><th scope="col">{% translate "Выгода в ROI" %}</th><th scope="col">ROI</th></tr></thead>
+  <tbody>{% for s in result.scenarios %}<tr><th scope="row">{% if s.name == "pessimistic" %}{% translate "осторожный (×0,5)" %}{% elif s.name == "base" %}{% translate "базовый" %}{% else %}{% translate "оптимистичный (×1,5)" %}{% endif %}</th>
+  <td>{{ s.hours }}</td><td>{{ s.hours_value }}</td><td>{{ s.acceleration }}</td><td>{{ s.attrition }}</td><td>{{ s.benefit }}</td><td>{% if s.roi is None %}N/A{% else %}{{ s.roi }} %{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  <p class="small mt-2">{% translate "Затраты" %}: {{ result.costs }}. ROI = ({% translate "выгоды" %} − {% translate "затраты" %}) / {% translate "затраты" %}.</p>
+{% elif not errors %}<div class="aio-empty p-3">{% translate "Заполните все поля, чтобы увидеть сценарии." %}</div>{% endif %}
+{% endblock %}

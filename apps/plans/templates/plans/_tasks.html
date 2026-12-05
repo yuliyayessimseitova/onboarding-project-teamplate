@@ -1,0 +1,21 @@
+{% load i18n %}{% for g in groups %}
+<h3 class="h6 mt-3">{{ g.label }}</h3>
+<div class="aio-card p-0 aio-table-wrap mb-2">
+  <table class="table table-sm mb-0">
+    <thead><tr><th scope="col">{% translate "День" %}</th><th scope="col">{% translate "Задача и результат" %}</th><th scope="col">{% translate "Тип" %}</th><th scope="col">{% translate "Кто / проверяет" %}</th><th scope="col">{% translate "Критерий и подтверждение" %}</th></tr></thead>
+    <tbody>{% for r in g.items %}{% with t=r.t %}
+      <tr>
+        <td class="aio-nowrap">{{ t.due_day }}{% if t.checkpoint %}<div class="small">{% blocktranslate with c=t.checkpoint %}точка {{ c }}{% endblocktranslate %}</div>{% endif %}</td>
+        <td><strong>{{ t.title }}</strong>{% if t.mandatory %} <span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}
+          <div class="small">{{ t.result }}</div>
+          <div class="small text-muted">{{ t.task_id }} · {{ t.duration_min }} {% translate "мин" %}{% if t.prerequisites %} · {% translate "после" %}: {{ t.prerequisites|join:", " }}{% endif %}{% if t.sources %} · {% translate "источники" %}: {{ t.sources|join:", " }}{% endif %}{% if t.xp %} · XP {{ t.xp }}{% endif %}</div>
+          {% for i in r.issues %}<div class="small {% if i.level == 'error' %}text-danger{% else %}aio-warning-text{% endif %}">{% if i.level == 'error' %}{% translate "Ошибка" %}{% else %}{% translate "Внимание" %}{% endif %}: {{ i.message }}</div>{% endfor %}
+        </td>
+        <td>{% include "plans/_enum.html" with kind="task_type" value=t.task_type %}</td>
+        <td>{% include "plans/_enum.html" with kind="assignee" value=t.assignee %} / {% include "plans/_enum.html" with kind="reviewer" value=t.reviewer %}</td>
+        <td class="small">{{ t.criterion|default:"—" }}<div>{% include "plans/_enum.html" with kind="evidence" value=t.evidence %}</div></td>
+      </tr>
+    {% endwith %}{% endfor %}</tbody>
+  </table>
+</div>
+{% empty %}<div class="aio-empty p-3">{% translate "В версии нет задач." %}</div>{% endfor %}

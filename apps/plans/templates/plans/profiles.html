@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Профили успешности и шаблоны" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Профили успешности и шаблоны" %}</h1>
+<p class="small">{% translate "Профиль успешности описывает, что значит «вышел на продуктивность» для должности. Нормы демонстрационные; рабочие нормы утверждает руководитель подразделения." %}</p>
+<div class="aio-card p-0 aio-table-wrap">
+  <table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "Должность" %}</th><th scope="col">{% translate "Профиль успешности" %}</th><th scope="col">{% translate "Шаблон плана" %}</th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td><a href="{% url 'plans:profile_edit' r.job.pk %}">{{ r.job.title }}</a>{% if r.job.safety_clearance_required %}<div class="small">{% translate "нужен допуск по безопасности" %}</div>{% endif %}</td>
+      <td>{% if r.approved %}v{{ r.approved.number }} · {% translate "утверждён" %} · {{ r.approved.adaptation_days }} {% translate "дн." %}{% else %}<span class="text-danger">{% translate "нет утверждённого" %}</span>{% endif %}{% if r.draft %}<div class="small">{% blocktranslate with n=r.draft.number %}черновик v{{ n }} ждёт утверждения{% endblocktranslate %}</div>{% endif %}</td>
+      <td>{% if r.template %}<a href="{% url 'plans:template_detail' r.template.pk %}">{{ r.template.title }}</a>{% else %}{% translate "нет — проект плана по должностной инструкции" %}{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

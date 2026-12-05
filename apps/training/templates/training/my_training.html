@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Кейсы и тренировки" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Кейсы и тренировки" %}</h1>
+<p class="small">{% translate "Учебные ситуации по вашей должности. ИИ даёт предварительную оценку по утверждённой рубрике с цитатами из вашего ответа; итог подтверждает наставник или руководитель. Это тренировка, а не кадровая оценка." %}</p>
+{% for r in rows %}<div class="aio-card p-3 mb-2">
+  <a href="{% if r.s.mode == 'voice' %}{% url 'training:voice_consent' r.s.pk %}{% else %}{% url 'training:scenario' r.s.pk %}{% endif %}" data-mode="{{ r.s.mode }}"><strong>{{ r.text.title }}</strong></a> · <span class="aio-status">{{ r.s.get_mode_display }}</span>
+  <p class="small mb-0">{% blocktranslate with n=r.sum.count %}Попыток: {{ n }}{% endblocktranslate %}{% if r.sum.best %} · {% translate "лучшая" %}: {{ r.sum.best.final_percent }}%{% endif %}{% if r.sum.latest %} · {% translate "последняя" %}: {{ r.sum.latest.get_status_display }}{% endif %}</p>
+</div>{% empty %}<div class="aio-empty p-3">{% translate "Для вашей должности кейсов пока нет." %}</div>{% endfor %}
+{% endblock %}

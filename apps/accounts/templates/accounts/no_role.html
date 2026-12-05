@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Нет назначенной роли" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Нет назначенной роли" %}</h1>
+<div class="aio-empty p-3 mt-3">
+  <p class="mb-0">{% translate "У вашей учётной записи нет действующей роли. Обратитесь к HR: роль назначается только уполномоченным сотрудником." %}</p>
+</div>
+{% endblock %}

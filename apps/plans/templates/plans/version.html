@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Версия плана" %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'plans:detail' plan.pk %}">← {% translate "к плану" %}</a></p>
+<h1>{% blocktranslate with n=version.number %}Версия {{ n }}{% endblocktranslate %}: {{ plan.episode.employee.full_name }}</h1>
+<p>{{ version.get_status_display }} · {{ version.get_origin_display }} · {{ version.created_at|date:"d.m.Y H:i" }}{% if version.author %} · {{ version.author.get_full_name|default:version.author.username }}{% endif %}</p>
+<form method="get" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+  <div><label class="form-label small" for="cmp">{% translate "Сравнить с версией" %}</label>
+    <select class="form-select form-select-sm" id="cmp" name="compare">{% for v in versions %}{% if v.number != version.number %}<option value="{{ v.number }}"{% if other and v.number == other.number %} selected{% endif %}>v{{ v.number }}</option>{% endif %}{% endfor %}</select></div>
+  <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Показать отличия" %}</button>
+</form>
+{% if other %}<section class="aio-card p-3 mb-3"><h2 class="h6">{% blocktranslate with a=other.number b=version.number %}Отличия: версия {{ a }} → {{ b }}{% endblocktranslate %}</h2>{% include "plans/_diff.html" %}</section>{% endif %}
+{% include "plans/_tasks.html" %}
+{% endblock %}

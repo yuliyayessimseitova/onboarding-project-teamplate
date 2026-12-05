@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ m.subject }}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'agent:automation' %}">{% translate "Автоматизация и почта" %}</a> /{% if m.case %} <a href="{% url 'preboarding:detail' m.case.pk %}">{{ m.case }}</a> /{% endif %}</nav>
+<h1>{{ m.subject }}</h1>
+<dl class="row">
+  <dt class="col-sm-3">{% translate "Состояние" %}</dt><dd class="col-sm-9">{{ m.get_state_display }}{% if m.last_error %} — {{ m.last_error }}{% endif %}</dd>
+  <dt class="col-sm-3">{% translate "Логические получатели" %}</dt><dd class="col-sm-9">To: {{ m.logical_to|join:", " }}<br>Cc: {{ m.logical_cc|join:", "|default:"—" }}<br>Bcc: {{ m.logical_bcc|join:", "|default:"—" }}</dd>
+  <dt class="col-sm-3">{% translate "Фактические получатели" %}</dt><dd class="col-sm-9">{{ m.actual_to|join:", "|default:"—" }}</dd>
+  <dt class="col-sm-3">{% translate "Доказательство провайдера" %}</dt><dd class="col-sm-9">{% if m.provider_message_id %}{{ m.provider }}: message id {{ m.provider_message_id }}, thread {{ m.provider_thread_id }} · {{ m.accepted_at|date:"d.m.Y H:i:s" }}<div class="small">{% translate "«Принято почтовым сервисом» не означает «доставлено» или «прочитано»." %}</div>{% else %}—{% endif %}</dd>
+  <dt class="col-sm-3">{% translate "Попыток" %}</dt><dd class="col-sm-9">{{ m.attempts }}{% if m.error_category %} · {{ m.error_category }}{% endif %}</dd>
+</dl>
+{% if m.state == "manual" %}
+<section class="aio-card p-3 mb-3" aria-labelledby="rec-title">
+  <h2 id="rec-title" class="h5">{% translate "Ручная сверка" %}</h2>
+  <p class="small">{% translate "Результат отправки неизвестен: письмо могло уйти. Проверьте папку «Отправленные» в Gmail тестового аккаунта и выберите решение. Автоматического повтора нет, чтобы не отправить дубль." %}</p>
+  <form method="post" action="{% url 'agent:outbox_reconcile' m.pk %}" class="d-flex flex-wrap gap-2">{% csrf_token %}
+    <button class="btn btn-primary btn-sm" name="decision" value="sent" type="submit">{% translate "Письмо есть в «Отправленных»" %}</button>
+    <button class="btn btn-outline-primary btn-sm" name="decision" value="retry" type="submit">{% translate "Письма нет — отправить снова" %}</button>
+    <button class="btn btn-outline-primary btn-sm" name="decision" value="cancel" type="submit">{% translate "Отменить" %}</button>
+  </form>
+</section>
+{% endif %}
+<section class="aio-card p-3" aria-labelledby="body-title">
+  <h2 id="body-title" class="h5">{% translate "Как письмо выглядит в тестовом режиме" %}</h2>
+  <p class="fw-semibold">{{ preview_subject }}</p>
+  <pre class="aio-mail-preview mb-0">{{ preview_body }}</pre>
+</section>
+{% endblock %}

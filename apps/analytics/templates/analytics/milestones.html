@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Вехи адаптации" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Вехи адаптации" %}: {{ episode.employee.full_name }}</h1>
+<p class="small">{% translate "Подтверждение — решение руководителя по утверждённым критериям, с фактами. Дата достижения и дата подтверждения хранятся раздельно. Это не кадровая оценка и не рейтинг." %}</p>
+{% if items %}<div class="aio-card p-0 aio-table-wrap mb-3"><table class="table table-sm mb-0"><thead><tr><th scope="col">{% translate "Веха" %}</th><th scope="col">{% translate "Достигнута" %}</th><th scope="col">{% translate "Подтверждена" %}</th><th scope="col">{% translate "Факты" %}</th></tr></thead>
+<tbody>{% for m in items %}<tr><td>{{ m.get_kind_display }}</td><td>{{ m.achieved_on|date:"d.m.Y" }}</td><td>{{ m.confirmed_on|date:"d.m.Y" }}</td><td class="small">{{ m.scope }}{% if m.scope %}<br>{% endif %}{{ m.evidence }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<form method="post" class="aio-card p-3">{% csrf_token %}
+  {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</div>{% endfor %}
+  {% for e in form.non_field_errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  <button class="btn btn-primary" type="submit">{% translate "Подтвердить веху" %}</button>
+  <a class="btn btn-link" href="{% url 'accounts:person_detail' episode.employee_id %}">{% translate "К карточке сотрудника" %}</a>
+</form>
+{% endblock %}

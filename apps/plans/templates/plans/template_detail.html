@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ template.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'plans:templates' %}">← {% translate "к шаблонам" %}</a></p>
+<h1>{{ template.title }}</h1>
+{% if version %}<p>{% blocktranslate with n=version.number d=version.duration_days %}Версия {{ n }}, срок {{ d }} дней{% endblocktranslate %} · {{ version.get_status_display }}{% if version.approved_at %} · {{ version.approved_at|date:"d.m.Y" }}{% endif %}</p>
+<p><a class="btn btn-outline-primary" href="?format=xlsx">{% translate "Скачать XLSX" %}</a></p>{% endif %}
+{% include "plans/_tasks.html" %}
+{% endblock %}

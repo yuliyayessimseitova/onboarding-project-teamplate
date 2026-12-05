@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ spec.title }}{% endblock %}
+{% block content %}
+<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'directory:index' %}">{% translate "Справочники" %}</a> /</nav>
+<h1>{{ spec.title }}</h1>
+{% if spec.help %}<p>{{ spec.help }}</p>{% endif %}
+<div class="d-flex flex-wrap gap-2 my-3">
+  <a class="btn btn-primary" href="{% url 'directory:new' spec.slug %}">{% translate "Добавить" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'directory:import_start' spec.slug %}">{% translate "Импорт CSV / XLSX / Sheets" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'directory:export_xlsx' spec.slug %}">{% translate "Скачать XLSX" %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'directory:export_xlsx' spec.slug %}?template=1">{% translate "Шаблон для импорта" %}</a>
+  {% if google_ready %}
+  <form method="post" action="{% url 'directory:export_sheets' spec.slug %}" class="m-0">{% csrf_token %}
+    <button class="btn btn-outline-primary" type="submit">{% translate "Выгрузить в Google Sheets" %}</button></form>
+  {% endif %}
+</div>
+<form method="get" class="row g-2 align-items-end mb-3" role="search">
+  <div class="col-sm-6 col-lg-4"><label class="form-label" for="q">{% translate "Поиск" %}</label>
+    <input class="form-control" id="q" name="q" value="{{ q }}"></div>
+  <div class="col-auto form-check ms-2 mb-2">
+    <input class="form-check-input" type="checkbox" name="inactive" value="1" id="inactive"{% if show_inactive %} checked{% endif %}>
+    <label class="form-check-label" for="inactive">{% translate "Показать деактивированные" %}</label></div>
+  <div class="col-auto"><button class="btn btn-outline-primary" type="submit">{% translate "Найти" %}</button></div>
+</form>
+{% if rows %}
+<div class="aio-card p-0 aio-table-wrap">
+  <table class="table mb-0">
+    <thead><tr>{% for name, label in columns %}<th scope="col">{{ label|capfirst }}</th>{% endfor %}<th scope="col">{% translate "Статус" %}</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        {% for cell in row.cells %}<td>{% if forloop.first %}<a href="{% url 'directory:edit' spec.slug row.obj.pk %}">{{ cell }}</a>{% else %}{{ cell }}{% endif %}</td>{% endfor %}
+        <td>{% if row.obj.is_active %}{% translate "активна" %}{% else %}{% translate "деактивирована" %}{% endif %}{% if row.obj.is_expired %} · {% translate "срок истёк" %}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="aio-empty p-3">{% translate "Записей нет. Добавьте вручную или загрузите файл через импорт." %}</div>
+{% endif %}
+{% endblock %}

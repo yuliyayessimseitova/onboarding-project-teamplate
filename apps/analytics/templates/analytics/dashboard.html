@@ -1,0 +1,105 @@
+{% extends "base.html" %}{% load i18n analytics_tags %}
+{% block title %}{% if scope.is_hr %}{% translate "HR-аналитика" %}{% else %}{% translate "Аналитика команды" %}{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if scope.is_hr %}{% translate "HR-аналитика" %}{% else %}{% translate "Аналитика команды" %}{% endif %}</h1>
+<p class="small">{% blocktranslate with v=version d=d.as_of|date:"d.m.Y" %}Срез на {{ d }} · паспорт метрик {{ v }} · все числа считаются из записей системы.{% endblocktranslate %}
+{% if not scope.is_hr %}{% blocktranslate with m=min_group %}Только ваша команда; группы меньше {{ m }} человек не раскрываются; сравнения руководителей нет.{% endblocktranslate %}{% endif %}
+<a href="{% url 'analytics:passport' scope.kind %}">{% translate "Паспорт метрик" %}</a> ·
+<a href="{% url 'analytics:quality' scope.kind %}?{{ query }}">{% translate "Качество данных" %}{% if d.quality %} ({{ d.quality|length }}){% endif %}</a> ·
+<a href="{% url 'analytics:briefs' scope.kind %}">{% translate "Сводки" %}</a></p>
+<div class="aio-card p-3 mb-3 small" role="note">{% translate "Демонстрационные данные NOVA Demo вымышлены: они показывают, как работает расчёт, а не эффект системы." %}</div>
+
+<form method="get" class="aio-card p-3 mb-3 aio-filters" aria-label="{% translate 'Фильтры' %}">
+  <div class="row g-2">
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-as_of">{% translate "Дата среза" %}</label><input class="form-control form-control-sm" type="date" id="f-as_of" name="as_of" value="{{ flt.as_of|date:'Y-m-d' }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-hf">{% translate "Выход с" %}</label><input class="form-control form-control-sm" type="date" id="f-hf" name="hire_from" value="{{ flt.hire_from|date:'Y-m-d' }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-ht">{% translate "Выход по" %}</label><input class="form-control form-control-sm" type="date" id="f-ht" name="hire_to" value="{{ flt.hire_to|date:'Y-m-d' }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-dept">{% translate "Подразделение" %}</label><select class="form-select form-select-sm" id="f-dept" name="dept"><option value="">{% translate "все" %}</option>{% for v, l in opts.dept %}<option value="{{ v }}"{% if flt.dept == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-job">{% translate "Должность" %}</label><select class="form-select form-select-sm" id="f-job" name="job"><option value="">{% translate "все" %}</option>{% for v, l in opts.job %}<option value="{{ v }}"{% if flt.job == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-loc">{% translate "Локация" %}</label><select class="form-select form-select-sm" id="f-loc" name="loc"><option value="">{% translate "все" %}</option>{% for v, l in opts.loc %}<option value="{{ v }}"{% if flt.loc == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-wf">{% translate "Формат работы" %}</label><select class="form-select form-select-sm" id="f-wf" name="work_format"><option value="">{% translate "все" %}</option>{% for v, l in opts.work_format %}<option value="{{ v }}"{% if flt.work_format == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    {% if scope.is_hr %}<div class="col-6 col-md-3"><label class="form-label small" for="f-mgr">{% translate "Руководитель" %}</label><select class="form-select form-select-sm" id="f-mgr" name="manager"><option value="">{% translate "все" %}</option>{% for v, l in opts.manager %}<option value="{{ v }}"{% if flt.manager == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>{% endif %}
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-mnt">{% translate "Наставник" %}</label><select class="form-select form-select-sm" id="f-mnt" name="mentor"><option value="">{% translate "все" %}</option>{% for v, l in opts.mentor %}<option value="{{ v }}"{% if flt.mentor == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="f-pv">{% translate "Версия плана" %}</label><select class="form-select form-select-sm" id="f-pv" name="plan_version"><option value="">{% translate "все" %}</option>{% for v, l in opts.plan_version %}<option value="{{ v }}"{% if flt.plan_version == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="mt-2 d-flex flex-wrap gap-2"><button class="btn btn-primary btn-sm" type="submit">{% translate "Применить" %}</button>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ request.path }}">{% translate "Сбросить" %}</a></div>
+</form>
+
+<section class="row g-3 mb-3" aria-label="{% translate 'Ключевые показатели' %}">
+  <div class="col-6 col-lg"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Сейчас в адаптации" %}</div><div class="h4 mb-0">{{ d.cards.current }}</div></div></div>
+  <div class="col-6 col-lg"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Оффер / подготовка" %}</div><div class="h4 mb-0">{{ d.cards.pre }}</div></div></div>
+  <div class="col-6 col-lg"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Критичные заявки открыты" %}</div><div class="h4 mb-0">{{ d.cards.critical }}</div></div></div>
+  <div class="col-6 col-lg"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Планы на согласовании" %}</div><div class="h4 mb-0">{{ d.cards.review }}</div></div></div>
+  <div class="col-12 col-lg"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Открытые сигналы риска" %}</div><div class="h4 mb-0"><a href="{% url 'analytics:risks' %}">{{ d.cards.risks }}</a></div></div></div>
+</section>
+
+<div class="row g-3 mb-3">
+  <section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h5">{% translate "Воронка: от оффера до продуктивности" %}</h2>
+    {% translate "Воронка" as t %}{% translate "Люди; выход — в выбранном периоде, достижение и занятость — на дату среза." as c %}{% include "analytics/_bars.html" with chart=d.funnel title=t caption=c unit="" %}</div></section>
+  <section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h5">{% translate "Когорта 90 дней" %}</h2>
+    {% translate "Когорта 90 дней" as t %}{% blocktranslate asvar c with n=d.cohort.2.mature i=d.cohort.2.immature %}Зрелая когорта: {{ n }} чел.; незрелых (меньше 90 дней): {{ i }} — не входят. Показатели независимы: «достигли» не вычитается из «работают».{% endblocktranslate %}{% include "analytics/_bars.html" with chart=d.cohort_chart title=t caption=c unit="%" %}</div></section>
+</div>
+
+<section class="mb-3" aria-labelledby="cohort-h"><h2 class="h5" id="cohort-h">{% translate "Когорты 30 / 60 / 90 дней" %}</h2>
+<div class="aio-card p-0 aio-table-wrap"><table class="table table-sm mb-0">
+  <thead><tr><th scope="col">{% translate "Горизонт" %}</th><th scope="col">{% translate "Зрелые / незрелые" %}</th><th scope="col">{% translate "Достигли" %}</th><th scope="col">{% translate "Работают" %}</th><th scope="col">{% translate "Достигли и работают" %}</th><th scope="col">{% translate "Ранняя текучесть" %}</th><th scope="col">{% translate "в т. ч. добровольная" %}</th></tr></thead>
+  <tbody>{% for r in d.cohort %}<tr>
+    <th scope="row">D+{{ r.n }}</th><td>{{ r.mature }} / {{ r.immature }}</td>
+    <td><a href="{% url 'analytics:drilldown' scope.kind 'achieved' %}?{{ query }}&amp;h={{ r.n }}">{{ r.achieved|fmt }}</a> <span class="small text-muted">{{ r.achieved.num }}/{{ r.achieved.den }}</span></td>
+    <td><a href="{% url 'analytics:drilldown' scope.kind 'retention' %}?{{ query }}&amp;h={{ r.n }}">{{ r.retention|fmt }}</a> <span class="small text-muted">{{ r.retention.num }}/{{ r.retention.den }}</span></td>
+    <td><a href="{% url 'analytics:drilldown' scope.kind 'both' %}?{{ query }}&amp;h={{ r.n }}">{{ r.both|fmt }}</a> <span class="small text-muted">{{ r.both.num }}/{{ r.both.den }}</span></td>
+    <td><a href="{% url 'analytics:drilldown' scope.kind 'turnover' %}?{{ query }}&amp;h={{ r.n }}">{{ r.turnover|fmt }}</a> <span class="small text-muted">{{ r.turnover.num }}/{{ r.turnover.den }}</span></td>
+    <td><a href="{% url 'analytics:drilldown' scope.kind 'vol_turnover' %}?{{ query }}&amp;h={{ r.n }}">{{ r.vol_turnover|fmt }}</a>{% if r.vol_turnover.missing %} <span class="small text-muted">{% blocktranslate with m=r.vol_turnover.missing %}тип неизвестен: {{ m }}{% endblocktranslate %}</span>{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div></section>
+
+<section class="mb-3" aria-labelledby="time-h"><h2 class="h5" id="time-h">{% translate "Время до результата (медиана, календарные дни от выхода)" %}</h2>
+<div class="row g-3">{% for key, t in d.times.items %}<div class="col-6 col-lg-3">{% url 'analytics:drilldown' scope.kind key as u %}{% with link=u|add:"?"|add:query %}{% include "analytics/_tile.html" %}{% endwith %}</div>{% endfor %}</div>
+<div class="row g-3 mt-1"><div class="col-lg-6"><div class="aio-card p-3 h-100"><h3 class="h6">{% translate "Распределение TTP среди достигших" %}</h3>
+  {% translate "Распределение TTP" as t %}{% translate "Число людей по интервалам дней; не достигшие в распределение не входят." as c %}{% include "analytics/_bars.html" with chart=d.ttp_hist title=t caption=c unit="" %}</div></div>
+<div class="col-lg-6"><div class="aio-card p-3 h-100"><h3 class="h6">{% translate "TTP по должностям" %}</h3>
+  <p class="small text-muted">{% blocktranslate with m=min_group %}Должности различаются по содержанию работы и критериям — сравнение ориентировочное; при n меньше {{ m }} значение скрыто.{% endblocktranslate %}</p>
+  <div class="aio-table-wrap"><table class="table table-sm mb-0"><thead><tr><th scope="col">{% translate "Должность" %}</th><th scope="col">{% translate "Медиана" %}</th><th scope="col">n</th><th scope="col">{% translate "не достигли" %}</th></tr></thead>
+  <tbody>{% for r in d.by_job %}<tr><td>{{ r.job }}</td><td>{{ r|fmt }}</td><td>{{ r.n }}</td><td>{{ r.missing }}</td></tr>{% empty %}<tr><td colspan="4">{% translate "Нет данных." %}</td></tr>{% endfor %}</tbody></table></div></div></div></div>
+</section>
+
+<section class="mb-3" aria-labelledby="plan-h"><h2 class="h5" id="plan-h">{% translate "Выполнение планов" %}</h2>
+<p class="small text-muted">{% translate "«Сейчас» — только идущие адаптации; «За период» — все вышедшие в периоде. Срок наступил, если он раньше даты среза; отменённые задачи не учитываются; перенос не стирает задержку относительно исходного срока." %}</p>
+<div class="row g-3">
+  {% for key, t in d.plan_now.items %}{% if key != "on_time" %}<div class="col-6 col-lg-3">{% url 'analytics:drilldown' scope.kind key as u %}{% with link=u|add:"?current=1&"|add:query %}{% include "analytics/_tile.html" %}{% endwith %}<div class="small text-muted">{% translate "сейчас" %}</div></div>{% endif %}{% endfor %}
+  <div class="col-6 col-lg-3">{% url 'analytics:drilldown' scope.kind 'on_time' as u %}{% with t=d.plan_period.on_time link=u|add:"?"|add:query %}{% include "analytics/_tile.html" %}{% endwith %}<div class="small text-muted">{% translate "за период" %}</div></div>
+</div></section>
+
+<div class="row g-3 mb-3">
+<section class="col-lg-6" aria-labelledby="learn-h"><h2 class="h5" id="learn-h">{% translate "Обучение и практика (текущие адаптации)" %}</h2>
+  <div class="row g-3">{% for key, t in d.learning.items %}<div class="col-12 col-sm-4">{% url 'analytics:drilldown' scope.kind key as u %}{% with link=u|add:"?current=1&"|add:query %}{% include "analytics/_tile.html" %}{% endwith %}</div>{% endfor %}</div></section>
+<section class="col-lg-6" aria-labelledby="ready-h"><h2 class="h5" id="ready-h">{% translate "Подготовка к выходу" %}</h2>
+  <div class="row g-3">{% for key, t in d.readiness.items %}<div class="col-12 col-sm-6">{% url 'analytics:drilldown' scope.kind key as u %}{% with link=u|add:"?"|add:query %}{% include "analytics/_tile.html" %}{% endwith %}</div>{% endfor %}</div>
+  <p class="small mt-2">{% blocktranslate with c=d.readiness.readiness.extra.critical_open %}Критичных незавершённых заявок: {{ c }}.{% endblocktranslate %}</p></section>
+</div>
+
+<div class="row g-3 mb-3">
+<section class="col-lg-6" aria-labelledby="exp-h"><div class="aio-card p-3 h-100"><h2 class="h5" id="exp-h">{% translate "Опыт новичков (итоговая анкета)" %}</h2>
+  <p class="small">{% translate "Доля ответивших" %}: {{ d.response_rate|fmt }} ({{ d.response_rate.num|default:0 }}/{{ d.response_rate.den|default:0 }}). {% translate "N/A и пропуски в среднее не входят." %}</p>
+  {% if d.experience %}<div class="aio-table-wrap"><table class="table table-sm mb-0"><thead><tr><th scope="col">{% translate "Вопрос" %}</th><th scope="col">{% translate "Среднее" %}</th><th scope="col">n</th></tr></thead>
+  <tbody>{% for r in d.experience %}<tr><td>{{ r.text|lang_text:LANGUAGE_CODE }}</td><td>{{ r.avg|default_if_none:"N/A" }}</td><td>{{ r.n }}</td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="aio-empty p-2">{% blocktranslate with n=d.responses m=min_group %}Ответов: {{ n }}; итоги показываются от {{ m }}.{% endblocktranslate %}</div>{% endif %}</div></section>
+<section class="col-lg-6" aria-labelledby="org-h"><div class="aio-card p-3 h-100"><h2 class="h5" id="org-h">{% translate "Поддержка и проблемы" %}</h2>
+  <p class="small mb-1">{% translate "Обязательства руководителя/наставника (сейчас)" %}: <strong>{{ d.plan_now.commitment|fmt }}</strong> ({{ d.plan_now.commitment.num|default:0 }}/{{ d.plan_now.commitment.den|default:0 }})</p>
+  <p class="small mb-1">{% translate "Время решения проблем (медиана)" %}: <strong>{{ d.blocker_time|fmt }}</strong> · {% blocktranslate with n=d.blocker_time.n o=d.blocker_time.extra.open %}закрыто: {{ n }}, открыто: {{ o }}{% endblocktranslate %}</p>
+  <h3 class="h6 mt-2">{% translate "Нагрузка наставников (идущие адаптации)" %}</h3>
+  {% if d.mentor_load %}<ul class="small mb-0">{% for name, n in d.mentor_load %}<li>{{ name }} — {{ n }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет данных." %}</p>{% endif %}
+  {% if exit %}<h3 class="h6 mt-2">{% translate "Уход в период адаптации" %}</h3>
+  <p class="small mb-1">{% translate "Официальные причины" %}: {% for l, n in exit.official %}{{ l }} — {{ n }}{% if not forloop.last %}; {% endif %}{% empty %}{% translate "нет" %}{% endfor %}</p>
+  <p class="small mb-0">{% translate "По словам сотрудников" %}: {% for l, n in exit.reported %}{{ l|lang_text:LANGUAGE_CODE }} — {{ n }}{% if not forloop.last %}; {% endif %}{% empty %}{% translate "нет ответов" %}{% endfor %}</p>{% endif %}
+</div></section>
+</div>
+
+<section class="mb-3" aria-labelledby="dq-h"><h2 class="h5" id="dq-h">{% translate "Качество данных" %}</h2>
+{% if d.quality %}<ul class="small">{% for i in d.quality %}<li><span class="aio-status {% if i.level == 'error' %}aio-status-withdrawn{% endif %}">{% if i.level == "error" %}{% translate "ошибка" %}{% elif i.level == "warning" %}{% translate "предупреждение" %}{% else %}{% translate "к сведению" %}{% endif %}</span> {{ i.message }} — {{ i.count }}</li>{% endfor %}</ul>
+<a class="small" href="{% url 'analytics:quality' scope.kind %}?{{ query }}">{% translate "Подробно" %}</a>{% else %}<p class="small">{% translate "Проблем не найдено." %}</p>{% endif %}</section>
+
+{% if scope.is_hr %}<section class="mb-3 aio-card p-3"><h2 class="h6">{% translate "Сохранить срез" %}</h2>
+<form method="post" action="{% url 'analytics:snapshot' %}?{{ query }}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Зафиксировать показатели на дату среза" %}</button></form>
+{% if snapshots %}<ul class="small mt-2 mb-0">{% for s in snapshots %}<li>{{ s.created_at|date:"d.m.Y H:i" }} · {% translate "срез" %} {{ s.as_of|date:"d.m.Y" }} · {{ s.passport_version }}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Вход" %}{% endblock %}
+{% block content %}
+<div class="aio-login mx-auto mt-3 mt-md-5">
+  <div class="aio-card p-4">
+    <h1 class="mb-1">{% translate "Вход в AI Onboarding" %}</h1>
+    <p class="mb-3">{% translate "Управление выходом новых сотрудников на продуктивность." %}</p>
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+    {% endif %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label" for="id_username">{% translate "Логин" %}</label>
+        <input class="form-control" type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" required
+               value="{{ form.username.value|default:'' }}" autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="id_password">{% translate "Пароль" %}</label>
+        <input class="form-control" type="password" name="password" id="id_password" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-primary w-100">{% translate "Войти" %}</button>
+    </form>
+    <p class="small mt-3 mb-0">{% translate "Самостоятельной регистрации нет: учётные записи создаёт HR. Демонстрационная версия — все данные вымышленные." %}</p>
+  </div>
+</div>
+{% endblock %}

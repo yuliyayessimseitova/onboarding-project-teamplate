@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n analytics_tags %}
+{% block title %}{% translate "Сводки" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Сводки" %}</h1>
+<nav class="mb-3" aria-label="{% translate 'Период сводки' %}"><div class="btn-group">
+  <a class="btn btn-sm btn-outline-primary{% if period == 'daily' %} active{% endif %}" href="?period=daily"{% if period == 'daily' %} aria-current="page"{% endif %}>{% translate "День" %}</a>
+  <a class="btn btn-sm btn-outline-primary{% if period == 'weekly' %} active{% endif %}" href="?period=weekly"{% if period == 'weekly' %} aria-current="page"{% endif %}>{% translate "Неделя" %}</a>
+  <a class="btn btn-sm btn-outline-primary{% if period == 'monthly' %} active{% endif %}" href="?period=monthly"{% if period == 'monthly' %} aria-current="page"{% endif %}>{% translate "Месяц" %}</a></div></nav>
+<p class="small">{% blocktranslate with d=b.as_of|date:"d.m.Y" %}На {{ d }}. Только данные в пределах ваших прав; рассчитано кодом, без ИИ.{% endblocktranslate %}</p>
+{% if period == "daily" %}
+<div class="row g-3">
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Выходы в ближайшие 7 дней" %}</h2>
+  {% if b.upcoming %}<ul class="small mb-0">{% for c in b.upcoming %}<li>{{ c.start_at|date:"d.m.Y H:i" }} · {{ c.episode.employee.full_name }} · {{ c.job_profile.title }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет." %}</p>{% endif %}</div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Критичные заявки не выполнены" %}</h2>
+  {% if b.critical %}<ul class="small mb-0">{% for r in b.critical %}<li>{{ r.case.episode.employee.full_name }}: {{ r.title }} · {% translate "срок" %} {{ r.due_date|date:"d.m.Y" }} · {{ r.get_status_display }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет." %}</p>{% endif %}</div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Открытые сигналы риска" %}</h2>
+  {% if b.risks %}<ul class="small mb-0">{% for r in b.risks %}<li><a href="{% url 'analytics:risk_detail' r.pk %}">{{ r.episode.employee.full_name }}</a> · {{ r.get_severity_display }} · {{ r.get_status_display }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет." %}</p>{% endif %}</div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Планы ждут согласования" %}</h2>
+  {% if b.review %}<ul class="small mb-0">{% for p in b.review %}<li>{{ p.episode.employee.full_name }}{% if p.approval_due %} · {% translate "до" %} {{ p.approval_due|date:"d.m.Y" }}{% endif %}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет." %}</p>{% endif %}</div></section>
+</div>
+{% elif period == "weekly" %}
+<div class="row g-3">
+<section class="col-md-4"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Задач выполнено за 7 дней" %}</div><div class="h4 mb-0">{{ b.done }}</div></div></section>
+<section class="col-md-4"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Просрочено сейчас" %}</div><div class="h4 mb-0">{{ b.overdue }}</div></div></section>
+<section class="col-md-4"><div class="aio-card p-3 h-100"><div class="small text-muted">{% translate "Новых сигналов риска" %}</div><div class="h4 mb-0">{{ b.new_risks }}</div></div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Действия с ближайшим сроком" %}</h2>
+  {% if b.due_actions %}<ul class="small mb-0">{% for a in b.due_actions %}<li>{{ a.due_on|date:"d.m.Y" }} · {{ a.risk.episode.employee.full_name }}: {{ a.action|truncatechars:90 }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет." %}</p>{% endif %}</div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Нагрузка наставников" %}</h2>
+  {% if b.mentor_load %}<ul class="small mb-0">{% for name, n in b.mentor_load %}<li>{{ name }} — {{ n }}</li>{% endfor %}</ul>{% else %}<p class="small mb-0">{% translate "Нет." %}</p>{% endif %}
+  <p class="small mt-2 mb-0">{% translate "Встреч за неделю" %}: {{ b.meetings }}</p></div></section>
+</div>
+{% else %}
+<div class="row g-3">
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Продуктивность и удержание" %}</h2>
+  <p class="small">{% translate "TTP подтверждённых за 30 дней (медиана)" %}: <strong>{{ b.ttp_recent|default_if_none:"N/A" }}</strong> {% translate "дн." %}, n={{ b.ttp_n }}{% if b.ttp_n and b.ttp_n < min_group %} · <span class="text-danger">{% translate "малая выборка" %}</span>{% endif %}</p>
+  <ul class="small mb-0">{% for r in b.cohort %}<li>D+{{ r.n }}: {% translate "достигли" %} {{ r.achieved.value|default_if_none:"N/A" }} %, {% translate "работают" %} {{ r.retention.value|default_if_none:"N/A" }} %, {% translate "ушли" %} {{ r.turnover.value|default_if_none:"N/A" }} % ({% translate "зрелых" %} {{ r.mature }})</li>{% endfor %}</ul></div></section>
+<section class="col-lg-6"><div class="aio-card p-3 h-100"><h2 class="h6">{% translate "Обратная связь" %}</h2>
+  <p class="small">{% translate "Доля ответивших на итоговую анкету" %}: {{ b.survey.response_rate.value|default_if_none:"N/A" }} %</p>
+  {% if b.exit %}<p class="small mb-1">{% translate "Официальные причины ухода" %}: {% for l, n in b.exit.official %}{{ l }} — {{ n }}{% if not forloop.last %}; {% endif %}{% empty %}{% translate "нет" %}{% endfor %}</p>
+  <p class="small mb-0">{% translate "По словам сотрудников" %}: {% for l, n in b.exit.reported %}{{ l|lang_text:LANGUAGE_CODE }} — {{ n }}{% if not forloop.last %}; {% endif %}{% empty %}{% translate "нет ответов" %}{% endfor %}</p>{% endif %}
+  {% if b.improvements is not None %}<p class="small mt-2 mb-0">{% translate "Улучшения" %}: {% for s, n in b.improvements.items %}{{ s }} — {{ n }}{% if not forloop.last %}; {% endif %}{% empty %}{% translate "нет" %}{% endfor %}. <a href="{% url 'analytics:roi' %}">{% translate "Сценарная модель ROI" %}</a>{% endif %}</div></section>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Пребординг" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Пребординг: подготовка к выходу" %}</h1>
+<div class="d-flex flex-wrap gap-2 my-3">
+  <a class="btn btn-primary" href="{% url 'preboarding:new' %}">{% translate "Новый выход" %}</a>
+  <a class="btn btn-outline-primary" href="?show={% if show == 'active' %}all{% else %}active{% endif %}">{% if show == "active" %}{% translate "Показать все, включая закрытые" %}{% else %}{% translate "Только текущие" %}{% endif %}</a>
+  <a class="btn btn-outline-primary" href="{% url 'agent:automation' %}">{% translate "Автоматизация и почта" %}</a>
+</div>
+{% if rows %}
+<div class="aio-card p-0 aio-table-wrap">
+  <table class="table mb-0">
+    <thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Выход" %}</th><th scope="col" class="aio-nowrap">{% translate "Статус" %}</th><th scope="col">{% translate "Готовность" %}</th><th scope="col">{% translate "Критичные пункты" %}</th></tr></thead>
+    <tbody>
+    {% for row in rows %}{% with c=row.case r=row.ready %}
+      <tr>
+        <td><a href="{% url 'preboarding:detail' c.pk %}">{{ c.episode.employee.full_name }}</a><div class="small">{{ c.job_profile.title }} · {{ c.location.name }}</div></td>
+        <td class="aio-nowrap">{{ c.start_at|date:"d.m.Y H:i" }}</td>
+        <td><span class="aio-status">{{ c.get_status_display }}</span>{% if not c.offer_accepted or not c.date_confirmed %}<div class="small">{% if not c.offer_accepted %}{% translate "оффер не принят" %}{% endif %}{% if not c.offer_accepted and not c.date_confirmed %}; {% endif %}{% if not c.date_confirmed %}{% translate "дата не подтверждена" %}{% endif %}</div>{% endif %}</td>
+        <td>{% if r.applicable %}{{ r.percent }}% <span class="small">({{ r.done }}/{{ r.applicable }})</span>{% else %}—{% endif %}</td>
+        <td>{% if r.applicable %}{% if r.gate_ready %}<span class="aio-status aio-status-completed">{% translate "готовы" %}</span>{% else %}<span class="aio-status aio-status-withdrawn">{% blocktranslate with n=r.critical_missing|length %}не готово: {{ n }}{% endblocktranslate %}</span>{% endif %}{% else %}—{% endif %}</td>
+      </tr>
+    {% endwith %}{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="aio-empty p-3">{% translate "Нет текущих выходов. Нажмите «Новый выход», чтобы оформить сотрудника." %}</div>
+{% endif %}
+{% endblock %}

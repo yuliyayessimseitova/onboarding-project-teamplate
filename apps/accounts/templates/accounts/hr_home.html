@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "HR: обзор" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Обзор адаптации" %}</h1>
+<p>{% translate "Данные из базы приложения по вашей организации." %}</p>
+{% if review %}
+<div class="aio-empty p-3 mt-3" role="status">
+  {% blocktranslate with p=review.period n=review.pending.count %}Ежемесячная проверка за {{ p }}: ждут решения {{ n }} пунктов (устаревшие, изменённые и неполные справочники и документы).{% endblocktranslate %}
+  <a href="{% url 'knowledge:review' %}">{% translate "Открыть проверку" %}</a>
+</div>
+{% endif %}
+<section aria-labelledby="kpi-title" class="mt-3">
+  <h2 id="kpi-title" class="visually-hidden">{% translate "Ключевые показатели" %}</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-3"><div class="aio-card aio-kpi p-3 h-100">
+      <div class="aio-kpi-value">{{ employees_count }}</div><div>{% translate "Карточек сотрудников" %}</div></div></div>
+    {% for s in summary %}
+    <div class="col-6 col-md-3"><div class="aio-card aio-kpi p-3 h-100">
+      <div class="aio-kpi-value">{{ s.count }}</div><div>{{ s.label|capfirst }}</div></div></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="mt-4" aria-labelledby="active-title">
+  <h2 id="active-title">{% translate "Текущие выходы и адаптация" %}</h2>
+  {% if active_episodes %}
+  <div class="aio-card p-0 aio-table-wrap">
+    <table class="table mb-0">
+      <thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Должность" %}</th><th scope="col">{% translate "Статус" %}</th><th scope="col">{% translate "Руководитель" %}</th><th scope="col">{% translate "Наставник" %}</th><th scope="col">{% translate "Выход" %}</th></tr></thead>
+      <tbody>
+      {% for episode in active_episodes %}
+        <tr>
+          <td><a href="{% url 'accounts:person_detail' episode.employee.pk %}">{{ episode.employee.full_name }}</a></td>
+          <td>{{ episode.employee.position_title|default:"—" }}</td>
+          <td>{% include "includes/status_badge.html" %}</td>
+          <td>{{ episode.manager.short_name|default:"—" }}</td>
+          <td>{{ episode.mentor.short_name|default:"—" }}</td>
+          <td>{{ episode.actual_start_date|default:episode.planned_start_date|default:"—" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="aio-empty p-3">{% translate "Сейчас нет сотрудников на этапе оффера, подготовки или адаптации." %}</div>
+  {% endif %}
+</section>
+<section class="mt-4" aria-labelledby="next-title">
+  <h2 id="next-title">{% translate "Скоро здесь" %}</h2>
+  <div class="row g-3">
+    <div class="col-md-4">{% translate "Критические блокеры пребординга" as t %}{% include "includes/dev_note.html" with title=t stage="03" %}</div>
+    <div class="col-md-4">{% translate "Несогласованные планы" as t %}{% include "includes/dev_note.html" with title=t stage="04" %}</div>
+    <div class="col-md-4">{% translate "Аналитика и когорты" as t %}{% include "includes/dev_note.html" with title=t stage="10" %}</div>
+  </div>
+</section>
+{% endblock %}

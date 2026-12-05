@@ -1,0 +1,11 @@
+{% load i18n %}{% get_current_language as LANG %}
+<form method="post" action="{% url 'accounts:set_language' %}" class="aio-lang m-0" aria-label="{% translate 'Язык интерфейса' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div class="btn-group" role="group" aria-label="{% translate 'Язык интерфейса' %}">
+    {% for code, name in available_languages %}
+      <button type="submit" name="language" value="{{ code }}" class="btn btn-sm btn-outline-primary"
+              lang="{{ code }}" title="{{ name }}" aria-pressed="{% if code == LANG %}true{% else %}false{% endif %}">{{ code|upper }}</button>
+    {% endfor %}
+  </div>
+</form>

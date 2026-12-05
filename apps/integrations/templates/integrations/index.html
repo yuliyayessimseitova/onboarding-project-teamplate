@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Интеграции" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Интеграции" %}</h1>
+<section class="aio-card p-3 mb-3" aria-labelledby="g-title">
+  <h2 id="g-title" class="h5">Google Drive / Sheets</h2>
+  <p>{% translate "Статус" %}: <strong>{{ conn.get_status_display }}</strong>{% if conn.connected_at %} · {% translate "подключено" %} {{ conn.connected_at|date:"d.m.Y H:i" }}{% endif %}</p>
+  <p class="small mb-1">{% translate "Последний успешный запрос" %}: {{ conn.last_success_at|date:"d.m.Y H:i"|default:"—" }}</p>
+  {% if conn.last_error %}<p class="small text-danger mb-1">{% translate "Последняя ошибка" %}: {{ conn.last_error }} ({{ conn.last_error_at|date:"d.m.Y H:i" }})</p>{% endif %}
+  {% if not configured %}
+    <div class="aio-empty p-3 mt-2">
+      <p class="mb-1">{% translate "Google не настроен: нет OAuth-клиента. Локальное хранилище документов работает без Google." %}</p>
+      <p class="mb-0 small">{% translate "Как настроить — docs/INTEGRATIONS.md. Адрес возврата (redirect URI) для настройки клиента:" %} <code>{{ redirect_uri }}</code></p>
+    </div>
+  {% else %}
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <form method="post" action="{% url 'integrations:google_connect' %}" class="m-0">{% csrf_token %}<button class="btn btn-primary" type="submit">{% if conn.secret_ref %}{% translate "Переподключить" %}{% else %}{% translate "Подключить Google" %}{% endif %}</button></form>
+      {% if conn.secret_ref %}<form method="post" action="{% url 'integrations:google_disconnect' %}" class="m-0">{% csrf_token %}<button class="btn btn-outline-primary" type="submit">{% translate "Отключить" %}</button></form>{% endif %}
+    </div>
+    <p class="small mt-2 mb-0">{% translate "Запрашиваемые права:" %} {% for s in scopes %}<code>{{ s }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}. {% translate "Приложение читает только папки из списка ниже." %}</p>
+  {% endif %}
+</section>
+<section class="aio-card p-3 mb-3" aria-labelledby="f-title">
+  <h2 id="f-title" class="h5">{% translate "Разрешённые папки Google Drive" %}</h2>
+  {% for f in folders %}
+    <div class="mb-2"><strong>{{ f.name }}</strong> <code class="small">{{ f.folder_id }}</code>{% if not f.is_active %} · {% translate "выключена" %}{% endif %}
+      <div class="small">{% translate "Последнее успешное обновление" %}: {{ f.last_success_at|date:"d.m.Y H:i"|default:"никогда" }}{% if f.last_error %} · <span class="text-danger">{{ f.last_error }}</span>{% endif %}</div>
+      <form method="post" action="{% url 'integrations:folder_toggle' f.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-link btn-sm p-0" type="submit">{% if f.is_active %}{% translate "выключить" %}{% else %}{% translate "включить" %}{% endif %}</button></form>
+    </div>
+  {% empty %}<p class="small">{% translate "Папок нет." %}</p>{% endfor %}
+  <form method="post" action="{% url 'integrations:folder_add' %}" class="row g-2 align-items-end mt-1">{% csrf_token %}
+    <div class="col-md-4"><label class="form-label small" for="fname">{% translate "Название" %}</label><input class="form-control form-control-sm" id="fname" name="name" required></div>
+    <div class="col-md-6"><label class="form-label small" for="fid">{% translate "Ссылка на папку или её ID" %}</label><input class="form-control form-control-sm" id="fid" name="folder" required></div>
+    <div class="col-md-2"><button class="btn btn-outline-primary btn-sm w-100" type="submit">{% translate "Добавить" %}</button></div>
+  </form>
+  {% if folders %}<form method="post" action="{% url 'integrations:sync' %}" class="mt-3">{% csrf_token %}<button class="btn btn-primary" type="submit">{% translate "Синхронизировать сейчас" %}</button></form>{% endif %}
+</section>
+<section class="aio-card p-3 mb-3" aria-labelledby="cal-title">
+  <h2 id="cal-title" class="h5">Google Calendar</h2>
+  <p>{% translate "Статус" %}: <strong>{{ gcal.get_status_display }}</strong>{% if gcal.last_error %} · <span class="text-danger small">{{ gcal.last_error }}</span>{% endif %}</p>
+  <p class="small">{% translate "Используется для проверки занятости (только интервалы «занято») и тестовых приглашений на подтверждённый адрес. Без подключения встречи планируются по рабочему календарю и отсутствиям, а в карточке встречи видно, что занятость не проверялась." %}</p>
+  {% if configured %}<div class="d-flex flex-wrap gap-2">
+    <form method="post" action="{% url 'integrations:gcal_connect' %}" class="m-0">{% csrf_token %}<button class="btn btn-outline-primary" type="submit">{% if gcal.secret_ref %}{% translate "Переподключить" %}{% else %}{% translate "Подключить календарь" %}{% endif %}</button></form>
+    {% if gcal.secret_ref %}<form method="post" action="{% url 'integrations:gcal_disconnect' %}" class="m-0">{% csrf_token %}<button class="btn btn-outline-primary" type="submit">{% translate "Отключить" %}</button></form>{% endif %}
+  </div><p class="small mt-2 mb-0">{% translate "Адрес возврата (redirect URI):" %} <code>{{ gcal_redirect }}</code></p>{% endif %}
+</section>
+<section class="aio-card p-3 mb-3" aria-labelledby="ai-title">
+  <h2 id="ai-title" class="h5">{% translate "Текстовый ИИ (Anthropic)" %}</h2>
+  {% include "plans/_ai_status.html" %}
+  <p class="small">{% translate "Ключ задаётся только в настройках окружения (облачная среда, Codespaces или сервер), не в чате и не в этом интерфейсе. Пошагово — docs/INTEGRATIONS.md, §3." %}</p>
+  <h3 class="h6">{% translate "Последние запросы" %}</h3>
+  <ul class="list-unstyled small mb-0">{% for r in ai_requests %}<li>{{ r.created_at|date:"d.m.Y H:i" }} · {{ r.purpose }} · {{ r.get_status_display }}{% if r.was_sent %} · {{ r.input_tokens }}/{{ r.output_tokens }} {% translate "токенов" %} · ${{ r.cost_usd }}{% endif %}{% if r.error_message %} · {{ r.error_message }}{% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+</section>
+<section class="aio-card p-3" aria-labelledby="r-title">
+  <h2 id="r-title" class="h5">{% translate "Журнал синхронизаций" %}</h2>
+  <ul class="list-unstyled small mb-0">{% for r in runs %}<li>{{ r.started_at|date:"d.m.Y H:i" }} · {{ r.get_status_display }}{% if r.stats %} · {% blocktranslate with n=r.stats.new_documents v=r.stats.new_versions u=r.stats.unchanged %}новых документов {{ n }}, новых версий {{ v }}, без изменений {{ u }}{% endblocktranslate %}{% endif %}{% if r.error %} · <span class="text-danger">{{ r.error }}</span>{% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+</section>
+{% endblock %}

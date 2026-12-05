@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Настройки" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Настройки и язык" %}</h1>
+<div class="aio-card p-4 mt-3 aio-login">
+  <form method="post">{% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ form.language.id_for_label }}">{% translate "Язык интерфейса" %}</label>
+      <select class="form-select" name="{{ form.language.html_name }}" id="{{ form.language.id_for_label }}">
+        {% for code, name in form.fields.language.choices %}<option value="{{ code }}" lang="{{ code }}"{% if code == form.language.value %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+      <div class="form-text">{% translate "Выбор сохраняется в вашем профиле и действует на всех устройствах." %}</div>
+    </div>
+    <button class="btn btn-primary" type="submit">{% translate "Сохранить" %}</button>
+  </form>
+  <hr>
+  <a href="{% url 'accounts:password_change' %}">{% translate "Сменить пароль" %}</a>
+</div>
+{% endblock %}

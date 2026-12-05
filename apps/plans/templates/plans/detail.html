@@ -1,0 +1,127 @@
+{% extends "base.html" %}{% load i18n plans_tags %}
+{% block title %}{% translate "План адаптации" %}{% endblock %}
+{% block content %}
+<h1>{% translate "План адаптации" %}: {{ plan.episode.employee.full_name }}</h1>
+<p class="mb-1">{{ plan.job_profile.title }} · <span class="aio-status aio-plan-{{ plan.status }}">{{ plan.get_status_display }}</span>
+  {% if version %} · {% blocktranslate with n=version.number %}текущая версия {{ n }}{% endblocktranslate %} ({{ version.get_origin_display }}, {{ version.created_at|date:"d.m.Y H:i" }}{% if version.author %}, {{ version.author.get_full_name|default:version.author.username }}{% endif %}){% endif %}</p>
+{% if plan.approval_due and plan.status == "review" %}<p class="small mb-1">{% translate "Срок согласования" %}: {{ plan.approval_due|date:"d.m.Y" }}. {% translate "Без явного решения руководителя план не утверждается." %}</p>{% endif %}
+{% if plan.approved_version %}<p class="small mb-1">{% blocktranslate with n=plan.approved_version.number %}Утверждена версия {{ n }}.{% endblocktranslate %}{% if plan.baseline_version %} {% blocktranslate with n=plan.baseline_version.number %}Baseline — версия {{ n }} (не меняется).{% endblocktranslate %}{% endif %}</p>{% endif %}
+
+{% if rel == "hr" %}{% include "plans/_ai_status.html" %}{% endif %}
+{% if plan.generation == "queued" or plan.generation == "running" %}<div class="aio-card p-3 mb-3">{% translate "Проект ИИ" %}: {{ plan.get_generation_display }}. {% translate "Обновите страницу через минуту." %}</div>{% endif %}
+{% if plan.generation == "failed" %}<div class="aio-card p-3 mb-3 border-danger"><strong class="text-danger">{% translate "Проект ИИ не создан" %}</strong>: {{ plan.generation_error }}</div>{% endif %}
+
+{% if rel == "hr" and plan.editable %}
+<section class="aio-card p-3 mb-3" aria-labelledby="src-title">
+  <h2 id="src-title" class="h5">{% translate "Откуда взять план" %}</h2>
+  {% if templates %}
+  <form method="post" action="{% url 'plans:action' plan.pk 'template' %}" class="row g-2 align-items-end mb-2">{% csrf_token %}<input type="hidden" name="lock" value="{{ plan.lock_version }}">
+    <div class="col-md-8"><label class="form-label small" for="tpl">{% translate "Утверждённый шаблон для должности" %}</label>
+      <select class="form-select" id="tpl" name="template">{% for t in templates %}<option value="{{ t.pk }}">{{ t.title }} (v{{ t.approved_version.number }})</option>{% endfor %}</select></div>
+    <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">{% translate "Создать версию из шаблона" %}</button></div>
+  </form>
+  {% else %}<p class="small">{% translate "Для этой должности нет утверждённого шаблона." %}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data" action="{% url 'plans:action' plan.pk 'generate' %}" class="row g-2 align-items-end">{% csrf_token %}
+    <div class="col-md-4"><label class="form-label small" for="jd">{% translate "Должностная инструкция из базы знаний" %}</label>
+      <select class="form-select" id="jd" name="document"><option value="">—</option>{% for d in jds %}<option value="{{ d.pk }}"{% if d.pk == plan.generation_document_id %} selected{% endif %}>{{ d.title }}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label small" for="jdf">{% translate "или загрузить файл (PDF, DOCX, TXT)" %}</label><input class="form-control" type="file" id="jdf" name="jd_file"></div>
+    <div class="col-md-4"><button class="btn btn-outline-primary w-100" type="submit">{% translate "Проект ИИ по должностной инструкции" %}</button></div>
+  </form>
+  <p class="small mt-2 mb-0">{% translate "ИИ получает только должность, профиль успешности и тексты документов — без ФИО и контактов сотрудника. Результат — черновик с источниками, пробелами и вопросами руководителю." %}</p>
+</section>
+{% endif %}
+
+{% if version %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+  {% if can_edit %}<a class="btn btn-primary" href="{% url 'plans:edit' plan.pk %}">{% translate "Редактировать" %}</a>{% endif %}
+  {% if can_edit and version.status != "review" %}
+    <form method="post" action="{% url 'plans:action' plan.pk 'submit' %}" class="m-0">{% csrf_token %}<input type="hidden" name="lock" value="{{ plan.lock_version }}"><button class="btn btn-outline-primary" type="submit"{% if errors %} disabled{% endif %}>{% if plan.status == "review" %}{% translate "Проверено — вернуть на согласование" %}{% else %}{% translate "Отправить руководителю на согласование" %}{% endif %}</button></form>
+  {% endif %}
+  {% if rel != "mentor" %}<a class="btn btn-outline-primary" href="{% url 'plans:export' plan.pk %}">{% translate "Скачать XLSX" %}</a>{% endif %}
+  {% if can_edit %}<a class="btn btn-outline-primary" href="{% url 'plans:import' plan.pk %}">{% translate "Загрузить XLSX" %}</a>{% endif %}
+</div>
+
+<section class="aio-card p-3 mb-3" aria-labelledby="chk-title">
+  <h2 id="chk-title" class="h5">{% translate "Проверка правилами" %}</h2>
+  <p class="small">{% translate "Автоматическая проверка: структура, день 1 (знакомство и первая безопасная задача), практика со второго дня, обязательная безопасность, сохранность обязательных мероприятий, перегрузка дней, источники." %}</p>
+  {% if not errors and not warnings %}<p class="mb-0">{% translate "Замечаний нет." %}</p>{% endif %}
+  {% for i in errors %}<p class="text-danger small mb-1">{% translate "Ошибка" %}: {{ i.message }}{% if i.task_id %} ({{ i.task_id }}){% endif %}</p>{% endfor %}
+  {% for i in warnings %}<p class="aio-warning-text small mb-1">{% translate "Внимание" %}: {{ i.message }}{% if i.task_id %} ({{ i.task_id }}){% endif %}</p>{% endfor %}
+  {% if change %}<h3 class="h6 mt-2">{% blocktranslate with a=previous.number b=version.number %}Что изменилось: версия {{ a }} → {{ b }}{% endblocktranslate %}</h3>{% include "plans/_diff.html" %}{% endif %}
+</section>
+
+{% if can_decide %}
+<section class="aio-card p-3 mb-3" aria-labelledby="dec-title">
+  <h2 id="dec-title" class="h5">{% translate "Ваше решение" %}</h2>
+  <form method="post" class="m-0">{% csrf_token %}<input type="hidden" name="lock" value="{{ plan.lock_version }}"><input type="hidden" name="version" value="{{ version.number }}">
+    <label class="form-label small" for="dc">{% translate "Комментарий (обязателен при возврате или отклонении)" %}</label>
+    <textarea class="form-control mb-2" id="dc" name="comment" rows="2"></textarea>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" type="submit" formaction="{% url 'plans:action' plan.pk 'approve' %}"{% if errors %} disabled{% endif %}>{% blocktranslate with n=version.number %}Утвердить версию {{ n }}{% endblocktranslate %}</button>
+      <button class="btn btn-outline-primary" type="submit" formaction="{% url 'plans:action' plan.pk 'revision' %}">{% translate "Вернуть на доработку" %}</button>
+      <button class="btn btn-outline-danger" type="submit" formaction="{% url 'plans:action' plan.pk 'reject' %}">{% translate "Отклонить" %}</button>
+    </div>
+  </form>
+</section>
+{% endif %}
+{% if rel == "hr" and plan.status == "rejected" %}<form method="post" action="{% url 'plans:action' plan.pk 'restart' %}" class="mb-3">{% csrf_token %}<input type="hidden" name="lock" value="{{ plan.lock_version }}"><button class="btn btn-outline-primary" type="submit">{% translate "Начать доработку заново" %}</button></form>{% endif %}
+
+{% if version.summary or version.gaps or version.questions %}
+<section class="aio-card p-3 mb-3" aria-labelledby="gq-title">
+  <h2 id="gq-title" class="h5">{% translate "Пробелы и вопросы руководителю" %}</h2>
+  {% if version.summary %}<p>{{ version.summary }}</p>{% endif %}
+  {% if version.gaps %}<h3 class="h6">{% translate "Чего не хватает в источниках" %}</h3><ul>{% for g in version.gaps %}<li>{{ g }}</li>{% endfor %}</ul>{% endif %}
+  {% if version.questions %}<h3 class="h6">{% translate "Вопросы руководителю" %}</h3><ul class="mb-0">{% for q in version.questions %}<li>{{ q }}</li>{% endfor %}</ul>{% endif %}
+</section>{% endif %}
+{% if version.sources %}
+<section class="aio-card p-3 mb-3" aria-labelledby="s-title">
+  <h2 id="s-title" class="h5">{% translate "Источники" %}</h2>
+  <ul class="small mb-0">{% for s in version.sources %}<li><strong>{{ s.id }}</strong> · {{ s.title }}{% if s.version %} · v{{ s.version }}{% endif %}{% if s.note %} · {{ s.note }}{% endif %}</li>{% endfor %}</ul>
+</section>{% endif %}
+
+<h2 class="h5">{% blocktranslate with n=version.number d=version.duration_days %}Задачи версии {{ n }} ({{ d }} дней){% endblocktranslate %}</h2>
+{% include "plans/_tasks.html" %}
+{% else %}
+<div class="aio-empty p-3 mb-3">{% translate "У плана ещё нет версии: выберите утверждённый шаблон или запросите проект ИИ по должностной инструкции." %}</div>
+{% endif %}
+
+{% if active_groups %}
+<section class="mt-4" id="active" aria-labelledby="a-title">
+  <h2 id="a-title" class="h5">{% translate "Выполнение (активный план)" %}</h2>
+  <p class="small">{% blocktranslate with d=today|date:"d.m.Y" %}Сегодня по календарю системы: {{ d }}. Перенос срока не меняет baseline: просрочка относительно исходного срока сохраняется.{% endblocktranslate %}</p>
+  {% for g in active_groups %}<h3 class="h6 mt-2">{{ g.label }}</h3>
+  <div class="aio-card p-0 aio-table-wrap mb-2"><table class="table table-sm mb-0">
+    <thead><tr><th scope="col">{% translate "Задача" %}</th><th scope="col">{% translate "Срок (baseline → текущий)" %}</th><th scope="col">{% translate "Статус" %}</th>{% if rel != "mentor" %}<th scope="col">{% translate "Действия" %}</th>{% endif %}</tr></thead>
+    <tbody>{% for r in g.items %}{% with task=r.task %}<tr>
+      <td>{{ task.title }}{% if task.mandatory %} <span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}</td>
+      <td class="aio-nowrap">{{ task.baseline_due_date|date:"d.m.Y" }}{% if r.timing.moved %} → {{ task.due_date|date:"d.m.Y" }}{% endif %}
+        {% if r.timing.baseline_overdue_days %}<div class="small text-danger">{% blocktranslate with n=r.timing.baseline_overdue_days %}просрочка к baseline: {{ n }} дн.{% endblocktranslate %}</div>{% endif %}
+        {% if r.timing.current_overdue %}<div class="small text-danger">{% translate "просрочено по текущему сроку" %}</div>{% endif %}</td>
+      <td>{{ task.get_status_display }}</td>
+      {% if rel != "mentor" %}<td>{% if task.status != "done" and task.status != "cancelled" %}
+        <form method="post" action="{% url 'plans:task_status' task.pk %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="done"><button class="btn btn-link btn-sm p-0" type="submit">{% translate "выполнена" %}</button></form>
+        <details class="small"><summary>{% translate "перенести срок" %}</summary>
+          <form method="post" action="{% url 'plans:task_move' plan.pk task.pk %}" class="mt-1">{% csrf_token %}
+            <label class="form-label small" for="due-{{ task.pk }}">{% translate "Новый срок" %}</label><input class="form-control form-control-sm" type="date" id="due-{{ task.pk }}" name="due" value="{{ task.due_date|date:'Y-m-d' }}" required>
+            <label class="form-label small" for="why-{{ task.pk }}">{% translate "Причина" %}</label><input class="form-control form-control-sm" id="why-{{ task.pk }}" name="reason" required>
+            <button class="btn btn-outline-primary btn-sm mt-1" type="submit">{% translate "Перенести" %}</button></form></details>
+      {% endif %}</td>{% endif %}
+    </tr>{% endwith %}{% endfor %}</tbody></table></div>{% endfor %}
+</section>{% endif %}
+
+<div class="row g-3 mt-2">
+  <section class="col-lg-6" aria-labelledby="c-title">
+    <h2 id="c-title" class="h5">{% translate "Комментарии" %}</h2>
+    {% for c in comments %}<div class="aio-card p-2 mb-2 small"><strong>{{ c.author.get_full_name|default:c.author.username }}</strong> · {{ c.created_at|date:"d.m.Y H:i" }}{% if c.task_id %} · {{ c.task_id }}{% endif %}<div>{{ c.text|linebreaksbr }}</div></div>{% empty %}<p class="small">{% translate "Комментариев нет." %}</p>{% endfor %}
+    <form method="post" action="{% url 'plans:action' plan.pk 'comment' %}">{% csrf_token %}
+      <label class="form-label small" for="cm">{% translate "Новый комментарий" %}</label><textarea class="form-control mb-2" id="cm" name="comment" rows="2" required></textarea>
+      <label class="form-label small" for="ct">{% translate "К задаче (ID, необязательно)" %}</label><input class="form-control form-control-sm mb-2" id="ct" name="task_id" maxlength="40">
+      <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Добавить" %}</button></form>
+  </section>
+  <section class="col-lg-6" aria-labelledby="h-title">
+    <h2 id="h-title" class="h5">{% translate "История версий и решений" %}</h2>
+    <ul class="list-unstyled small">{% for v in versions %}<li class="mb-1"><a href="{% url 'plans:version' plan.pk v.number %}">v{{ v.number }}</a> · {{ v.get_status_display }} · {{ v.get_origin_display }} · {{ v.created_at|date:"d.m.Y H:i" }}{% if v.author %} · {{ v.author.get_full_name|default:v.author.username }}{% endif %}{% if v.note %}<div>{{ v.note }}</div>{% endif %}</li>{% endfor %}</ul>
+    <ul class="list-unstyled small mb-0">{% for d in decisions %}<li>{{ d.created_at|date:"d.m.Y H:i" }} · {{ d.get_kind_display }}{% if d.version %} (v{{ d.version.number }}){% endif %}{% if d.actor %} · {{ d.actor.get_full_name|default:d.actor.username }}{% endif %}{% if d.comment %} · «{{ d.comment|truncatechars:120 }}»{% endif %}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

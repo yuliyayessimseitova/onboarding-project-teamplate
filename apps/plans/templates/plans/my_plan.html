@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n plans_tags %}
+{% block title %}{% translate "Задачи и миссии" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Задачи и миссии" %}</h1>
+{% if not plan %}
+  <div class="aio-empty p-3">{% translate "Ваш план адаптации появится здесь после утверждения руководителем и выхода на работу. До этого пользуйтесь памяткой первого дня в базе знаний." %}</div>
+{% else %}
+  <p class="small">{% blocktranslate with d=today|date:"d.m.Y" %}Сегодня по календарю системы: {{ d }}. Задачи с подтверждением отмечает проверяющий.{% endblocktranslate %}</p>
+  {% for g in groups %}
+    <h2 class="h6 mt-3">{{ g.label }}</h2>
+    <ul class="list-unstyled">{% for r in g.items %}{% with task=r.task t=r.t %}
+      <li class="aio-card p-2 mb-2">
+        <div><strong>{{ task.title }}</strong>{% if task.mandatory %} <span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}</div>
+        <div class="small">{% translate "Срок" %}: {{ task.due_date|date:"d.m.Y" }} · {{ task.get_status_display }}{% if r.timing.current_overdue %} · <span class="text-danger">{% translate "просрочено" %}</span>{% endif %}</div>
+        <div class="small">{{ t.result }}{% if t.criterion %} · {% translate "критерий" %}: {{ t.criterion }}{% endif %}</div>
+        {% if task.review_comment and task.status != "done" %}<div class="small aio-note p-1 mt-1">{% translate "Комментарий проверяющего" %}: {{ task.review_comment }}</div>{% endif %}
+        {% if task.blocker_text %}<div class="small text-danger mt-1">{% translate "Блокер" %}: {{ task.blocker_text }}</div>{% elif task.blocker_resolution %}<div class="small mt-1">{% translate "Блокер снят" %}: {{ task.blocker_resolution }}</div>{% endif %}
+        {% if t.evidence == "none" and task.status != "done" %}
+          <form method="post" action="{% url 'plans:task_status' task.pk %}" class="mt-1">{% csrf_token %}<input type="hidden" name="status" value="done"><button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Отметить выполненной" %}</button></form>
+        {% elif task.status == "planned" or task.status == "in_progress" %}
+          <details class="small mt-1"><summary>{% translate "Отправить результат на подтверждение" %}</summary>
+            <form method="post" action="{% url 'plans:task_submit' task.pk %}" class="mt-1">{% csrf_token %}
+              <label class="form-label small" for="ev-{{ task.pk }}">{% translate "Что сделано" %}</label><textarea class="form-control form-control-sm mb-1" id="ev-{{ task.pk }}" name="text" rows="2" required></textarea>
+              <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Отправить" %}</button></form></details>
+        {% elif task.status == "submitted" %}<div class="small mt-1">{% translate "Ждёт подтверждения проверяющего." %}</div>{% endif %}
+        {% if task.status != "done" and task.status != "cancelled" and not task.blocker_text %}
+          <details class="small mt-1"><summary>{% translate "Что-то мешает?" %}</summary>
+            <form method="post" action="{% url 'plans:task_blocker' task.pk %}" class="mt-1">{% csrf_token %}
+              <label class="form-label small" for="bl-{{ task.pk }}">{% translate "Опишите препятствие" %}</label><input class="form-control form-control-sm mb-1" id="bl-{{ task.pk }}" name="text" maxlength="500" required>
+              <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Сообщить" %}</button></form></details>
+        {% endif %}
+      </li>{% endwith %}{% endfor %}</ul>
+  {% endfor %}
+{% endif %}
+{% endblock %}

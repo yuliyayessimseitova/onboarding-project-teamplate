@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n analytics_tags %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<h1>{{ p.name }}{% if r.horizon %} · D+{{ r.horizon }}{% endif %}</h1>
+<p><strong>{{ r|fmt }}</strong>{% if r.den is not None and r.unit != "days" %} = {{ r.num|default:0 }} / {{ r.den }}{% endif %}{% if r.unit == "days" %} · n={{ r.n|default:0 }}{% endif %}
+{% if r.missing %} · {% blocktranslate with m=r.missing %}отдельно (неизвестно / не достигли): {{ m }}{% endblocktranslate %}{% endif %}
+{% if r.immature %} · {% blocktranslate with i=r.immature %}незрелые наблюдения: {{ i }}{% endblocktranslate %}{% endif %}</p>
+<div class="aio-card p-3 mb-3 small"><strong>{% translate "Формула" %}</strong> ({% translate "паспорт" %} {{ version }}): {{ p.formula }}.
+<br>{% translate "Источник" %}: {{ p.source }}. {% translate "Дата среза" %}: {{ flt.as_of|date:"d.m.Y" }}{% if current_only %} · {% translate "только идущие адаптации" %}{% endif %}.{% if r.note %}<br>{{ r.note }}{% endif %}</div>
+{% if rows %}
+<div class="d-flex flex-wrap gap-2 mb-2"><a class="btn btn-outline-primary btn-sm" href="?{{ query }}&amp;format=csv">{% translate "Выгрузить CSV" %}</a><a class="btn btn-outline-primary btn-sm" href="?{{ query }}&amp;format=xlsx">{% translate "Выгрузить XLSX" %}</a></div>
+<div class="aio-card p-0 aio-table-wrap"><table class="table table-sm mb-0">
+  <thead><tr><th scope="col">{% translate "Сотрудник" %}</th><th scope="col">{% translate "Роль в расчёте / дни" %}</th><th scope="col">{% translate "Запись" %}</th><th scope="col">{% translate "Даты" %}</th></tr></thead>
+  <tbody>{% for x in rows %}<tr>
+    <td><a href="{% url 'accounts:person_detail' x.employee_id %}">{{ x.name }}</a></td>
+    <td>{{ roles|get:x.role|default:x.role }}</td>
+    <td>{{ x.title|default:x.job|default:"" }}{% if x.status %} · {{ x.status }}{% endif %}</td>
+    <td class="small">{% if x.start %}{% translate "выход" %} {{ x.start|date:"d.m.Y" }}{% endif %}{% if x.end %} · {% translate "уход" %} {{ x.end|date:"d.m.Y" }}{% endif %}{% if x.baseline %}{% translate "исходный срок" %} {{ x.baseline|date:"d.m.Y" }} · {% endif %}{% if x.due %}{% translate "срок" %} {{ x.due|date:"d.m.Y" }}{% endif %}{% if x.done %} · {% translate "выполнено" %} {{ x.done|date:"d.m.Y" }}{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="aio-empty p-3">{% if r.suppressed %}{% translate "Группа слишком мала — детализация не показывается." %}{% else %}{% translate "Нет записей для этого среза." %}{% endif %}</div>{% endif %}
+<p class="mt-3"><a href="{% if scope.is_hr %}{% url 'analytics:hr_dashboard' %}{% else %}{% url 'analytics:team_dashboard' %}{% endif %}?{{ query }}">{% translate "К аналитике" %}</a></p>
+{% endblock %}

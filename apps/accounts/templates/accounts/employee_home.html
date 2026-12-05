@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Мой путь" %}{% endblock %}
+{% block content %}
+<section class="aio-hero p-4 mb-4">
+  <h1 class="mb-2">{% if me %}{% blocktranslate with name=me.first_name %}Добро пожаловать, {{ name }}!{% endblocktranslate %}{% else %}{% translate "Добро пожаловать!" %}{% endif %}</h1>
+  {% if day %}
+    <span class="aio-day-chip">{% blocktranslate %}День {{ day }} адаптации{% endblocktranslate %}</span>
+  {% elif episode and episode.planned_start_date and episode.status != "onboarding" %}
+    <span class="aio-day-chip">{% translate "Плановый выход:" %} {{ episode.planned_start_date }}</span>
+  {% endif %}
+  <p class="mt-3 mb-0">{% translate "Ваш маршрут: миссии, обучение и поддержка. Мы рядом — по любому вопросу обращайтесь к руководителю или наставнику." %}</p>
+</section>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <section class="aio-card p-3 h-100" aria-labelledby="contacts-title">
+      <h2 id="contacts-title">{% translate "Ваши контакты" %}</h2>
+      {% if episode and episode.manager or episode and episode.mentor %}
+      <dl class="mb-0">
+        {% if episode.manager %}<dt>{% translate "Руководитель" %}</dt>
+        <dd>{{ episode.manager.full_name }}{% if episode.manager.position_title %}, {{ episode.manager.position_title }}{% endif %}{% if episode.manager.work_email %}<br><span class="small">{{ episode.manager.work_email }}</span>{% endif %}</dd>{% endif %}
+        {% if episode.mentor %}<dt>{% translate "Наставник" %}</dt>
+        <dd class="mb-0">{{ episode.mentor.full_name }}{% if episode.mentor.position_title %}, {{ episode.mentor.position_title }}{% endif %}{% if episode.mentor.work_email %}<br><span class="small">{{ episode.mentor.work_email }}</span>{% endif %}</dd>{% endif %}
+      </dl>
+      {% else %}
+      <div class="aio-empty p-3">{% translate "Руководитель и наставник пока не назначены. HR сообщит, когда это произойдёт." %}</div>
+      {% endif %}
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <section class="aio-card p-3 mb-3" aria-labelledby="mission-title">
+      <h2 id="mission-title" class="h5">{% translate "Миссия дня" %}</h2>
+      {% if mission %}<p class="mb-1"><strong>{{ mission.title }}</strong>{% if mission.mandatory %} <span class="aio-status aio-status-withdrawn">{% translate "обязательно" %}</span>{% endif %}</p>
+        <p class="small mb-2">{% translate "Срок" %}: {{ mission.date|date:"d.m.Y" }}{% if mission.overdue %} · <span class="text-danger">{% translate "просрочено" %}</span>{% endif %}</p>
+        {% if mission.kind == "learning" %}<a class="btn btn-primary btn-sm" href="{% url 'learning:module' mission.obj.pk %}">{% translate "Открыть модуль" %}</a>{% else %}<a class="btn btn-primary btn-sm" href="{% url 'plans:my_plan' %}">{% translate "Открыть задачи" %}</a>{% endif %}
+      {% else %}<p class="small mb-0">{% translate "На ближайшую неделю всё сделано. Отличная работа!" %}</p>{% endif %}
+    </section>
+    {% if week %}<section class="aio-card p-3 mb-3" aria-labelledby="week-title"><h2 id="week-title" class="h5">{% translate "План недели" %}</h2>
+      <ul class="list-unstyled small mb-2">{% for i in week %}<li>{{ i.date|date:"d.m" }} · {{ i.title }}{% if i.overdue %} · <span class="text-danger">{% translate "просрочено" %}</span>{% endif %}</li>{% endfor %}</ul>
+      <a class="small" href="{% url 'learning:calendar' %}">{% translate "Весь календарь" %}</a></section>{% endif %}
+    {% if episode %}{% include "learning/_summary.html" %}{% endif %}
+    {% translate "Коллеги и знакомства" as t %}{% include "includes/dev_note.html" with title=t stage="06" %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Обучение и мини-LMS" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Обучение и мини-LMS" %}</h1>
+<div class="d-flex flex-wrap gap-2 mb-3"><a class="btn btn-outline-primary" href="{% url 'learning:hr_people' %}">{% translate "Прогресс обучения" %}</a></div>
+<p class="small">{% translate "Сотрудникам доступны только утверждённые версии. Новая версия не меняет уже начатые назначения. Черновые переводы помечаются и не выдаются за утверждённые." %}</p>
+<div class="aio-card p-0 aio-table-wrap"><table class="table mb-0">
+  <thead><tr><th scope="col">{% translate "Модуль" %}</th><th scope="col">{% translate "Для кого" %}</th><th scope="col">{% translate "Версии" %}</th><th scope="col">{% translate "Переводы" %}</th></tr></thead>
+  <tbody>{% for r in rows %}<tr>
+    <td><a href="{% url 'learning:hr_module' r.m.pk %}">{{ r.title }}</a>
+      <div class="small">{% if r.m.mandatory %}{% translate "обязательный" %}{% if not r.m.waivable %} · {% translate "пропуск запрещён" %}{% endif %}{% elif r.m.remedial_only %}{% translate "дополнительный микроурок" %}{% else %}{% translate "по должности" %}{% endif %} · XP {{ r.m.xp }} · {% blocktranslate with n=r.assigned %}назначен: {{ n }}{% endblocktranslate %}</div></td>
+    <td class="small">{% for j in r.m.job_profiles.all %}{{ j.title }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "все должности" %}{% endfor %}</td>
+    <td class="small">{% if r.approved %}v{{ r.approved.number }} {% translate "утверждена" %}{% else %}<span class="text-danger">{% translate "нет утверждённой" %}</span>{% endif %}{% for d in r.drafts %}<div>v{{ d.number }} — {% translate "черновик ждёт утверждения" %}</div>{% endfor %}</td>
+    <td class="small">{% for lang, st in r.translations.items %}{{ lang|upper }}: {% if st == "approved" %}{% translate "утверждён" %}{% else %}{% translate "черновик" %}{% endif %}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+{% endblock %}

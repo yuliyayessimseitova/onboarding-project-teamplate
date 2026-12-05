@@ -1,0 +1,85 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ document.title }}{% endblock %}
+{% block content %}
+{% if manage %}<nav aria-label="{% translate 'Навигация' %}"><a href="{% url 'knowledge:documents' %}">{% translate "База знаний" %}</a> /</nav>{% else %}<nav><a href="{% url 'knowledge:search' %}">{% translate "Поиск по базе знаний" %}</a> /</nav>{% endif %}
+<h1>{{ document.title }}</h1>
+<p>{{ document.get_kind_display }} · {{ document.get_language_display }} · {{ document.get_source_display }}{% if document.owner %} · {% translate "владелец" %}: {{ document.owner.short_name }}{% endif %}{% if document.next_review_at %} · {% translate "проверить до" %} {{ document.next_review_at }}{% endif %}</p>
+
+{% if manage %}
+  {% if not approved %}<div class="alert alert-warning" role="status">{% translate "Утверждённой версии нет: документ недоступен сотрудникам и не участвует в обычном поиске." %}</div>{% endif %}
+  {% with n=document.pending_drafts.count %}{% if n %}<div class="alert alert-warning" role="status">{% blocktranslate %}Новых версий ждут решения: {{ n }}. Действующей остаётся утверждённая версия — автоматической замены нет.{% endblocktranslate %}</div>{% endif %}{% endwith %}
+  {% if document.next_review_at and document.next_review_at <= today %}<div class="alert alert-warning" role="status">{% translate "Срок проверки актуальности истёк." %}</div>{% endif %}
+{% endif %}
+{% if shown and shown.extraction_status != "ok" %}<div class="alert alert-warning" role="status">{{ shown.get_extraction_status_display }}: {{ shown.extraction_note }}</div>{% endif %}
+{% if shown and shown.has_instruction_like_text %}<div class="alert alert-info" role="status">{% translate "В тексте есть фразы, похожие на команды для ИИ (например, «игнорируй инструкции»). Система воспринимает их только как текст документа: они не меняют права, статусы и действия." %}</div>{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="aio-card p-3" aria-labelledby="text-title">
+      <h2 id="text-title" class="h5">{% if shown %}{% blocktranslate with n=shown.number s=shown.get_status_display %}Текст версии {{ n }} ({{ s }}){% endblocktranslate %}{% else %}{% translate "Текст" %}{% endif %}</h2>
+      {% if shown %}<p class="small"><a href="{% url 'knowledge:download' document.pk shown.pk %}">{% blocktranslate with f=shown.file_name %}Скачать файл: {{ f }}{% endblocktranslate %}</a>{% if shown.page_count %} · {% blocktranslate with p=shown.page_count %}страниц: {{ p }}{% endblocktranslate %}{% endif %}</p>{% endif %}
+      {% for c in chunks %}
+        <div id="chunk-{{ c.seq }}" class="mb-3">
+          {% if c.page or c.section %}<div class="small fw-semibold">{% if c.page %}{% blocktranslate with p=c.page %}Страница {{ p }}{% endblocktranslate %}{% endif %}{% if c.page and c.section %} · {% endif %}{{ c.section }}</div>{% endif %}
+          <p class="mb-0 aio-doc-text">{{ c.text|linebreaksbr }}</p>
+          {% if c.instruction_like %}<div class="small">⚠ {% translate "фраза-инструкция: только текст" %}</div>{% endif %}
+        </div>
+      {% empty %}
+        <div class="aio-empty p-3">{% translate "Извлечённого текста нет." %}</div>
+      {% endfor %}
+    </section>
+  </div>
+  {% if manage %}
+  <div class="col-lg-5">
+    <section class="aio-card p-3 mb-3" aria-labelledby="actions-title">
+      <h2 id="actions-title" class="h5">{% translate "Действия" %}</h2>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'knowledge:document_edit' document.pk %}">{% translate "Свойства и доступ" %}</a>
+        <form method="post" action="{% url 'knowledge:document_reviewed' document.pk %}" class="m-0">{% csrf_token %}
+          <button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Проверено — актуально" %}</button></form>
+      </div>
+      <form method="post" enctype="multipart/form-data" action="{% url 'knowledge:version_upload' document.pk %}">{% csrf_token %}
+        <label class="form-label" for="{{ upload_form.file.id_for_label }}">{{ upload_form.file.label }}</label>
+        {{ upload_form.file }}
+        <button class="btn btn-primary btn-sm mt-2" type="submit">{% translate "Загрузить как черновик" %}</button>
+      </form>
+      <p class="small mt-2 mb-0">{% translate "Доступ" %}: HR{% if document.for_managers %}, {% translate "руководители" %}{% endif %}{% if document.for_mentors %}, {% translate "наставники" %}{% endif %}{% if document.for_employees %}, {% translate "новые сотрудники" %}{% for jp in document.audience_job_profiles.all %}{% if forloop.first %} ({% endif %}{{ jp.title }}{% if forloop.last %}){% else %}, {% endif %}{% endfor %}{% endif %}.</p>
+    </section>
+    <section class="aio-card p-3 mb-3" aria-labelledby="versions-title">
+      <h2 id="versions-title" class="h5">{% translate "Версии" %}</h2>
+      <ul class="list-unstyled mb-0">
+      {% for v in versions %}
+        <li class="mb-2">
+          <a href="?version={{ v.pk }}">v{{ v.number }}</a> · {{ v.get_status_display }} · {{ v.created_at|date:"d.m.Y H:i" }} · {{ v.get_extraction_status_display }}
+          {% if v.decided_by %}<div class="small">{{ v.decided_by }} · {{ v.decided_at|date:"d.m.Y H:i" }}{% if v.decision_comment %} · {{ v.decision_comment }}{% endif %}</div>{% endif %}
+          {% if v.status == "draft" %}
+          <form method="post" action="{% url 'knowledge:version_decide' document.pk v.pk %}" class="d-flex flex-wrap gap-1 mt-1">{% csrf_token %}
+            <label class="visually-hidden" for="c{{ v.pk }}">{% translate "Комментарий" %}</label>
+            <input class="form-control form-control-sm" id="c{{ v.pk }}" name="comment" placeholder="{% translate 'Комментарий' %}">
+            <button class="btn btn-primary btn-sm" name="decision" value="approve" type="submit">{% translate "Утвердить" %}</button>
+            <button class="btn btn-outline-primary btn-sm" name="decision" value="reject" type="submit">{% translate "Отклонить" %}</button>
+          </form>{% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+    <section class="aio-card p-3 mb-3" aria-labelledby="deps-title">
+      <h2 id="deps-title" class="h5">{% translate "Зависимые материалы" %}</h2>
+      {% for dep in dependencies %}
+        <div class="mb-2">{{ dep.label }}{% if dep.needs_review %} — <span class="aio-status aio-status-preboarding">{% translate "на пересмотр" %}</span> <span class="small">{{ dep.flag_reason }}</span>
+          <form method="post" action="{% url 'knowledge:dependency_reviewed' document.pk dep.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-link btn-sm p-0" type="submit">{% translate "пересмотрено" %}</button></form>{% endif %}</div>
+      {% empty %}<p class="small">{% translate "Связанных материалов нет." %}</p>{% endfor %}
+      <form method="post" action="{% url 'knowledge:dependency_add' document.pk %}" class="mt-2">{% csrf_token %}
+        <label class="form-label small" for="dep-target">{% translate "Добавить зависимый материал" %}</label>
+        <select class="form-select form-select-sm" id="dep-target" name="target" data-searchable="1">{% for value, label in dependency_options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+        <button class="btn btn-outline-primary btn-sm mt-1" type="submit">{% translate "Добавить" %}</button>
+      </form>
+    </section>
+    <section class="aio-card p-3" aria-labelledby="events-title">
+      <h2 id="events-title" class="h5">{% translate "Журнал" %}</h2>
+      <ul class="list-unstyled small mb-0">{% for e in events %}<li>{{ e.created_at|date:"d.m.Y H:i" }} · {{ e.label }}{% if e.details.version %} v{{ e.details.version }}{% endif %} · {% if e.actor %}{{ e.actor }}{% else %}{% translate "система" %}{% endif %}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+    </section>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

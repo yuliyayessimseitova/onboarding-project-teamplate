@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Импорт плана из XLSX" %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'plans:detail' plan.pk %}">← {% translate "к плану" %}</a></p>
+<h1>{% translate "Импорт плана из XLSX" %}</h1>
+<p class="small">{% translate "Используйте файл, скачанный кнопкой «Скачать XLSX» (листы «Параметры» и «Задачи»). Сначала покажем предпросмотр и отличия; новая версия создаётся только после подтверждения и требует нового согласования." %}</p>
+<form method="post" enctype="multipart/form-data" class="row g-2 align-items-end mb-3">{% csrf_token %}
+  <div class="col-md-8"><label class="form-label small" for="f">{% translate "Файл XLSX" %}</label><input class="form-control" type="file" id="f" name="file" accept=".xlsx" required></div>
+  <div class="col-md-4"><button class="btn btn-outline-primary w-100" type="submit">{% translate "Показать предпросмотр" %}</button></div>
+</form>
+{% if preview %}
+<section class="aio-card p-3 mb-3" aria-labelledby="pv-title">
+  <h2 id="pv-title" class="h5">{% blocktranslate with n=count d=duration %}Предпросмотр: задач {{ n }}, срок {{ d }} дней{% endblocktranslate %}</h2>
+  {% for e in row_errors %}<p class="text-danger small mb-1">{{ e }}</p>{% endfor %}
+  {% for i in errors %}<p class="text-danger small mb-1">{% translate "Ошибка" %}: {{ i.message }}{% if i.task_id %} ({{ i.task_id }}){% endif %}</p>{% endfor %}
+  {% for i in warnings %}<p class="aio-warning-text small mb-1">{% translate "Внимание" %}: {{ i.message }}{% if i.task_id %} ({{ i.task_id }}){% endif %}</p>{% endfor %}
+  <h3 class="h6 mt-2">{% translate "Отличия от текущей версии" %}</h3>
+  {% include "plans/_diff.html" %}
+  {% if blocking %}<p class="text-danger mt-2 mb-0">{% translate "Файл нельзя применить: исправьте ошибки и загрузите снова." %}</p>
+  {% else %}<form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="confirm" value="1"><input type="hidden" name="token" value="{{ token }}"><button class="btn btn-primary" type="submit">{% translate "Создать новую версию из файла" %}</button></form>{% endif %}
+</section>{% endif %}
+{% endblock %}

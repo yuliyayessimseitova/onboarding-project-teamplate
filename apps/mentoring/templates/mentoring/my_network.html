@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Коллеги и знакомства" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Коллеги и знакомства" %}</h1>
+{% if not map %}<div class="aio-empty p-3">{% translate "Карта знакомств появится, когда руководитель её утвердит." %}</div>{% else %}
+<p class="small">{% translate "Короткие встречи — только с теми, с кем вы работаете напрямую. По остальным вопросам — карточки ниже: к кому обращаться и по какому поводу." %}</p>
+<div class="row g-3">
+  <div class="col-lg-7">
+    {% for r in cards %}{% with c=r.c %}<div class="aio-card p-3 mb-2">
+      <div class="d-flex flex-wrap justify-content-between gap-2"><strong>{% if c.contact %}{{ c.contact.full_name }}{% if c.contact.position_title %}, {{ c.contact.position_title }}{% endif %}{% else %}{{ c.department.name }}{% endif %}</strong><span class="aio-status">{{ c.get_kind_display }}</span></div>
+      <p class="small mb-1">{% translate "По какому вопросу" %}: {{ c.topic }}</p>
+      {% if r.summary %}<p class="small mb-1">{{ r.summary }}{% if r.draft %} <span class="text-muted">({% translate "черновой перевод" %})</span>{% endif %}</p>{% endif %}
+      {% if r.ask %}<p class="small mb-1">{% translate "С чем помогают" %}: {{ r.ask }}</p>{% endif %}
+      {% if c.contact.work_email %}<p class="small mb-1">{{ c.contact.work_email }}</p>{% endif %}
+      {% if c.kind == "meeting" and c.contact %}{% if not c.meetings.exists %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="schedule"><input type="hidden" name="contact" value="{{ c.pk }}"><button class="btn btn-outline-primary btn-sm" type="submit">{% translate "Подобрать время встречи" %}</button></form>{% endif %}{% endif %}
+    </div>{% endwith %}{% endfor %}
+  </div>
+  <div class="col-lg-5">
+    <section class="aio-card p-3 mb-3"><h2 class="h5">{% translate "Мои встречи" %}</h2><ul class="list-unstyled small mb-0">{% include "mentoring/_meetings.html" %}</ul>
+      <p class="small mt-2 mb-0">{% translate "Встреча засчитывается, когда вы и коллега подтвердили, что она состоялась. Запись в календаре — ещё не встреча." %}</p></section>
+    {% if quiz %}<section class="aio-card p-3"><h2 class="h5">{% translate "Игра: к кому обратиться?" %}</h2>
+      {% if result %}<p class="{% if result.passed %}aio-lms-completed{% else %}text-danger{% endif %}">{% blocktranslate with c=result.correct t=result.total %}Верно {{ c }} из {{ t }}.{% endblocktranslate %}{% if result.passed %} {% translate "Отлично, вы знаете, к кому идти!" %}{% endif %}</p>{% endif %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="quiz">
+        {% for q in quiz %}<fieldset class="mb-2"><legend class="h6">{{ q.topic }}</legend>{% for o in q.options %}<div class="form-check"><input class="form-check-input" type="radio" name="q-{{ q.key }}" id="g-{{ q.key }}-{{ o.key }}" value="{{ o.key }}" required><label class="form-check-label" for="g-{{ q.key }}-{{ o.key }}">{{ o.text }}</label></div>{% endfor %}</fieldset>{% endfor %}
+        <button class="btn btn-primary btn-sm" type="submit">{% translate "Проверить" %}</button></form></section>{% endif %}
+  </div>
+</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ person.full_name }}{% endblock %}
+{% block content %}
+<h1>{{ person.full_name }}</h1>
+<p>{{ person.position_title|default:"" }}{% if person.org %} · {{ person.org.name }}{% endif %}</p>
+<section class="mt-3" aria-labelledby="episodes-title">
+  <h2 id="episodes-title">{% translate "Эпизоды адаптации" %}</h2>
+  {% if episodes %}
+  <div class="aio-card p-0 aio-table-wrap">
+    <table class="table mb-0">
+      <thead><tr><th scope="col">{% translate "Статус" %}</th><th scope="col">{% translate "Плановый выход" %}</th><th scope="col">{% translate "Фактический выход" %}</th><th scope="col">{% translate "Руководитель" %}</th><th scope="col">{% translate "Наставник" %}</th><th scope="col"><span class="visually-hidden">{% translate "Действие" %}</span></th></tr></thead>
+      <tbody>
+      {% for episode in episodes %}
+        <tr>
+          <td>{% include "includes/status_badge.html" %}</td>
+          <td>{{ episode.planned_start_date|default:"—" }}</td>
+          <td>{{ episode.actual_start_date|default:"—" }}</td>
+          <td>{{ episode.manager.short_name|default:"—" }}</td>
+          <td>{{ episode.mentor.short_name|default:"—" }}</td>
+          <td class="text-nowrap">{% if episode.can_complete %}<a class="btn btn-sm btn-outline-primary" href="{% url 'surveys:complete' episode.pk %}">{% translate "Завершить адаптацию" %}</a>{% endif %}
+            {% if episode.can_terminate %}<a class="btn btn-sm btn-outline-danger" href="{% url 'surveys:terminate' episode.pk %}">{% translate "Оформить уход" %}</a>{% endif %}
+            {% if episode.can_milestones %}<a class="small" href="{% url 'analytics:milestones' episode.pk %}">{% translate "Вехи" %}</a>{% endif %}
+            {% if episode.offboarded %}<a class="small" href="{% url 'surveys:offboarded' episode.pk %}">{% translate "Итоги ухода" %}</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="aio-empty p-3">{% translate "Эпизодов адаптации нет." %}</div>
+  {% endif %}
+</section>
+{% endblock %}
